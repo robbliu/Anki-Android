@@ -40,7 +40,23 @@ jobs:
           sdkmanager "platforms;android-37" || echo "platform 37 未发布，交给 AGP 自动下载"
           sdkmanager --licenses <<< "y" >/dev/null 2>&1 || true
 
+      - name: Decode signing keystore
+        env:
+          VIKI_KEYSTORE_B64: ${{ secrets.VIKI_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$VIKI_KEYSTORE_B64" ]; then
+            echo "$VIKI_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/viki-release.jks"
+            echo "keystore decoded: $(stat -c%s "$RUNNER_TEMP/viki-release.jks") bytes"
+          else
+            echo "::warning::VIKI_KEYSTORE_B64 未配置，本次仍用默认 debug 签名（与守护端不同签名，联调会失败）"
+          fi
+
       - name: Build debug
+        env:
+          VIKI_KEYSTOREPATH: ${{ secrets.VIKI_KEYSTORE_B64 != '' && format('{0}/viki-release.jks', runner.temp) || '' }}
+          VIKI_STOREPWD: ${{ secrets.VIKI_STOREPWD }}
+          VIKI_KEYALIAS: ${{ secrets.VIKI_KEYALIAS }}
+          VIKI_KEYPWD: ${{ secrets.VIKI_KEYPWD }}
         run: |
           chmod +x gradlew
           ./gradlew :AnkiDroid:assembleDebug --no-daemon --no-configuration-cache --stacktrace

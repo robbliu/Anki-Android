@@ -197,6 +197,21 @@ android {
             }
         }
     }
+    signingConfigs {
+        // Viki Words：debug 包也用守护端 release keystore 签名（同签名是 WORD_REPORT 权限的前提）
+        // CI 从 GitHub Secrets 注入 base64 keystore；本地可用环境变量 VIKI_KEYSTOREPATH 指定
+        create("viki") {
+            val vikiKeystore = System.getenv("VIKI_KEYSTOREPATH")
+            if (vikiKeystore != null && vikiKeystore.trim().isNotEmpty()) {
+                storeFile = file(vikiKeystore)
+                storePassword = System.getenv("VIKI_STOREPWD")
+                keyAlias = System.getenv("VIKI_KEYALIAS") ?: "screenlock"
+                keyPassword = System.getenv("VIKI_KEYPWD") ?: System.getenv("VIKI_STOREPWD")
+            }
+            enableV1Signing = true
+            enableV2Signing = true
+        }
+    }
     buildTypes {
         named("debug") {
             versionNameSuffix = "-debug"
@@ -223,6 +238,11 @@ android {
             // Issue 6009: allow disabling JaCoCo to speed up debug builds.
             // A Gradle property also allows the preference to be shared across worktrees.
             isTestCoverageEnabled = project.isCoverageEnabled()
+
+            // 仅在注入了守护端 keystore 时启用；否则沿用 AGP 默认 debug 签名
+            if (System.getenv("VIKI_KEYSTOREPATH")?.isNotEmpty() == true) {
+                signingConfig = signingConfigs.getByName("viki")
+            }
 
             // make the icon red if in debug mode
             resValue("color", "anki_foreground_icon_color_0", "#FFFF0000")
