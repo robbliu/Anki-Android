@@ -1,0 +1,63 @@
+name: build-debug
+
+# 用于 fork 后免费出 debug APK（ubuntu runner 4C/16G，比本地 2C/3G 稳）
+# 用法：把本文件放到 fork 仓库的 .github/workflows/build-debug.yml，
+# push 后到 Actions 页面下载 artifact，adb install 即可。
+
+on:
+  push:
+    branches: ["main", "dev"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools"
+
+      - name: Gradle cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-
+
+      - name: Ensure SDK platform
+        run: |
+          # 仓库当前 compileSdk=37；平台不存在时让 AGP 自动下载
+          sdkmanager "platforms;android-37" || echo "platform 37 未发布，交给 AGP 自动下载"
+          sdkmanager --licenses <<< "y" >/dev/null 2>&1 || true
+
+      - name: Build debug
+        run: |
+          chmod +x gradlew
+          ./gradlew :AnkiDroid:assembleDebug --no-daemon --no-configuration-cache --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ankidroid-debug-${{ github.sha }}
+          path: AnkiDroid/build/outputs/apk/debug/*.apk
+          retention-days: 30
+
+      - name: Upload failing reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-reports-${{ github.sha }}
+          path: |
+            **/build/reports/**
+            **/build/outputs/logs/**
+          retention-days: 7
