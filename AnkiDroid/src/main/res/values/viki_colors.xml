@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Viki Words 品牌色（暖橙童趣）；只用于我方新增/改写界面，不改上游配色语义 -->
+<resources>
+    <color name="viki_orange">#FF8A3D</color>
+    <color name="viki_orange_light">#FFC46B</color>
+    <color name="viki_cream">#FFF7EC</color>
+    <color name="viki_ink">#3A2A20</color>
+</resources>
