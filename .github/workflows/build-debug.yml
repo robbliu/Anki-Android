@@ -48,8 +48,9 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: ankidroid-debug-${{ github.sha }}
-          path: AnkiDroid/build/outputs/apk/debug/*.apk
+          name: vikiwords-debug-${{ github.sha }}
+          # 上游是 full/play 两个 product flavor，产物在 apk/<flavor>/debug/
+          path: AnkiDroid/build/outputs/apk/*/debug/*.apk
           retention-days: 30
 
       - name: Upload failing reports
