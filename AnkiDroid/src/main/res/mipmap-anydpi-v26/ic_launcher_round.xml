@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Viki Words：自适应图标（前景 PNG 已按 62% 安全区缩排，单色层供 Android 13 主题图标） -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@drawable/ic_launcher_background"/>
-    <foreground android:drawable="@drawable/ic_launcher_foreground"/>
-    <monochrome android:drawable="@drawable/ic_launcher_monochrome"/>
+    <background android:drawable="@color/viki_orange"/>
+    <foreground android:drawable="@drawable/viki_foreground"/>
+    <monochrome android:drawable="@drawable/viki_monochrome"/>
 </adaptive-icon>

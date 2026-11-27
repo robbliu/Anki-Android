@@ -6,7 +6,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="@color/viki_cream">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/intro_content"
@@ -29,7 +29,7 @@
             android:id="@+id/ankidroid_logo"
             android:layout_width="150dp"
             android:layout_height="150dp"
-            android:background="@drawable/intro_ankidroid_logo"
+            android:background="@drawable/viki_logo"
             app:layout_constraintBottom_toTopOf="@+id/study_less"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
@@ -41,6 +41,7 @@
             android:paddingBottom="8dp"
             android:text="@string/intro_ankidroid_tagline_one"
             android:textAlignment="textStart"
+            android:textColor="@color/viki_ink"
             android:textSize="34sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@+id/title_divider"
@@ -63,6 +64,7 @@
             android:paddingBottom="8dp"
             android:text="@string/intro_ankidroid_tagline_two"
             android:textAlignment="center"
+            android:textColor="@color/viki_ink"
             android:textSize="34sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@+id/subtitle"
@@ -78,6 +80,7 @@
             android:paddingHorizontal="30dp"
             android:text="@string/intro_short_ankidroid_explanation"
             android:textAlignment="center"
+            android:textColor="@color/viki_ink"
             android:textSize="18sp"
             app:layout_constraintBottom_toTopOf="@+id/get_started"
             app:layout_constraintEnd_toEndOf="parent"
