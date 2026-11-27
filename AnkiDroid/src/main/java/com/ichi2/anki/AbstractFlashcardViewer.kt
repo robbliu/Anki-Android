@@ -880,7 +880,7 @@ abstract class AbstractFlashcardViewer :
                 stopCardMediaPlayer()
                 currentEase = rating
                 currentCard?.let { card ->
-                    WordReport.onAnswer(this, card.type == CardType.New, rating != Rating.AGAIN)
+                    WordReport.onAnswer(this@AbstractFlashcardViewer, card.type == CardType.New, rating != Rating.AGAIN)
                 }
 
                 answerCardInner(rating)
