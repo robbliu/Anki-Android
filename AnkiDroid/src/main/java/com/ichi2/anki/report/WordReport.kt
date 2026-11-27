@@ -32,7 +32,9 @@ object WordReport {
     private const val TARGET_CLS = "com.family.screenlock.WordReportReceiver"
 
     private const val MAX_QUEUE = 200
-    private const val DAILY_CAP_SEC = 1800L
+    private const val PREF_LIMIT_MIN = "viki_daily_limit_min"   // 0 = 不限
+    private const val DEFAULT_LIMIT_MIN = 30
+    private const val KEY_GOAL_NOTIFIED = "goal_notified_day"
     private const val GAP_CAP_MS = 120_000L
     private const val ACK_TIMEOUT_MS = 10_000L
 
@@ -102,7 +104,9 @@ object WordReport {
             prefs.edit().putString(KEY_DAY, today).putLong(KEY_DAY_SEC, 0L).apply()
         }
         val usedSec = prefs.getLong(KEY_DAY_SEC, 0L)
-        val cappedMs = (s.durationMs / 1000).coerceAtMost((DAILY_CAP_SEC - usedSec).coerceAtLeast(0)).let { it * 1000 }
+        val limitSec = dailyLimitSec(ctx)
+        val remaining = if (limitSec <= 0) Long.MAX_VALUE else (limitSec - usedSec).coerceAtLeast(0)
+        val cappedMs = (s.durationMs / 1000).coerceAtMost(remaining).let { it * 1000 }
         prefs.edit().putLong(KEY_DAY_SEC, usedSec + cappedMs / 1000).apply()
 
         return JSONObject().apply {
@@ -122,6 +126,40 @@ object WordReport {
             put("suspicious", false)
         }.toString()
     }
+
+    /** 每日计分时长上限（秒）；0 表示不限。只封顶计分，不锁使用 */
+    fun dailyLimitSec(ctx: Context): Long {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val min = prefs.getInt(PREF_LIMIT_MIN, DEFAULT_LIMIT_MIN)
+        return if (min <= 0) 0 else min.toLong() * 60
+    }
+
+    /** 当日已计分秒数（本地累计，含守护端回填值） */
+    fun todayUsedSec(ctx: Context): Long {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val today = dayString(System.currentTimeMillis())
+        if (prefs.getString(KEY_DAY, null) != today) return 0
+        return prefs.getLong(KEY_DAY_SEC, 0L)
+    }
+
+    /**
+     * 到达上限时返回 true（每天只提示一次），由复习页决定弹提示或不弹。
+     * 默认只提示不阻断；"到点锁定"由家长开关控制（默认关）。
+     */
+    fun consumeGoalNotification(ctx: Context): Boolean {
+        val limit = dailyLimitSec(ctx)
+        if (limit <= 0) return false
+        if (todayUsedSec(ctx) < limit) return false
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val today = dayString(System.currentTimeMillis())
+        if (prefs.getString(KEY_GOAL_NOTIFIED, null) == today) return false
+        prefs.edit().putString(KEY_GOAL_NOTIFIED, today).apply()
+        return true
+    }
+
+    /** 家长开关：到点锁定（默认关，需要家长密码，UI 未落地前直接读 pref） */
+    fun blockWhenGoalReached(ctx: Context): Boolean =
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("viki_block_when_done", false)
 
     // ---------------------------------------------------------------- 队列
 

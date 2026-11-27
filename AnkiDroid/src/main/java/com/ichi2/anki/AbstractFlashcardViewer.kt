@@ -882,6 +882,13 @@ abstract class AbstractFlashcardViewer :
                 currentCard?.let { card ->
                     WordReport.onAnswer(this@AbstractFlashcardViewer, card.type == CardType.New, rating != Rating.AGAIN)
                 }
+                if (WordReport.consumeGoalNotification(this@AbstractFlashcardViewer)) {
+                    android.widget.Toast.makeText(
+                        this@AbstractFlashcardViewer,
+                        "今天目标完成啦，明天继续",
+                        android.widget.Toast.LENGTH_SHORT,
+                    ).show()
+                }
 
                 answerCardInner(rating)
                 updateCardAndRedraw()
