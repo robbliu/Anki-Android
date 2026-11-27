@@ -42,7 +42,6 @@ class SetupCollectionFragment : Fragment(R.layout.fragment_introduction) {
         setupEdgeToEdge(view)
 
         binding.getStarted.setOnClickListener { setResult(DeckPickerWithNewCollection) }
-        binding.syncProfile.setOnClickListener { setResult(SyncFromExistingAccount) }
     }
 
     /** Applies edge-to-edge insets for the screen */

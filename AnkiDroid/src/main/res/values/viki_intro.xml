@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Viki Words: 覆盖上游品牌文案（app 模块资源优先于 common/android 库） -->
+<resources>
+    <string name="intro_ankidroid_tagline_one">Ten minutes a day</string>
+    <string name="intro_ankidroid_tagline_two">words that stick</string>
+    <string name="intro_short_ankidroid_explanation">Learn the words unit by unit from your school textbook — recognise, quiz, review — and every minute you study is counted by your family guardian app.</string>
+    <string name="intro_get_started">Start learning</string>
+</resources>
