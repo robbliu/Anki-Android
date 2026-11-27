@@ -123,7 +123,8 @@ android {
         buildConfigField("long", "BUILD_TIME", buildTimeMillis.get())
         // whether UI elements linking to external donation pages are shown ('play' hides them)
         buildConfigField("Boolean", "SHOW_DONATE_LINKS", "true")
-        resValue("string", "app_name", "AnkiDroid")
+        // Viki Words：应用名由 Gradle 生成资源决定，改 res 文件无效（generated resValue 优先级最高）
+        resValue("string", "app_name", "Viki Words")
 
         // The version number is of the form:
         // <major>.<minor>.<maintenance>[dev|alpha<build>|beta<build>|]
