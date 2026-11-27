@@ -5,6 +5,8 @@
 
 package com.ichi2.anki
 
+import com.ichi2.anki.report.WordReport
+
 import android.app.Activity
 import android.app.Application
 import android.content.Context
@@ -201,6 +203,8 @@ open class AnkiDroidApp :
         }
         initAnkiBackend(debugTraceSqlCalls = false)
         super.onCreate()
+        // Viki Words：补发未确认的学习数据上报（守护端按 session_id 去重）
+        runCatching { WordReport.flushQueue(this) }
         if (!setupAnkiDroidApp()) {
             return
         }

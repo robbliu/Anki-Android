@@ -69,6 +69,8 @@ import androidx.lifecycle.Lifecycle.State.RESUMED
 import androidx.lifecycle.lifecycleScope
 import anki.collection.OpChanges
 import anki.scheduler.CardAnswer.Rating
+import com.ichi2.anki.libanki.CardType
+import com.ichi2.anki.report.WordReport
 import com.drakeet.drawer.FullDraggableContainer
 import com.google.android.material.snackbar.Snackbar
 import com.ichi2.anki.AbstractFlashcardViewer.Signal.Companion.toSignal
@@ -614,8 +616,17 @@ abstract class AbstractFlashcardViewer :
         CookieManager.getInstance().flush()
     }
 
+    // Viki Words：离开复习页即结算本次会话并上报（返回/息屏都算）
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) {
+            WordReport.end(this, if (isFinishing) "back" else "screen_off")
+        }
+    }
+
     override fun onResume() {
         super.onResume()
+        WordReport.begin(this)
         gestureDetectorImpl.startShakeDetector()
         if (this::cardMediaPlayer.isInitialized) {
             launchCatchingTask {
@@ -868,6 +879,9 @@ abstract class AbstractFlashcardViewer :
                 previousAnswerIndicator?.displayAnswerIndicator(rating)
                 stopCardMediaPlayer()
                 currentEase = rating
+                currentCard?.let { card ->
+                    WordReport.onAnswer(this, card.type == CardType.New, rating != Rating.AGAIN)
+                }
 
                 answerCardInner(rating)
                 updateCardAndRedraw()
