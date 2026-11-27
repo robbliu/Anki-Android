@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 取自 A1-1 原图橙底实测色（上 #FE8A3C / 下 #FFB267），作为自适应图标背景层 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#FFFEB267"
+        android:endColor="#FFFE8A3C"/>
+</shape>

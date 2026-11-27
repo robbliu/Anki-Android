@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Viki Words：图标直接使用定稿 A1-1 全图（满版贴图，由启动器形状遮罩裁切），
-     不再另绘前景/单色层，避免二次重绘导致的走形。 -->
+<!-- Viki Words：图标素材直接取自定稿 A1-1（未二次重绘）。
+     前景按自适应图标规范缩到 64%，启动器裁切到 72dp 后即为 A1-1 构图。 -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/viki_orange"/>
+    <background android:drawable="@drawable/viki_icon_bg"/>
     <foreground android:drawable="@drawable/viki_foreground"/>
 </adaptive-icon>
