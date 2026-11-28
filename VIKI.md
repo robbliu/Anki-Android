@@ -46,3 +46,20 @@
 - 提交钩子在本机跑不通（`./gradlew` 依赖 `cygpath`）：改代码后先 `gradle :AnkiDroid:ktlintFormat`，提交时用 `git commit --no-verify`。
 - 实测：首次全量 9m19s，增量 12~20s；`mergeExtDexFullDebug` 在 16G 机器上无 OOM。
 
+
+## Viki UI 落地进度（2026-11-28，Step 1–3）
+> 本节是对上文「上报模块未写」的更正与进度记录。
+
+- **Step 1（已出包）**`viki/ui/VikiTheme.kt` + `VikiComponents.kt` + `VikiThemePreview.kt`：16 个语义色明暗两套、字号 56/40/30/26/22/18/18/26/15/14sp、页边 20 / 卡内 20 / 间距 14 / 触控 56 / 主按钮 64 / 圆角 24-20-28-10。主题层零引用，装上无视觉变化。
+- **Step 2（已出包）**
+  - 设置页整体 Compose 化：`preferences/VikiSettingsFragment` 改为普通 Fragment + `ComposeView`，界面在 `viki/ui/VikiSettingsScreen.kt`；导航入口仍是 `preference_headers.xml` 的 `android:fragment` → `PreferencesFragment.onPreferenceStartFragment`。含每日时长上限 / 三档预设 / 每日新词 / 到点锁定 / 音效 / 深色 / 屏幕常亮 / 上报异常行 / 版本许可，家长锁为 Compose 弹窗（首设 4 位 + 后续校验）。旧 `preferences_viki.xml` 保留作文案与 key 对照，不再加载。
+  - 复习页换肤：四档按钮浅红/浅灰/浅绿/浅蓝圆角底 + 深褐字，显示答案换橙色胶囊，顶栏底色 `viki_review_surface`；底色与文字全部走 `values[-night]/viki_colors.xml`，深色模式下不再刺眼。
+- **Step 3（已出包，未真机验证）**
+  - `viki/ui/VikiStats.kt`：本地统计快照（`revlog` 按 `sched.dayCutoff` 切日 + `sched.counts()` + `WordReport.todayUsedSec`）。
+  - `viki/ui/VikiHomeScreen.kt`（今日目标环 / 继续学习 / 三格入口）、`viki/ui/VikiReportScreen.kt`（正确率环 / 本周柱图 / 徽章）、`viki/VikiHomeActivity.kt`（底部四 Tab）。
+  - 入口：DeckPicker 溢出菜单 `action_viki_home`；**未替换 launcher**，避免绕开 `IntentHandler` 首启引导与 SAF 导入。
+- **预设参数**：三档已写入 `new.perDay` / `new.delays` / `rev.perDay` / `rev.ivlFct`（0.85 / 1.0 / 1.1）。`rev.ivlFct` 键名已用 anki-backend 0.1.77 的 `librsdroid.so` 字符串核实。
+- **已知未做**：
+  - 「Easy 间隔（4/4/3 天）」未写：旧版对应 `new.ints[1]`，但该后端字符串里检索不到 `ints`（只有 `delays / initialFactor / perDay / ease4 / ivlFct / maxIvl / hardFactor`），盲写会被静默忽略。待真机 dump deck config 后补。
+  - 词库页、复习页自绘卡片容器（自动评分）、选择题/拼写小测、报告徽章插画。
+  - `styles.xml` 的 `colorBackground` 仍固定 `@color/viki_cream`，深色模式整屏底色偏亮，待真机核过后再改。

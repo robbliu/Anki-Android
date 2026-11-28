@@ -21,18 +21,27 @@ object VikiDeckPreset {
     const val PRESET_STANDARD = "standard"
     const val PRESET_STRICT = "strict"
 
-    /** @param stepsSec 学习步骤，单位秒（1m → 10m → 1d 即 60/600/86400） */
+    /**
+     * @param stepsSec 学习步骤，单位秒（1m → 10m → 1d 即 60/600/86400）
+     * @param intervalFactor 间隔系数（后端 `rev.ivlFct`），小于 1 会让复习间隔变短
+     *
+     * 注意：规范里的「Easy 间隔（4/4/3 天）」**尚未写入**。旧版 Anki 对应 `new.ints[1]`，
+     * 但当前 anki-backend 0.1.77 的配置字段里检索不到 `ints`（.so 里只剩
+     * `delays / initialFactor / perDay / ease4 / ivlFct / maxIvl / hardFactor ...`），
+     * 盲写会被后端忽略，等于假开关。待真机 dump 一份 deck config JSON 确认键名后再补。
+     */
     data class Spec(
         val newPerDay: Int,
         val revPerDay: Int,
         val stepsSec: List<Int>,
+        val intervalFactor: Double,
     )
 
     fun spec(preset: String): Spec? =
         when (preset) {
-            PRESET_LIGHT -> Spec(newPerDay = 10, revPerDay = 100, stepsSec = listOf(60, 600))
-            PRESET_STANDARD -> Spec(newPerDay = 20, revPerDay = 200, stepsSec = listOf(60, 600, 86_400))
-            PRESET_STRICT -> Spec(newPerDay = 30, revPerDay = 300, stepsSec = listOf(600, 3600, 86_400))
+            PRESET_LIGHT -> Spec(newPerDay = 10, revPerDay = 100, stepsSec = listOf(60, 600), intervalFactor = 0.85)
+            PRESET_STANDARD -> Spec(newPerDay = 20, revPerDay = 200, stepsSec = listOf(60, 600, 86_400), intervalFactor = 1.0)
+            PRESET_STRICT -> Spec(newPerDay = 30, revPerDay = 300, stepsSec = listOf(600, 3600, 86_400), intervalFactor = 1.1)
             else -> null
         }
 
@@ -47,7 +56,7 @@ object VikiDeckPreset {
         // 每日新词单独可调（5–50）：有值就覆盖预设里的新卡/日，复习上限仍按预设
         val manualNew = prefs.getString(PREF_NEW_PER_DAY, null)?.toIntOrNull()
         val newPerDay = manualNew ?: target.newPerDay
-        val marker = "$preset|$newPerDay|${target.revPerDay}|${target.stepsSec}"
+        val marker = "$preset|$newPerDay|${target.revPerDay}|${target.stepsSec}|${target.intervalFactor}"
 
         if (prefs.getString(PREF_APPLIED, null) == marker) return
 
@@ -59,6 +68,8 @@ object VikiDeckPreset {
 
                 val revObj = config.jsonObject.optJSONObject("rev") ?: JSONObject().also { config.jsonObject.put("rev", it) }
                 revObj.put("perDay", target.revPerDay)
+                // 间隔系数（后端 rev.ivlFct，默认 1.0）：0.85 更密、1.1 更疏
+                revObj.put("ivlFct", target.intervalFactor)
 
                 decks.save(config)
             }
