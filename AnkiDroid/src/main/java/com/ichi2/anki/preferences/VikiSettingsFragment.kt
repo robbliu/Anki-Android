@@ -28,6 +28,8 @@ class VikiSettingsFragment : SettingsFragment() {
 
     override fun initSubscreen() {
         initDailyLimit()
+        initParentLockedList(R.string.viki_deck_preset_key)
+        initParentLockedList(R.string.viki_new_per_day_key)
         initBlockWhenDone()
         initDarkMode()
         initReportHealth()
@@ -60,6 +62,32 @@ class VikiSettingsFragment : SettingsFragment() {
                 pref.value = legacy.toString()
                 Timber.i("Viki: 迁移旧每日上限 %d 分钟", legacy)
             }
+        }
+        // 家长锁：改上限也要密码
+        pref.setOnPreferenceChangeListener { _, newValue ->
+            val value = newValue as? String ?: return@setOnPreferenceChangeListener false
+            askParentPin { ok ->
+                if (ok) {
+                    appPrefs.edit().putString(pref.key, value).apply()
+                    pref.value = value
+                }
+            }
+            false
+        }
+    }
+
+    /** 每日新词 / 三档预设同样属于「家长锁」范围（§6.1 A） */
+    private fun initParentLockedList(
+        keyRes: Int,
+        onApply: (ListPreference, String) -> Unit = { p, v -> p.value = v },
+    ) {
+        val pref = requirePreference<ListPreference>(keyRes)
+        pref.setOnPreferenceChangeListener { _, newValue ->
+            val value = newValue as? String ?: return@setOnPreferenceChangeListener false
+            askParentPin { ok ->
+                if (ok) onApply(pref, value)
+            }
+            false
         }
     }
 
