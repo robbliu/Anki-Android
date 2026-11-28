@@ -5,8 +5,8 @@ package com.ichi2.anki.viki.ui
 import android.content.Context
 import androidx.preference.PreferenceManager
 import com.ichi2.anki.CollectionManager
-import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.libanki.CardType
+import com.ichi2.anki.report.WordReport
 import timber.log.Timber
 
 private const val DAY_MS = 86_400_000L
@@ -61,16 +61,16 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
     runCatching {
         val limit = dailyLimitMinutes(ctx)
         val usedSec = WordReport.todayUsedSec(ctx)
-        CollectionManager.withCol { col ->
-            val counts = col.sched.counts()
-            val todayStartMs = col.sched.dayCutoff * 1000L
+        CollectionManager.withCol {
+            val counts = sched.counts()
+            val todayStartMs = sched.dayCutoff * 1000L
 
             var answered = 0
             var correct = 0
             var newToday = 0
             var revToday = 0
 
-            col.db
+            db
                 .query("select type, ease from revlog where id > ?", todayStartMs)
                 .use { cur ->
                     while (cur.moveToNext()) {
@@ -82,7 +82,7 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
 
             // 最近 7 天（含今天）：一根柱子一天，按 dayCutoff 的日界切
             val bars = IntArray(7)
-            col.db
+            db
                 .query("select id, time from revlog where id > ?", todayStartMs - 6 * DAY_MS)
                 .use { cur ->
                     while (cur.moveToNext()) {
@@ -95,7 +95,7 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             var streak = 0
             var totalDays = 0
             var expect = 0
-            col.db
+            db
                 .query("select id from revlog where id > ? order by id desc", todayStartMs - 400 * DAY_MS)
                 .use { cur ->
                     var lastIdx = -1

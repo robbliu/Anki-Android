@@ -10,7 +10,6 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.lifecycleScope
 import com.ichi2.anki.AnkiActivity
 import com.ichi2.anki.DeckPicker
-import com.ichi2.anki.R
 import com.ichi2.anki.preferences.PreferencesActivity
 import com.ichi2.anki.viki.ui.VikiHomeScreen
 import com.ichi2.anki.viki.ui.VikiReportScreen

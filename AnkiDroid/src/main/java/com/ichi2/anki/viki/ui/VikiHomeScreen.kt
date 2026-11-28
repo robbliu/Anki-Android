@@ -2,6 +2,7 @@
 // Viki Words：首页（今日目标环 + 继续学习 + 三格入口）
 package com.ichi2.anki.viki.ui
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,10 +34,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.Canvas
 
 /** 底部导航的四个格子（图标素材还没定稿，先用文字 + 选中短横条，不做假图标） */
-enum class VikiTab(val label: String) {
+enum class VikiTab(
+    val label: String,
+) {
     HOME("首页"),
     DECKS("词库"),
     REPORT("报告"),
@@ -55,7 +57,16 @@ fun VikiHomeScreen(
     val dims = MaterialTheme.vikiDimens
     Scaffold(
         containerColor = colors.background,
-        bottomBar = { VikiBottomBar(selected = VikiTab.HOME, onSelect = { tab -> when (tab) { VikiTab.HOME -> Unit; VikiTab.DECKS -> onOpenDecks(); VikiTab.REPORT -> onOpenReport(); else -> onOpenSettings() } }) },
+        bottomBar = {
+            VikiBottomBar(selected = VikiTab.HOME, onSelect = { tab ->
+                when (tab) {
+                    VikiTab.HOME -> Unit
+                    VikiTab.DECKS -> onOpenDecks()
+                    VikiTab.REPORT -> onOpenReport()
+                    else -> onOpenSettings()
+                }
+            })
+        },
     ) { padding ->
         Column(
             modifier =
@@ -222,7 +233,11 @@ private fun EntryTile(
                 .heightIn(min = 118.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(title, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold), color = colors.textPrimary)
+        Text(
+            title,
+            style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold),
+            color = colors.textPrimary,
+        )
         Text(caption, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
         Spacer(Modifier.height(6.dp))
         Text(value, style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp), color = colors.textPrimary)

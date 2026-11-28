@@ -196,7 +196,12 @@ private fun MetricRow(
                     .background(tint),
         )
         Spacer(Modifier.size(8.dp))
-        Text(label, style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp), color = colors.textSecondary, modifier = Modifier.weight(1f))
+        Text(
+            label,
+            style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+            color = colors.textSecondary,
+            modifier = Modifier.weight(1f),
+        )
         Text(value, style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp), color = colors.primary)
         Spacer(Modifier.size(2.dp))
         Text(unit, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
@@ -271,7 +276,11 @@ private fun Badge(
                 fontWeight = FontWeight.Bold,
             )
         }
-        Text(title, style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold), color = colors.textPrimary)
+        Text(
+            title,
+            style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
+            color = colors.textPrimary,
+        )
         Text(caption, style = MaterialTheme.vikiType.ratingHint, color = colors.textSecondary)
     }
 }
