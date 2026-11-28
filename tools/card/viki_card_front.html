@@ -1,0 +1,26 @@
+<!-- Viki Words · 卡片正面（认词） -->
+<div class="vw-card vw-card--front">
+
+  {{#Image}}
+  <div class="vw-media"><img class="vw-img" src="{{Image}}" alt=""></div>
+  {{/Image}}
+
+  {{^Image}}
+  <div class="vw-media vw-media--empty" data-book="{{BookCode}}"></div>
+  {{/Image}}
+
+  <div class="vw-head">
+    <div class="vw-word">{{Word}}</div>
+  </div>
+
+  <div class="vw-audios">
+    {{#AudioUK}}<div class="vw-audio"><span class="vw-audio-lb">英</span>{{AudioUK}}</div>{{/AudioUK}}
+    {{#AudioUS}}<div class="vw-audio"><span class="vw-audio-lb">美</span>{{AudioUS}}</div>{{/AudioUS}}
+  </div>
+
+  <div class="vw-foot">
+    <span class="vw-hint">先看图听音，猜猜它是什么意思</span>
+    <span class="vw-meta">{{BookCode}} · U{{Unit}}</span>
+  </div>
+
+</div>

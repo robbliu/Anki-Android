@@ -32,6 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,6 +49,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ichi2.anki.CollectionManager.withCol
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
@@ -64,17 +66,23 @@ private data class QuizQuestion(
     val cn: String,
     val pos: String,
     val options: List<String> = emptyList(),
+    /** note 里的音节拆分（如 hel-lo），没有就空着 */
+    val syllable: String = "",
 )
 
 private fun buildQuestions(
     pool: List<VikiWord>,
     mode: QuizMode,
+    syllables: Map<String, String> = emptyMap(),
     count: Int = 10,
 ): List<QuizQuestion> {
     if (pool.isEmpty()) return emptyList()
     val picked = pool.shuffled(Random(System.currentTimeMillis())).take(count)
     return picked.map { w ->
-        if (mode == QuizMode.CHOICE) {
+        val syllable = syllables[w.word].orEmpty()
+        if (mode == QuizMode.SPELL) {
+            QuizQuestion(w.word, w.cn, w.pos, syllable = syllable)
+        } else {
             // 干扰项：同册同词性优先 → 同册 → 同词性 → 全池，保证低年级小册子也有 3 个选项
             val sameBook = pool.filter { it.word != w.word && it.cn != w.cn && it.bookCode == w.bookCode }
             val candidates =
@@ -85,9 +93,13 @@ private fun buildQuestions(
                     }
                 }
             val distractors = candidates.shuffled().map { it.cn }.distinct().take(3)
-            QuizQuestion(w.word, w.cn, w.pos, (distractors + w.cn).distinct().shuffled())
-        } else {
-            QuizQuestion(w.word, w.cn, w.pos)
+            QuizQuestion(
+                w.word,
+                w.cn,
+                w.pos,
+                (distractors + w.cn).distinct().shuffled(),
+                syllable,
+            )
         }
     }
 }
@@ -97,8 +109,24 @@ enum class QuizMode(
     val hint: String,
 ) {
     CHOICE("选择题", "看单词，选一个正确的意思"),
+    LISTEN("听音辨义", "只听发音，选一个正确的意思"),
     SPELL("拼写", "看中文，把单词拼出来"),
 }
+
+/** 从集合里读 note 的音节字段（Word → Syllable），失败就返回空表，不影响小测。 */
+private suspend fun loadSyllables(): Map<String, String> =
+    runCatching {
+        val map = mutableMapOf<String, String>()
+        withCol {
+            db.query("select flds from notes").use { cur ->
+                while (cur.moveToNext()) {
+                    val f = (cur.getString(0) ?: "").split('\u001f')
+                    if (f.size > 9 && f[0].isNotBlank() && f[9].isNotBlank()) map[f[0]] = f[9]
+                }
+            }
+        }
+        map
+    }.getOrDefault(emptyMap())
 
 @Composable
 fun VikiQuizScreen(
@@ -112,10 +140,16 @@ fun VikiQuizScreen(
     var index by remember { mutableStateOf(0) }
     var correct by remember { mutableStateOf(0) }
     var finished by remember { mutableStateOf(false) }
+    var syllables by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     val pool = remember(library) { quizPool(library) }
+    val speaker = rememberVikiSpeaker()
+
+    LaunchedEffect(Unit) {
+        if (syllables.isEmpty()) syllables = loadSyllables()
+    }
 
     fun start(next: QuizMode) {
-        val qs = buildQuestions(pool, next)
+        val qs = buildQuestions(pool, next, syllables)
         mode = next
         questions = qs
         index = 0
@@ -153,6 +187,7 @@ fun VikiQuizScreen(
                     mode = mode!!,
                     index = index,
                     total = questions.size,
+                    speaker = speaker,
                     onAnswer = { ok ->
                         if (ok) correct++
                         if (index + 1 >= questions.size) {
@@ -209,6 +244,7 @@ private fun QuizRunner(
     mode: QuizMode,
     index: Int,
     total: Int,
+    speaker: VikiSpeaker,
     onAnswer: (Boolean) -> Unit,
     onQuit: () -> Unit,
 ) {
@@ -220,6 +256,11 @@ private fun QuizRunner(
     var spelled by remember(question) { mutableStateOf("") }
     var spellChecked by remember(question) { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
+
+    // 听音辨义：进入这道题就自动读一遍（音效关掉时 speak 自己会静音）
+    LaunchedEffect(question) {
+        if (mode == QuizMode.LISTEN) speaker.speak(question.word)
+    }
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
@@ -237,47 +278,99 @@ private fun QuizRunner(
         }
 
         VikiCard {
-            if (mode == QuizMode.CHOICE) {
-                Text(
-                    question.word,
-                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp),
-                    color = colors.textPrimary,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center,
-                )
-                Text(
-                    question.pos.ifBlank { " " },
-                    style = MaterialTheme.vikiType.caption,
-                    color = colors.textTertiary,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center,
-                )
-            } else {
-                Text(
-                    question.cn,
-                    style = MaterialTheme.vikiType.definition.copy(fontSize = 28.sp),
-                    color = colors.textPrimary,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center,
-                )
-                Text(
-                    question.pos.ifBlank { " " },
-                    style = MaterialTheme.vikiType.caption,
-                    color = colors.textTertiary,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center,
-                )
-                Text(
-                    "首字母 ${question.word.first().uppercase()} · ${question.word.length} 个字母",
-                    style = MaterialTheme.vikiType.caption,
-                    color = colors.textSecondary,
-                    modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
-                    textAlign = TextAlign.Center,
-                )
+            when (mode) {
+                QuizMode.CHOICE -> {
+                    Text(
+                        question.word,
+                        style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp),
+                        color = colors.textPrimary,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        question.pos.ifBlank { " " },
+                        style = MaterialTheme.vikiType.caption,
+                        color = colors.textTertiary,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+                QuizMode.LISTEN -> {
+                    // 只给声音：大喇叭按钮，点一下再听一遍；答完才揭晓是哪个词
+                    Box(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .size(96.dp)
+                                    .clip(CircleShape)
+                                    .background(colors.primarySoft)
+                                    .clickable { speaker.speak(question.word) },
+                        ) {
+                            Text("🔊", style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp))
+                        }
+                    }
+                    Text(
+                        if (revealed) question.word else "点喇叭再听一遍",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = if (revealed) 26.sp else 15.sp),
+                        color = if (revealed) colors.primary else colors.textSecondary,
+                        modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+                QuizMode.SPELL -> {
+                    Text(
+                        question.cn,
+                        style = MaterialTheme.vikiType.definition.copy(fontSize = 28.sp),
+                        color = colors.textPrimary,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        question.pos.ifBlank { " " },
+                        style = MaterialTheme.vikiType.caption,
+                        color = colors.textTertiary,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .size(56.dp)
+                                    .clip(CircleShape)
+                                    .background(colors.primarySoft)
+                                    .clickable { speaker.speak(question.word) },
+                        ) {
+                            Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
+                        }
+                        Spacer(Modifier.width(dims.space12))
+                        Text(
+                            "听一听",
+                            style = MaterialTheme.vikiType.exampleCn,
+                            color = colors.primary,
+                        )
+                    }
+                    Text(
+                        "首字母 ${question.word.first().uppercase()} · ${question.word.length} 个字母",
+                        style = MaterialTheme.vikiType.caption,
+                        color = colors.textSecondary,
+                        modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                        textAlign = TextAlign.Center,
+                    )
+                }
             }
         }
 
-        if (mode == QuizMode.CHOICE) {
+        if (mode != QuizMode.SPELL) {
             question.options.forEachIndexed { i, option ->
                 val isRight = option == question.cn
                 val bg =
@@ -351,6 +444,13 @@ private fun QuizRunner(
                     style = MaterialTheme.vikiType.exampleCn,
                     color = colors.errorSoft,
                 )
+                if (question.syllable.isNotBlank()) {
+                    Text(
+                        "分音节：${question.syllable.replace("-", " · ")}",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                        color = colors.textSecondary,
+                    )
+                }
                 VikiPrimaryButton(
                     text = "再拼一次",
                     onClick = {
