@@ -53,13 +53,44 @@ import com.ichi2.anki.CollectionManager.withCol
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
-/** 小测范围：已导入分册的词条 */
-private fun quizPool(library: VikiLibrary?): List<VikiWord> {
+/**
+ * 小测范围：只考**已经学过**的词（卡不再是新卡）。
+ * @param scopeCodes null = 全部学过，否则只取这几册
+ * @param learnedWords 已经学过的词（大小写不敏感匹配），null = 不限制
+ */
+private fun quizPool(
+    library: VikiLibrary?,
+    scopeCodes: Set<String>? = null,
+    learnedWords: Set<String>? = null,
+): List<VikiWord> {
     if (library == null) return emptyList()
-    val imported = library.books.filter { it.imported }.map { it.code }.toSet()
+    val imported =
+        library.books
+            .filter { it.imported && (scopeCodes == null || it.code in scopeCodes) }
+            .map { it.code }
+            .toSet()
     if (imported.isEmpty()) return emptyList()
-    return library.words.filter { it.bookCode in imported }
+    val words = library.words.filter { it.bookCode in imported }
+    if (learnedWords == null) return words
+    return words.filter { it.word.lowercase() in learnedWords }
 }
+
+/** 从集合里读「已经不是新卡」的单词（type != 0），失败就返回空集，不影响小测。 */
+private suspend fun loadLearnedWords(): Set<String> =
+    runCatching {
+        val set = mutableSetOf<String>()
+        withCol {
+            db.query(
+                "select n.flds from notes n join cards c on c.nid = n.id where c.type != 0",
+            ).use { cur ->
+                while (cur.moveToNext()) {
+                    val word = (cur.getString(0) ?: "").split('\u001f').firstOrNull().orEmpty()
+                    if (word.isNotBlank()) set.add(word.lowercase())
+                }
+            }
+        }
+        set
+    }.getOrDefault(emptySet())
 
 private data class QuizQuestion(
     val word: String,
@@ -75,6 +106,8 @@ private fun buildQuestions(
     mode: QuizMode,
     syllables: Map<String, String> = emptyMap(),
     count: Int = 10,
+    /** 干扰项兜底：小范围（如只考当前计划）词太少时，从全库借几个不像的词凑够 3 个选项 */
+    fallbackPool: List<VikiWord> = emptyList(),
 ): List<QuizQuestion> {
     if (pool.isEmpty()) return emptyList()
     // 拼写只出「纯字母单词」：短语/句子/带连字符的词塞不进字母格
@@ -86,7 +119,7 @@ private fun buildQuestions(
         if (mode == QuizMode.SPELL) {
             QuizQuestion(w.word, w.cn, w.pos, syllable = syllable)
         } else {
-            // 干扰项：同册同词性优先 → 同册 → 同词性 → 全池，保证低年级小册子也有 3 个选项
+            // 干扰项：同册同词性优先 → 同册 → 同词性 → 全池 → 全库
             val sameBook = pool.filter { it.word != w.word && it.cn != w.cn && it.bookCode == w.bookCode }
             val candidates =
                 sameBook.filter { it.pos == w.pos }.ifEmpty {
@@ -95,7 +128,20 @@ private fun buildQuestions(
                             .ifEmpty { pool.filter { it.word != w.word && it.cn != w.cn } }
                     }
                 }
-            val distractors = candidates.shuffled().map { it.cn }.distinct().take(3)
+            val distractors =
+                candidates.shuffled().map { it.cn }.distinct().take(3).let { picked ->
+                    if (picked.size >= 3) {
+                        picked
+                    } else {
+                        val extra =
+                            fallbackPool
+                                .filter { it.word != w.word && it.cn != w.cn }
+                                .shuffled()
+                                .map { it.cn }
+                                .distinct()
+                        (picked + extra).distinct().take(3)
+                    }
+                }
             QuizQuestion(
                 w.word,
                 w.cn,
@@ -134,6 +180,7 @@ private suspend fun loadSyllables(): Map<String, String> =
 @Composable
 fun VikiQuizScreen(
     library: VikiLibrary?,
+    planCodes: Set<String> = emptySet(),
     onExit: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
@@ -144,15 +191,22 @@ fun VikiQuizScreen(
     var correct by remember { mutableStateOf(0) }
     var finished by remember { mutableStateOf(false) }
     var syllables by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
-    val pool = remember(library) { quizPool(library) }
+    // 小测范围：默认只考「当前计划」里的册；计划为空时退到全部已学
+    var scopeAll by remember { mutableStateOf(planCodes.isEmpty()) }
+    var learnedWords by remember { mutableStateOf<Set<String>?>(null) }
+    val pool =
+        remember(library, planCodes, scopeAll, learnedWords) {
+            quizPool(library, if (scopeAll) null else planCodes, learnedWords)
+        }
     val speaker = rememberVikiSpeaker()
 
     LaunchedEffect(Unit) {
         if (syllables.isEmpty()) syllables = loadSyllables()
+        learnedWords = loadLearnedWords()
     }
 
     fun start(next: QuizMode) {
-        val qs = buildQuestions(pool, next, syllables)
+        val qs = buildQuestions(pool, next, syllables, fallbackPool = library?.words.orEmpty())
         mode = next
         questions = qs
         index = 0
@@ -174,6 +228,9 @@ fun VikiQuizScreen(
             mode == null ->
                 QuizChooser(
                     poolSize = pool.size,
+                    hasPlan = planCodes.isNotEmpty(),
+                    scopeAll = scopeAll,
+                    onScopeAll = { scopeAll = it },
                     onPick = ::start,
                     onBack = onExit,
                 )
@@ -208,6 +265,9 @@ fun VikiQuizScreen(
 @Composable
 private fun QuizChooser(
     poolSize: Int,
+    hasPlan: Boolean,
+    scopeAll: Boolean,
+    onScopeAll: (Boolean) -> Unit,
     onPick: (QuizMode) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -219,6 +279,12 @@ private fun QuizChooser(
     ) {
         Spacer(Modifier.height(dims.space24))
         Text("小测", style = MaterialTheme.vikiType.pageTitle, color = colors.primary)
+        if (hasPlan) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                ScopeChip("当前计划", selected = !scopeAll, modifier = Modifier.weight(1f)) { onScopeAll(false) }
+                ScopeChip("全部已学", selected = scopeAll, modifier = Modifier.weight(1f)) { onScopeAll(true) }
+            }
+        }
         Text(
             if (poolSize == 0) "词库还没导入，先去词库页看看" else "共 $poolSize 个词可以练，一次 10 题",
             style = MaterialTheme.vikiType.caption,
@@ -238,6 +304,32 @@ private fun QuizChooser(
         )
         VikiSecondaryButton(text = "回首页", onClick = onBack)
         Spacer(Modifier.height(dims.space24))
+    }
+}
+
+@Composable
+private fun ScopeChip(
+    label: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier =
+            modifier
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(if (selected) colors.primary else colors.surface)
+                .border(1.dp, colors.outline, RoundedCornerShape(16.dp))
+                .clickable { onClick() },
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
+            color = if (selected) Color.White else colors.textPrimary,
+        )
     }
 }
 

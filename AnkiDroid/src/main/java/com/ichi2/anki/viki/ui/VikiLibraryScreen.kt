@@ -3,6 +3,7 @@
 package com.ichi2.anki.viki.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,10 +40,12 @@ fun VikiLibraryScreen(
     library: VikiLibrary?,
     seriesId: String,
     query: String,
+    planCodes: Set<String>,
     onTab: (VikiTab) -> Unit,
     onSeriesChange: (String) -> Unit,
     onQueryChange: (String) -> Unit,
     onOpenBook: (VikiBook) -> Unit,
+    onTogglePlan: (VikiBook) -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -62,7 +65,7 @@ fun VikiLibraryScreen(
             Spacer(Modifier.height(dims.space8))
             Text("词库", style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.primary)
             Text(
-                "按版本和分册选书，点开就开始学",
+                "勾选要学的册：新词只从勾选的册出，复习会带上以前学过的册",
                 style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                 color = colors.textSecondary,
             )
@@ -81,7 +84,12 @@ fun VikiLibraryScreen(
                     Text("正在读取词库…", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
                 }
                 books.forEach { book ->
-                    BookRow(book = book, onOpen = { onOpenBook(book) })
+                    BookRow(
+                        book = book,
+                        inPlan = book.code in planCodes,
+                        onOpen = { onOpenBook(book) },
+                        onTogglePlan = { onTogglePlan(book) },
+                    )
                 }
             } else {
                 val hits = library?.search(query, seriesId).orEmpty()
@@ -158,12 +166,24 @@ private fun SearchField(
 @Composable
 private fun BookRow(
     book: VikiBook,
+    inPlan: Boolean,
     onOpen: () -> Unit,
+    onTogglePlan: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
-    // 未导入但有词表的册也允许点：点开先进 DeckPicker 去导入 apkg
-    VikiCard(modifier = Modifier.clickable(enabled = book.imported || book.total > 0, onClick = onOpen)) {
+    // 已导入的册：点一下 = 加入/移出学习计划；未导入：点开去 DeckPicker 导入 apkg
+    val clickable = if (book.imported) onTogglePlan else onOpen
+    VikiCard(
+        modifier =
+            Modifier
+                .clickable(enabled = book.imported || book.total > 0, onClick = clickable)
+                .border(
+                    width = if (inPlan) 2.dp else 0.dp,
+                    color = if (inPlan) colors.primary else Color.Transparent,
+                    shape = RoundedCornerShape(dims.cardCorner),
+                ),
+    ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -172,6 +192,18 @@ private fun BookRow(
                     style = MaterialTheme.vikiType.caption.copy(fontSize = 20.sp, fontWeight = FontWeight.SemiBold),
                     color = colors.textPrimary,
                 )
+                if (inPlan) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(colors.primary)
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                    ) {
+                        Text("✓ 在学", style = MaterialTheme.vikiType.ratingHint, color = Color.White)
+                    }
+                    Spacer(Modifier.width(8.dp))
+                }
                 StatusChip(book)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -197,9 +229,9 @@ private fun BookRow(
             }
             if (book.imported) {
                 Text(
-                    "点开继续学",
+                    if (inPlan) "已加入学习计划 · 再点一下移出" else "点一下加入学习计划",
                     style = MaterialTheme.vikiType.ratingHint,
-                    color = colors.primaryDark,
+                    color = if (inPlan) colors.primary else colors.textTertiary,
                 )
             }
             Spacer(Modifier.height(dims.space4))

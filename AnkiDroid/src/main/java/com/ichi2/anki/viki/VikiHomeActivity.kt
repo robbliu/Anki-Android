@@ -12,6 +12,7 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.ichi2.anki.AnkiActivity
 import com.ichi2.anki.DeckPicker
+import com.ichi2.anki.Reviewer
 import com.ichi2.anki.preferences.PreferencesActivity
 import com.ichi2.anki.preferences.VikiSettingsFragment
 import com.ichi2.anki.settings.Prefs
@@ -44,11 +45,14 @@ class VikiHomeActivity : AnkiActivity() {
     private val library = mutableStateOf<VikiLibrary?>(null)
     private val librarySeries = mutableStateOf("BJ")
     private val libraryQuery = mutableStateOf("")
+    /** 学习计划：选中的册 code 集合（存在 pref 里，重启后仍在）。构造期不能读 Context，onCreate 再填 */
+    private val planCodes = mutableStateOf<Set<String>>(emptySet())
     /** 小测是首页卡片区进入的临时页，不占底部导航的四个格 */
     private val quizOpen = mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        planCodes.value = VikiPlan.books(this).toSet()
         // 暖橙底色很浅：浅色主题下必须把状态栏图标改成深色，否则时间/电量几乎看不见
         val isDark =
             when (Prefs.appTheme) {
@@ -67,6 +71,7 @@ class VikiHomeActivity : AnkiActivity() {
                         if (quizOpen.value) {
                             VikiQuizScreen(
                                 library = library.value,
+                                planCodes = planCodes.value,
                                 onExit = { quizOpen.value = false },
                             )
                         } else {
@@ -84,6 +89,7 @@ class VikiHomeActivity : AnkiActivity() {
                                         library = library.value,
                                         seriesId = librarySeries.value,
                                         query = libraryQuery.value,
+                                        planCodes = planCodes.value,
                                         onTab = { target ->
                                             when (target) {
                                                 VikiTab.SETTINGS -> openSettings()
@@ -94,11 +100,15 @@ class VikiHomeActivity : AnkiActivity() {
                                         onSeriesChange = { librarySeries.value = it },
                                         onQueryChange = { libraryQuery.value = it },
                                         onOpenBook = { openDecks() },
+                                        onTogglePlan = { book ->
+                                            VikiPlan.toggle(this@VikiHomeActivity, book.code)
+                                            planCodes.value = VikiPlan.books(this@VikiHomeActivity).toSet()
+                                        },
                                     )
                                 else ->
                                     VikiHomeScreen(
                                         stats = stats.value,
-                                        onStartStudy = ::openDecks,
+                                        onStartStudy = ::startStudy,
                                         onOpenDecks = { tab.value = VikiTab.DECKS },
                                         onOpenReport = { tab.value = VikiTab.REPORT },
                                         onOpenSettings = ::openSettings,
@@ -114,6 +124,8 @@ class VikiHomeActivity : AnkiActivity() {
 
     override fun onResume() {
         super.onResume()
+        // 计划可能在别的页面被改过，回来同步一次
+        planCodes.value = VikiPlan.books(this).toSet()
         // 从复习页回来要刷新进度条与统计，否则会显示上一次的旧数字
         refreshStats()
         refreshLibrary()
@@ -135,6 +147,29 @@ class VikiHomeActivity : AnkiActivity() {
 
     private fun openDecks() {
         startActivity(Intent(this, DeckPicker::class.java))
+    }
+
+    /**
+     * 首页「开始学习/新词/复习」统一入口：不再弹牌组树，
+     * 直接按「学习计划」重建筛牌组（复习跨全书 + 新词只取计划各册）然后进复习页。
+     * 没有计划时把用户送到词库页去勾选教材。
+     */
+    private fun startStudy() {
+        lifecycleScope.launch {
+            val prepared =
+                withContext(Dispatchers.IO) {
+                    runCatching {
+                        VikiDeckPreset.applyIfNeeded(this@VikiHomeActivity)
+                        VikiPlan.prepareStudyDeck(this@VikiHomeActivity)
+                    }.onFailure { android.util.Log.w("VikiPlan", "准备学习牌组失败", it) }.getOrNull()
+                }
+            if (prepared == null) {
+                // 计划为空 / 计划里的册还没导入：去词库页选教材，别把人扔进空牌组树
+                tab.value = VikiTab.DECKS
+                return@launch
+            }
+            startActivity(Reviewer.getIntent(this@VikiHomeActivity))
+        }
     }
 
     private fun openSettings() {
