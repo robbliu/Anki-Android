@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="viki_home_title">Viki 首页</string>
+    <string name="viki_home_action">Viki 首页</string>
+</resources>

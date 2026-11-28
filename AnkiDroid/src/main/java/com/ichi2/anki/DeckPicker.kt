@@ -203,6 +203,7 @@ import com.ichi2.anki.ui.animations.fadeIn
 import com.ichi2.anki.ui.animations.fadeOut
 import com.ichi2.anki.ui.internationalization.sentenceCase
 import com.ichi2.anki.ui.windows.permissions.PermissionsActivity
+import com.ichi2.anki.viki.VikiHomeActivity
 import com.ichi2.anki.utils.Destination
 import com.ichi2.anki.utils.ShortcutUtils
 import com.ichi2.anki.utils.ext.collectInLifecycle
@@ -1593,6 +1594,11 @@ open class DeckPicker :
             R.id.action_create_backup -> {
                 Timber.i("DeckPicker::Create backup")
                 createBackup()
+                return true
+            }
+            R.id.action_viki_home -> {
+                Timber.i("DeckPicker:: Viki 首页")
+                startActivity(Intent(this, VikiHomeActivity::class.java))
                 return true
             }
             else -> return super.onOptionsItemSelected(item)

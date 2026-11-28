@@ -246,6 +246,14 @@
             android:exported="false"
             android:configChanges="keyboardHidden|orientation|screenSize"
             />
+
+        <!-- Viki 首页 / 报告（Compose），入口在 DeckPicker 溢出菜单；暂不设为 launcher，避免绕开首启引导 -->
+        <activity
+            android:name="com.ichi2.anki.viki.VikiHomeActivity"
+            android:exported="false"
+            android:label="@string/viki_home_title"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            />
         <activity
             android:name="com.ichi2.anki.StudyOptionsActivity"
             android:exported="false"

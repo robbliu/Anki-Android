@@ -1,0 +1,275 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Viki Words：首页（今日目标环 + 继续学习 + 三格入口）
+package com.ichi2.anki.viki.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.Canvas
+
+/** 底部导航的四个格子（图标素材还没定稿，先用文字 + 选中短横条，不做假图标） */
+enum class VikiTab(val label: String) {
+    HOME("首页"),
+    DECKS("词库"),
+    REPORT("报告"),
+    SETTINGS("设置"),
+}
+
+@Composable
+fun VikiHomeScreen(
+    stats: VikiStats?,
+    onStartStudy: () -> Unit,
+    onOpenDecks: () -> Unit,
+    onOpenReport: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    val dims = MaterialTheme.vikiDimens
+    Scaffold(
+        containerColor = colors.background,
+        bottomBar = { VikiBottomBar(selected = VikiTab.HOME, onSelect = { tab -> when (tab) { VikiTab.HOME -> Unit; VikiTab.DECKS -> onOpenDecks(); VikiTab.REPORT -> onOpenReport(); else -> onOpenSettings() } }) },
+    ) { padding ->
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = dims.screenEdge),
+            verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+        ) {
+            Spacer(Modifier.height(dims.space8))
+            Text(
+                text = "Viki Words",
+                style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp),
+                color = colors.primary,
+            )
+            Text(
+                text = "每天一点，英语更棒！",
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                color = colors.textSecondary,
+                modifier = Modifier.padding(bottom = dims.space4),
+            )
+
+            // 今日目标
+            VikiCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    GoalRing(
+                        progress = stats?.goalProgress ?: 0f,
+                        top = if (stats == null) "—" else "${(stats.todaySeconds / 60).toInt()}",
+                        bottom = if (stats == null || stats.targetMinutes <= 0) "分钟" else "/${stats.targetMinutes} 分钟",
+                    )
+                    Spacer(Modifier.size(dims.space16))
+                    Column(verticalArrangement = Arrangement.spacedBy(dims.space8)) {
+                        Text("今日目标", style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp), color = colors.textPrimary)
+                        Text(
+                            text = "坚持积累，遇见更好的自己",
+                            style = MaterialTheme.vikiType.caption,
+                            color = colors.textSecondary,
+                        )
+                        Spacer(Modifier.height(dims.space4))
+                        Text(
+                            text = "已学 ${((stats?.todaySeconds ?: 0L) / 60).toInt()} 分钟",
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
+                            color = colors.textPrimary,
+                        )
+                        Text(
+                            text = "连续打卡 ${stats?.streakDays ?: 0} 天",
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
+                            color = colors.textPrimary,
+                        )
+                    }
+                }
+            }
+
+            // 继续学习
+            VikiCard(modifier = Modifier.background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))) {
+                Text(
+                    text = "继续学习",
+                    style = MaterialTheme.vikiType.definition.copy(fontSize = 26.sp),
+                    color = colors.textPrimary,
+                )
+                Text(
+                    text =
+                        if (stats == null) {
+                            "集合还没准备好，稍后再试"
+                        } else {
+                            "今天还有 ${stats.dueNew + stats.dueLrn + stats.dueRev} 张卡：新词 ${stats.dueNew} · 复习 ${stats.dueRev + stats.dueLrn}"
+                        },
+                    style = MaterialTheme.vikiType.caption,
+                    color = colors.textSecondary,
+                    modifier = Modifier.padding(top = dims.space4, bottom = dims.space12),
+                )
+                VikiPrimaryButton(text = "开始学习", onClick = onStartStudy)
+            }
+
+            // 三格入口
+            Row(horizontalArrangement = Arrangement.spacedBy(dims.space12)) {
+                EntryTile(
+                    title = "新词",
+                    caption = "探索新单词",
+                    value = "${stats?.dueNew ?: 0} 个",
+                    tint = colors.accentGreen,
+                    modifier = Modifier.weight(1f),
+                    onClick = onStartStudy,
+                )
+                EntryTile(
+                    title = "复习",
+                    caption = "巩固记忆",
+                    value = "${(stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)} 个",
+                    tint = colors.accentYellow,
+                    modifier = Modifier.weight(1f),
+                    onClick = onStartStudy,
+                )
+                EntryTile(
+                    title = "小测",
+                    caption = "检验成果",
+                    value = "筹备中",
+                    tint = colors.accentBlue,
+                    modifier = Modifier.weight(1f),
+                    onClick = null,
+                )
+            }
+            Spacer(Modifier.height(dims.space24))
+        }
+    }
+}
+
+/** 目标环：轨道 + 进度弧 + 中心数字（不接图片素材，纯 Canvas） */
+@Composable
+private fun GoalRing(
+    progress: Float,
+    top: String,
+    bottom: String,
+) {
+    val colors = MaterialTheme.vikiColors
+    Box(contentAlignment = Alignment.Center) {
+        Canvas(modifier = Modifier.size(118.dp)) {
+            val stroke = 14.dp.toPx()
+            val inset = stroke / 2
+            val arcSize = Size(size.width - stroke, size.height - stroke)
+            drawArc(
+                color = colors.primarySoft,
+                startAngle = 0f,
+                sweepAngle = 360f,
+                useCenter = false,
+                topLeft = Offset(inset, inset),
+                size = arcSize,
+                style = Stroke(width = stroke),
+            )
+            drawArc(
+                color = colors.primary,
+                startAngle = -90f,
+                sweepAngle = 360f * progress.coerceIn(0f, 1f),
+                useCenter = false,
+                topLeft = Offset(inset, inset),
+                size = arcSize,
+                style = Stroke(width = stroke),
+            )
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(text = top, style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.textPrimary)
+            Text(text = bottom, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+        }
+    }
+}
+
+@Composable
+private fun EntryTile(
+    title: String,
+    caption: String,
+    value: String,
+    tint: Color,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)?,
+) {
+    val colors = MaterialTheme.vikiColors
+    Column(
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(MaterialTheme.vikiDimens.cardCorner))
+                .background(tint.copy(alpha = 0.16f))
+                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+                .padding(MaterialTheme.vikiDimens.cardPadding)
+                .heightIn(min = 118.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(title, style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold), color = colors.textPrimary)
+        Text(caption, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+        Spacer(Modifier.height(6.dp))
+        Text(value, style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp), color = colors.textPrimary)
+    }
+}
+
+/** 底部四项导航（§5.6：24dp 图标 + 14sp 文字；素材未定稿，先用文字与短横条） */
+@Composable
+fun VikiBottomBar(
+    selected: VikiTab,
+    onSelect: (VikiTab) -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(colors.surface)
+                .padding(vertical = 10.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        VikiTab.entries.forEach { tab ->
+            val isSelected = tab == selected
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier =
+                    Modifier
+                        .clickable { onSelect(tab) }
+                        .padding(horizontal = 10.dp, vertical = 4.dp),
+            ) {
+                Box(
+                    modifier =
+                        Modifier
+                            .height(3.dp)
+                            .size(width = 18.dp, height = 3.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(if (isSelected) colors.primary else Color.Transparent),
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = tab.label,
+                    style = MaterialTheme.vikiType.ratingHint.copy(fontSize = 14.sp),
+                    color = if (isSelected) colors.primary else colors.textSecondary,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
+    }
+}

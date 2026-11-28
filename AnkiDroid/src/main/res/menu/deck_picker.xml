@@ -44,7 +44,11 @@
                 android:id="@+id/action_empty_cards"
                 android:menuCategory="secondary"
                 tools:title="Empty cards"/>
-        </menu>
+            <item
+        android:id="@+id/action_viki_home"
+        android:title="@string/viki_home_action"
+        ankidroid:showAsAction="never"/>
+</menu>
     </item>
     <!-- Backend string TR.qtAccelCreateBackup() has an & in it -->
     <item
@@ -66,4 +70,8 @@
     <item
         android:id="@+id/action_export_collection"
         android:menuCategory="secondary" />
+    <item
+        android:id="@+id/action_viki_home"
+        android:title="@string/viki_home_action"
+        ankidroid:showAsAction="never"/>
 </menu>
