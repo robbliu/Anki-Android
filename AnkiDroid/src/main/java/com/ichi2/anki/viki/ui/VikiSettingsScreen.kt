@@ -86,12 +86,18 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
         val colors = MaterialTheme.vikiColors
         val dims = MaterialTheme.vikiDimens
 
-        fun putString(key: String, value: String) {
+        fun putString(
+            key: String,
+            value: String,
+        ) {
             prefs.edit().putString(key, value).apply()
             revision++
         }
 
-        fun putBoolean(key: String, value: Boolean) {
+        fun putBoolean(
+            key: String,
+            value: Boolean,
+        ) {
             prefs.edit().putBoolean(key, value).apply()
             revision++
         }
@@ -195,7 +201,13 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
                 ValueRow(
                     title = ctx.getString(R.string.viki_daily_limit_title),
                     summary = ctx.getString(R.string.viki_daily_limit_summary),
-                    value = labelFor(ctx, R.array.viki_daily_limit_values, R.array.viki_daily_limit_entries, prefs.getString(DAILY_LIMIT_KEY, "30") ?: "30"),
+                    value =
+                        labelFor(
+                            ctx,
+                            R.array.viki_daily_limit_values,
+                            R.array.viki_daily_limit_entries,
+                            prefs.getString(DAILY_LIMIT_KEY, "30") ?: "30",
+                        ),
                     onClick = {
                         openOptions(
                             ctx.getString(R.string.viki_daily_limit_title),
@@ -211,7 +223,13 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
                 ValueRow(
                     title = ctx.getString(R.string.viki_deck_preset_title),
                     summary = ctx.getString(R.string.viki_deck_preset_summary),
-                    value = labelFor(ctx, R.array.viki_preset_values, R.array.viki_preset_entries, prefs.getString(PRESET_KEY, "standard") ?: "standard"),
+                    value =
+                        labelFor(
+                            ctx,
+                            R.array.viki_preset_values,
+                            R.array.viki_preset_entries,
+                            prefs.getString(PRESET_KEY, "standard") ?: "standard",
+                        ),
                     onClick = {
                         openOptions(
                             ctx.getString(R.string.viki_deck_preset_title),
@@ -227,7 +245,13 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
                 ValueRow(
                     title = ctx.getString(R.string.viki_new_per_day_title),
                     summary = ctx.getString(R.string.viki_new_per_day_summary),
-                    value = labelFor(ctx, R.array.viki_new_per_day_values, R.array.viki_new_per_day_entries, prefs.getString(NEW_PER_DAY_KEY, "20") ?: "20"),
+                    value =
+                        labelFor(
+                            ctx,
+                            R.array.viki_new_per_day_values,
+                            R.array.viki_new_per_day_entries,
+                            prefs.getString(NEW_PER_DAY_KEY, "20") ?: "20",
+                        ),
                     onClick = {
                         openOptions(
                             ctx.getString(R.string.viki_new_per_day_title),
@@ -338,7 +362,9 @@ private fun migrateLegacyDailyLimit(
     }
 }
 
-private class PinRequest(val action: () -> Unit)
+private class PinRequest(
+    val action: () -> Unit,
+)
 
 @Composable
 private fun SectionTitle(text: String) {
@@ -502,7 +528,7 @@ private fun OptionDialog(
 
 private fun themeRequest(ctx: Context): OptionRequest {
     val prefs = PreferenceManager.getDefaultSharedPreferences(ctx)
-    val values = ctx.resources.getStringArray(R.array.app_theme_values)
+    val values = ctx.resources.getStringArray(R.array.viki_theme_values)
     val labels = ctx.resources.getStringArray(R.array.app_theme_labels)
     val current = prefs.getString(APP_THEME_KEY, "0") ?: "0"
     return OptionRequest("深色模式", values, labels, current) { picked ->
@@ -527,7 +553,7 @@ private fun themeLabel(
     ctx: Context,
     current: String,
 ): String {
-    val values = ctx.resources.getStringArray(R.array.app_theme_values)
+    val values = ctx.resources.getStringArray(R.array.viki_theme_values)
     val labels = ctx.resources.getStringArray(R.array.app_theme_labels)
     val idx = values.indexOf(current)
     return if (idx >= 0) labels[idx] else labels.firstOrNull() ?: current

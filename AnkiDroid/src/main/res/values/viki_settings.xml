@@ -103,4 +103,12 @@
     <!-- 上报异常行（§6.1 D）：默认不显示 -->
     <string name="viki_report_health_key">viki_report_health</string>
     <string name="viki_report_health_title">同步异常，数据已本地留存</string>
+
+    <!-- 深色模式取值：与 common 模块的 app_theme_values 同值（0 跟随系统 / 1 日间 / 2 夜间），
+         这里本地声明一份，方便 Kotlin 侧直接引用 R.array.viki_theme_values -->
+    <string-array name="viki_theme_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
 </resources>
