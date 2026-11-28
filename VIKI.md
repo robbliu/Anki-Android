@@ -38,3 +38,11 @@
 - Secrets 已配置：`VIKI_KEYSTORE_B64`、`VIKI_STOREPWD`、`VIKI_KEYPWD`（均 `ScreenLock2026`）、`VIKI_KEYALIAS=screenlock`。
 - 产物指纹：SHA-256 `3D:A8:FD:77:...:B4:95`，Owner `CN=Screen Lock Release, OU=Family, O=ScreenLock, C=CN` → 与 `com.family.screenlock` 同签名，`WORD_REPORT` 权限可授予。
 - 结论：安装不再需要先卸载（签名稳定）；Viki Words 上仍**未**声明 `uses-permission com.family.screenlock.permission.WORD_REPORT`，上报模块未写。
+
+## 本机 Windows 编译（2026-11-28）
+- 一键脚本：`scripts/build-pc.ps1`（传 JBR toolchain + 同签名 keystore + 出包后自动 aapt2/apksigner 自检）。
+- Gradle toolchain 要求 vendor=JETBRAINS：JBR 21 放 `C:\Users\robb\opt\jbr21`，在 `%USERPROFILE%\.gradle\gradle.properties` 用 `org.gradle.java.installations.paths` 指过去并关 `auto-download`（否则会去连 api.foojay.io，本机连不通）。
+- 配置阶段会执行 `git` 取版本号，MinGit 的 `cmd` 目录必须在 PATH 里，否则报 `problem occurred starting process 'command 'git'''`。
+- 提交钩子在本机跑不通（`./gradlew` 依赖 `cygpath`）：改代码后先 `gradle :AnkiDroid:ktlintFormat`，提交时用 `git commit --no-verify`。
+- 实测：首次全量 9m19s，增量 12~20s；`mergeExtDexFullDebug` 在 16G 机器上无 OOM。
+
