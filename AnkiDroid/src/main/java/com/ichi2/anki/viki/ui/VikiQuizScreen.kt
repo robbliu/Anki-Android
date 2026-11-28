@@ -77,7 +77,10 @@ private fun buildQuestions(
     count: Int = 10,
 ): List<QuizQuestion> {
     if (pool.isEmpty()) return emptyList()
-    val picked = pool.shuffled(Random(System.currentTimeMillis())).take(count)
+    // 拼写只出「纯字母单词」：短语/句子/带连字符的词塞不进字母格
+    val source = if (mode == QuizMode.SPELL) pool.filter { w -> w.word.all { it.isLetter() } } else pool
+    if (source.isEmpty()) return emptyList()
+    val picked = source.shuffled(Random(System.currentTimeMillis())).take(count)
     return picked.map { w ->
         val syllable = syllables[w.word].orEmpty()
         if (mode == QuizMode.SPELL) {
@@ -444,7 +447,8 @@ private fun QuizRunner(
                     style = MaterialTheme.vikiType.exampleCn,
                     color = colors.errorSoft,
                 )
-                if (question.syllable.isNotBlank()) {
+                // 单音节词（bus）不显示，只有真能拆（Mon-day）才有帮助
+                if (question.syllable.contains('-')) {
                     Text(
                         "分音节：${question.syllable.replace("-", " · ")}",
                         style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
