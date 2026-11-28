@@ -63,3 +63,20 @@
   - 「Easy 间隔（4/4/3 天）」未写：旧版对应 `new.ints[1]`，但该后端字符串里检索不到 `ints`（只有 `delays / initialFactor / perDay / ease4 / ivlFct / maxIvl / hardFactor`），盲写会被静默忽略。待真机 dump deck config 后补。
   - 词库页、复习页自绘卡片容器（自动评分）、选择题/拼写小测、报告徽章插画。
   - `styles.xml` 的 `colorBackground` 仍固定 `@color/viki_cream`，深色模式整屏底色偏亮，待真机核过后再改。
+
+## 真机回归 + 词库页（2026-11-28 晚）
+- 真机 `192.168.31.78:46449`（24031PN0DC / HyperOS3 / Android16）装 `viki-1128-1756` 逐页核对，修 5 个真缺陷：
+  1. 首页底栏「报告/设置」点不动 —— 文字落在系统手势区，底栏加 `navigationBarsPadding()` + `heightIn(48..56)`。
+  2. 首页「设置」只弹「出错了，请重试」—— 裸 `Intent(PreferencesActivity)` 缺 `EXTRA_FRAGMENT_NAME`，改 `PreferencesActivity.getIntent(ctx, VikiSettingsFragment::class)`。
+  3. 报告本周柱图数字全错 —— `revlog.time` 是毫秒，原按秒除以 60；标签写死「一…日」，今天被塞进「日」。改毫秒除 60_000 + `LocalDate` 生成标签。
+  4. 设置页行布局挤压 —— `ValueRow`/`SwitchRow` 改「标题+值一行、副标题整行」。
+  5. 复习页换肤未生效 —— `AnswerButtons.getBackgroundColors()` 四档返回同一 ref、`AbstractFlashcardViewer` 重设 flip 背景、`Reviewer` 把答案区涂成纯黑。改四处：四档 viki drawable、`viki_show_answer_ripple`、`viki_review_surface`。
+  6. 附带：浅色主题状态栏白字压奶油底 —— `VikiHomeActivity` 按 `Prefs.appTheme`/`uiMode` 设 `isAppearanceLightStatusBars`。
+- **词库页**（`viki/ui/VikiLibrary.kt` + `VikiLibraryScreen.kt` + `res/raw/viki_library.json`）
+  - 数据：VM 侧 python 把 `wordbank/registry.json` + 已录入的 `BJ-1A.json`/`BS-7A.json` 合成 raw JSON，18 册 / 279 词 / 18558B；`total` 只有 BJ-1A=5、BS-7A=274，其余 0。
+  - 界面：版本分段（北京版/北师大版）+ 搜索（单词或中文释义，限当前版本）+ 分册卡（状态 chip 在学/未开始/已学完/待导入/未收录、进度胶囊、已学 x/y）。
+  - 进度口径：`decks` 表名同时含版本名与册标题（集合里实际是 `Viki Words\x1f北京版\x1f一年级上`），`cards` 按 did 统计 `sum(reps>0)`；`onResume` 重算，复习完回来进度立即变。
+  - 入口：不碰 DeckPicker 主界面，作为 `VikiHomeActivity` 的第三个 Compose tab（`VikiTab.DECKS`）；首页「词库」格与报告页的「词库」都走同一 tab。
+  - 真机实测：北京版一年级上「已学 1/5 词」与集合一致；搜 `hello` 命中 `你好；喂 / int. / 北京版 一年级上`；北师大版七年级上「待导入 · 共 274 词」点开进 DeckPicker（导入入口）。明暗双主题均核对过。
+  - 待补：其余 16 册词表为空，卡片只能显示「未收录」；词库页尚为 raw 内嵌词表，以后接 `wordbank/` 完整数据需要重新生成 `viki_library.json`。
+- **设备状态已还原**：夜间模式回 `yes`，正常重启 App，未改旋转设置。
