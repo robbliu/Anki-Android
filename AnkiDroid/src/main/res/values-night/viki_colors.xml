@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Viki Words 深色（暖橙夜间）：只覆盖复习页皮肤用到的语义色，保证四档按钮不刺眼 -->
+<resources>
+    <color name="viki_review_surface">#1E1915</color>
+    <color name="viki_ans_again">#4A2C25</color>
+    <color name="viki_ans_hard">#3A322C</color>
+    <color name="viki_ans_good">#2C3D2C</color>
+    <color name="viki_ans_easy">#27343F</color>
+    <color name="viki_ans_stroke">#3B302A</color>
+    <color name="viki_ans_text">#F3E6DA</color>
+    <color name="viki_primary_bg">#FFA45C</color>
+</resources>

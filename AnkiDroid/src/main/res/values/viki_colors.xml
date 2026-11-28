@@ -6,4 +6,14 @@
     <color name="viki_orange_light">#FFC46B</color>
     <color name="viki_cream">#FFF7EC</color>
     <color name="viki_ink">#3A2A20</color>
+
+    <!-- 复习页浅色皮肤（跟随明暗）：四档按钮底色 / 描边 / 按钮文字 / 练习区底色 -->
+    <color name="viki_review_surface">#FFF7EC</color>
+    <color name="viki_ans_again">#FFE3DC</color>
+    <color name="viki_ans_hard">#F0EAE4</color>
+    <color name="viki_ans_good">#DFF1DE</color>
+    <color name="viki_ans_easy">#DEEBF8</color>
+    <color name="viki_ans_stroke">#E9DCD0</color>
+    <color name="viki_ans_text">#3A2A20</color>
+    <color name="viki_primary_bg">#FF8A3D</color>
 </resources>

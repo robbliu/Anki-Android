@@ -72,14 +72,14 @@
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/nextTime1"
                     style="@style/AgainButtonTimeStyle"
-                    android:textColor="@color/viki_ink"
+                    android:textColor="@color/viki_ans_text"
                     tools:text="&lt; 10 min" />
 
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/ease1"
                     android:text="@string/ease_button_again"
                     style="@style/AgainButtonEaseStyle"
-                    android:textColor="@color/viki_ink"/>
+                    android:textColor="@color/viki_ans_text"/>
             </LinearLayout>
 
             <LinearLayout
@@ -98,14 +98,14 @@
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/nextTime2"
                     style="@style/HardButtonTimeStyle"
-                    android:textColor="@color/viki_ink"
+                    android:textColor="@color/viki_ans_text"
                     tools:text="2 d" />
 
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/ease2"
                     android:text="@string/ease_button_hard"
                     style="@style/HardButtonEaseStyle"
-                    android:textColor="@color/viki_ink" />
+                    android:textColor="@color/viki_ans_text" />
             </LinearLayout>
 
             <LinearLayout
@@ -124,14 +124,14 @@
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/nextTime3"
                     style="@style/GoodButtonTimeStyle"
-                    android:textColor="@color/viki_ink"
+                    android:textColor="@color/viki_ans_text"
                     tools:text="3 d" />
 
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/ease3"
                     android:text="@string/ease_button_good"
                     style="@style/GoodButtonEaseStyle"
-                    android:textColor="@color/viki_ink"/>
+                    android:textColor="@color/viki_ans_text"/>
             </LinearLayout>
 
             <LinearLayout
@@ -149,14 +149,14 @@
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/nextTime4"
                     style="@style/EasyButtonTimeStyle"
-                    android:textColor="@color/viki_ink"
+                    android:textColor="@color/viki_ans_text"
                     tools:text="4 d" />
 
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/ease4"
                     android:text="@string/ease_button_easy"
                     style="@style/EasyButtonEaseStyle"
-                    android:textColor="@color/viki_ink" />
+                    android:textColor="@color/viki_ans_text" />
             </LinearLayout>
         </LinearLayout>
 
