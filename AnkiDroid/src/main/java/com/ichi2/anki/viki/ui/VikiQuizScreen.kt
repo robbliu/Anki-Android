@@ -363,7 +363,11 @@ private fun QuizRunner(
                         )
                     }
                     Text(
-                        "首字母 ${question.word.first().uppercase()} · ${question.word.length} 个字母",
+                        "首字母 ${question.word.first().uppercase()} · ${question.word.length} 个字母" +
+                            syllableChunks(question.word, question.syllable)
+                                .takeIf { it.size > 1 }
+                                ?.let { " · ${it.size} 个音节" }
+                                .orEmpty(),
                         style = MaterialTheme.vikiType.caption,
                         color = colors.textSecondary,
                         modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
@@ -431,7 +435,14 @@ private fun QuizRunner(
                 }
             }
         } else {
-            SpellBoxes(word = question.word, value = spelled, enabled = !spellChecked, onChange = { spelled = it })
+            SpellBoxes(
+                word = question.word,
+                syllable = question.syllable,
+                value = spelled,
+                enabled = !spellChecked,
+                speaker = speaker,
+                onChange = { spelled = it },
+            )
             if (!spellChecked) {
                 VikiPrimaryButton(
                     text = "检查",
@@ -471,39 +482,122 @@ private fun QuizRunner(
     }
 }
 
+/**
+ * 把音节串拆成可用的分块（Mon-day → [Mon, day]）。
+ * 只有「含连字符、且去掉连字符后与单词完全一致」才认，避免音节表与词对不上时错位。
+ */
+private fun syllableChunks(
+    word: String,
+    syllable: String,
+): List<String> {
+    if (!syllable.contains('-')) return emptyList()
+    val parts = syllable.split('-').filter { it.isNotBlank() }
+    if (parts.size < 2) return emptyList()
+    if (!parts.joinToString("").equals(word, ignoreCase = true)) return emptyList()
+    return parts
+}
+
 /** 字母格：每位 48×56dp，当前格描边主色，已填字 32sp（UI_SPEC §5.5） */
 @Composable
 private fun SpellBoxes(
     word: String,
+    syllable: String,
     value: String,
     enabled: Boolean,
+    speaker: VikiSpeaker,
     onChange: (String) -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
+    val chunks = syllableChunks(word, syllable)
     Box {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-            word.indices.forEach { i ->
-                val letter = value.getOrNull(i)?.toString() ?: ""
-                val isCurrent = enabled && i == value.length
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .heightIn(min = 56.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(colors.surface)
-                            .border(
-                                width = if (isCurrent) 2.dp else 1.dp,
-                                color = if (isCurrent) colors.primary else colors.outline,
-                                shape = RoundedCornerShape(12.dp),
-                            ),
-                ) {
-                    Text(
-                        letter,
-                        style = MaterialTheme.vikiType.definition.copy(fontSize = 32.sp, fontWeight = FontWeight.Bold),
-                        color = colors.textPrimary,
-                    )
+        if (chunks.size >= 2) {
+            // 多音节：按音节分区，一块一块拼；每块上方一个小喇叭只读这个音节
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(26.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                var offset = 0
+                chunks.forEach { chunk ->
+                    val start = offset
+                    offset += chunk.length
+                    Column(modifier = Modifier.weight(chunk.length.toFloat())) {
+                        Row(
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clip(CircleShape)
+                                    .clickable(enabled = enabled) { speaker.speak(chunk) }
+                                    .padding(vertical = 2.dp),
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier.size(30.dp).clip(CircleShape).background(colors.primarySoft),
+                            ) {
+                                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp))
+                            }
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                            chunk.indices.forEach { j ->
+                                val i = start + j
+                                val letter = value.getOrNull(i)?.toString() ?: ""
+                                val isCurrent = enabled && i == value.length
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier =
+                                        Modifier
+                                            .weight(1f)
+                                            .heightIn(min = 56.dp)
+                                            .clip(RoundedCornerShape(12.dp))
+                                            .background(colors.surface)
+                                            .border(
+                                                width = if (isCurrent) 2.dp else 1.dp,
+                                                color = if (isCurrent) colors.primary else colors.outline,
+                                                shape = RoundedCornerShape(12.dp),
+                                            ),
+                                ) {
+                                    Text(
+                                        letter,
+                                        style =
+                                            MaterialTheme.vikiType.definition.copy(
+                                                fontSize = 28.sp,
+                                                fontWeight = FontWeight.Bold,
+                                            ),
+                                        color = colors.textPrimary,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                word.indices.forEach { i ->
+                    val letter = value.getOrNull(i)?.toString() ?: ""
+                    val isCurrent = enabled && i == value.length
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .heightIn(min = 56.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(colors.surface)
+                                .border(
+                                    width = if (isCurrent) 2.dp else 1.dp,
+                                    color = if (isCurrent) colors.primary else colors.outline,
+                                    shape = RoundedCornerShape(12.dp),
+                                ),
+                    ) {
+                        Text(
+                            letter,
+                            style = MaterialTheme.vikiType.definition.copy(fontSize = 32.sp, fontWeight = FontWeight.Bold),
+                            color = colors.textPrimary,
+                        )
+                    }
                 }
             }
         }
