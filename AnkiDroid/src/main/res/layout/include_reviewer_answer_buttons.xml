@@ -59,7 +59,7 @@
 
             <LinearLayout
                 style="@style/FooterButton"
-                android:background="?attr/answerButtonRef"
+                android:background="@drawable/viki_ans_again"
                 android:id="@+id/flashcard_layout_ease1"
                 android:nextFocusRight="@id/flashcard_layout_ease2"
                 android:layout_width="0dip"
@@ -72,17 +72,19 @@
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/nextTime1"
                     style="@style/AgainButtonTimeStyle"
+                    android:textColor="@color/viki_ink"
                     tools:text="&lt; 10 min" />
 
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/ease1"
                     android:text="@string/ease_button_again"
-                    style="@style/AgainButtonEaseStyle"/>
+                    style="@style/AgainButtonEaseStyle"
+                    android:textColor="@color/viki_ink"/>
             </LinearLayout>
 
             <LinearLayout
                 style="@style/FooterButton"
-                android:background="?attr/answerButtonRef"
+                android:background="@drawable/viki_ans_hard"
                 android:id="@+id/flashcard_layout_ease2"
                 android:nextFocusRight="@id/flashcard_layout_ease3"
                 android:nextFocusLeft="@id/flashcard_layout_ease1"
@@ -96,17 +98,19 @@
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/nextTime2"
                     style="@style/HardButtonTimeStyle"
+                    android:textColor="@color/viki_ink"
                     tools:text="2 d" />
 
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/ease2"
                     android:text="@string/ease_button_hard"
-                    style="@style/HardButtonEaseStyle" />
+                    style="@style/HardButtonEaseStyle"
+                    android:textColor="@color/viki_ink" />
             </LinearLayout>
 
             <LinearLayout
                 style="@style/FooterButton"
-                android:background="?attr/answerButtonRef"
+                android:background="@drawable/viki_ans_good"
                 android:id="@+id/flashcard_layout_ease3"
                 android:nextFocusRight="@id/flashcard_layout_ease4"
                 android:nextFocusLeft="@id/flashcard_layout_ease2"
@@ -120,17 +124,19 @@
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/nextTime3"
                     style="@style/GoodButtonTimeStyle"
+                    android:textColor="@color/viki_ink"
                     tools:text="3 d" />
 
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/ease3"
                     android:text="@string/ease_button_good"
-                    style="@style/GoodButtonEaseStyle"/>
+                    style="@style/GoodButtonEaseStyle"
+                    android:textColor="@color/viki_ink"/>
             </LinearLayout>
 
             <LinearLayout
                 style="@style/FooterButton"
-                android:background="?attr/answerButtonRef"
+                android:background="@drawable/viki_ans_easy"
                 android:id="@+id/flashcard_layout_ease4"
                 android:nextFocusLeft="@id/flashcard_layout_ease3"
                 android:layout_width="0dip"
@@ -143,12 +149,14 @@
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/nextTime4"
                     style="@style/EasyButtonTimeStyle"
+                    android:textColor="@color/viki_ink"
                     tools:text="4 d" />
 
                 <com.ichi2.ui.FixedTextView
                     android:id="@+id/ease4"
                     android:text="@string/ease_button_easy"
-                    style="@style/EasyButtonEaseStyle" />
+                    style="@style/EasyButtonEaseStyle"
+                    android:textColor="@color/viki_ink" />
             </LinearLayout>
         </LinearLayout>
 
@@ -158,7 +166,7 @@
             android:layout_height="?minTouchTargetSize"
             android:orientation="vertical"
             android:focusable="true"
-            android:background="?attr/answerButtonRef"
+            android:background="@drawable/viki_show_answer_bg"
             tools:visibility="visible"
             android:theme="@style/HardButton">
 
@@ -166,7 +174,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:textColor="?attr/showAnswerTextColor"
+                android:textColor="@color/white"
                 android:text="@string/show_answer"
                 style="@style/FooterButton" />
         </FrameLayout>

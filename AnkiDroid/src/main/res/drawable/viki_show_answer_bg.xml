@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Viki Words: 主操作按钮（显示答案）橙底胶囊 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FF8A3D" />
+    <corners android:radius="24dp" />
+</shape>
