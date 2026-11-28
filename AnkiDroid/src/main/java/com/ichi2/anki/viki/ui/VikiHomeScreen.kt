@@ -53,6 +53,7 @@ fun VikiHomeScreen(
     onOpenDecks: () -> Unit,
     onOpenReport: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenQuiz: () -> Unit = {},
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -164,10 +165,10 @@ fun VikiHomeScreen(
                 EntryTile(
                     title = "小测",
                     caption = "检验成果",
-                    value = "筹备中",
+                    value = "10 题",
                     tint = colors.accentBlue,
                     modifier = Modifier.weight(1f),
-                    onClick = null,
+                    onClick = onOpenQuiz,
                 )
             }
             Spacer(Modifier.height(dims.space24))

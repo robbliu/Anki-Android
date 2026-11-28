@@ -1482,6 +1482,16 @@ open class Reviewer :
         // (which libanki expects ease to be 2 and 3) can either be hard, good, or easy - depending on num buttons shown
         val background = getBackgroundColors(this)
         val textColor = getTextColors(this)
+        if (vikiRatingModeAuto()) {
+            // UI_SPEC §5.3：自动判断模式下背面不出现四档条，只留一个「下一张」，
+            // 间隔由「看到单词→揭晓答案」的用时映射（>4s 困难、>1.5s 良好、秒答简单）。
+            easeButton1!!.setVisibility(View.GONE)
+            easeButton3!!.setVisibility(View.GONE)
+            easeButton4!!.setVisibility(View.GONE)
+            easeButton2!!.setup(background[2], textColor[2], R.string.viki_next_card)
+            findViewById<View>(R.id.flashcard_layout_ease2)?.setOnClickListener { vikiAnswerAuto() }
+            return
+        }
         easeButton1!!.setVisibility(View.VISIBLE)
         easeButton1!!.setColor(background[0])
         easeButton4!!.setColor(background[3])
@@ -1673,10 +1683,30 @@ open class Reviewer :
 
     override fun displayCardQuestion() {
         statesMutated = false
+        // 自动评分要拿「看到单词 → 揭晓答案」的真实用时，所以正面显示时打点
+        vikiQuestionShownAt = elapsedRealTime
         // show timer, if activated in the deck's preferences
         answerTimer.setupForCard(getColUnsafe, currentCard!!)
         delayedHide(100)
         super.displayCardQuestion()
+    }
+
+    /** 评分方式（设置页 key `viki_rating_mode`）：auto = 背面只留「下一张」，manual = 四档条 */
+    private fun vikiRatingModeAuto(): Boolean = sharedPrefs().getString("viki_rating_mode", "auto") != "manual"
+
+    private var vikiQuestionShownAt = 0L
+
+    /** 自动模式点「下一张」：按揭晓用时映射四档，再正常走调度（与手动模式同一条 answerCard 路径） */
+    private fun vikiAnswerAuto() {
+        if (!easeButton2!!.canPerformClick) return
+        val took = elapsedRealTime - vikiQuestionShownAt
+        val rating =
+            when {
+                took <= 1500L -> Rating.EASY
+                took <= 4000L -> Rating.GOOD
+                else -> Rating.HARD
+            }
+        answerCard(rating)
     }
 
     @VisibleForTesting

@@ -70,6 +70,24 @@
         <item>50</item>
     </string-array>
 
+    <!-- 评分方式（§5.3）：自动判断 = 背面只留「下一张」，四档由揭晓用时映射；手动选择 = 显示四档条。
+         默认自动，避免一年级孩子面对四个他不认识的档位。 -->
+    <string name="viki_rating_mode_key">viki_rating_mode</string>
+    <string name="viki_rating_mode_title">评分方式</string>
+    <string name="viki_rating_mode_summary">自动：只知道点「下一张」，间隔由用时判断；手动：自己挑四档</string>
+    <string-array name="viki_rating_mode_entries">
+        <item>自动判断（默认）</item>
+        <item>手动选择</item>
+    </string-array>
+    <string-array name="viki_rating_mode_values">
+        <item>auto</item>
+        <item>manual</item>
+    </string-array>
+
+    <!-- 自动模式背面唯一按钮 -->
+    <string name="viki_next_card">下一张</string>
+    <string name="viki_rating_again">重来</string>
+
     <!-- 音效 -->
     <string name="viki_sound_enabled_key">viki_sound_enabled</string>
     <string name="viki_sound_enabled_title">音效开关</string>

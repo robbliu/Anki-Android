@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /**
  * 暖橙卡片：白底 + 1dp 描边（§4：卡片用描边替代阴影），圆角 24dp，内边 20dp。
@@ -72,6 +73,38 @@ fun VikiPrimaryButton(
                 text = text,
                 style = MaterialTheme.vikiType.button,
                 color = if (enabled) Color.White else colors.textTertiary,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+/** 次要按钮：透明底 + 1dp 描边，用于「回首页」「退出小测」等不抢主操作的场合。 */
+@Composable
+fun VikiSecondaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    val dimens = MaterialTheme.vikiDimens
+    val colors = MaterialTheme.vikiColors
+    Surface(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heightIn(min = dimens.touchMin)
+                .clip(RoundedCornerShape(dimens.buttonCorner))
+                .clickable(enabled = enabled, onClick = onClick),
+        shape = RoundedCornerShape(dimens.buttonCorner),
+        color = Color.Transparent,
+        border = BorderStroke(1.dp, colors.outline),
+    ) {
+        Box(modifier = Modifier.fillMaxWidth().heightIn(min = dimens.touchMin), contentAlignment = Alignment.Center) {
+            Text(
+                text = text,
+                style = MaterialTheme.vikiType.button.copy(fontSize = 22.sp),
+                color = if (enabled) colors.textSecondary else colors.textTertiary,
                 textAlign = TextAlign.Center,
             )
         }

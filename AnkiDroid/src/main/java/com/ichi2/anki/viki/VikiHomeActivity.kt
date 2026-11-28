@@ -19,6 +19,7 @@ import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.VikiHomeScreen
 import com.ichi2.anki.viki.ui.VikiLibrary
 import com.ichi2.anki.viki.ui.VikiLibraryScreen
+import com.ichi2.anki.viki.ui.VikiQuizScreen
 import com.ichi2.anki.viki.ui.VikiReportScreen
 import com.ichi2.anki.viki.ui.VikiStats
 import com.ichi2.anki.viki.ui.VikiTab
@@ -43,6 +44,8 @@ class VikiHomeActivity : AnkiActivity() {
     private val library = mutableStateOf<VikiLibrary?>(null)
     private val librarySeries = mutableStateOf("BJ")
     private val libraryQuery = mutableStateOf("")
+    /** 小测是首页卡片区进入的临时页，不占底部导航的四个格 */
+    private val quizOpen = mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,39 +64,47 @@ class VikiHomeActivity : AnkiActivity() {
                 setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
                 setContent {
                     VikiTheme {
-                        when (tab.value) {
-                            VikiTab.REPORT ->
-                                VikiReportScreen(
-                                    stats = stats.value,
-                                    dateLabel = dateLabel(),
-                                    onOpenHome = { tab.value = VikiTab.HOME },
-                                    onOpenDecks = { tab.value = VikiTab.DECKS },
-                                    onOpenSettings = ::openSettings,
-                                )
-                            VikiTab.DECKS ->
-                                VikiLibraryScreen(
-                                    library = library.value,
-                                    seriesId = librarySeries.value,
-                                    query = libraryQuery.value,
-                                    onTab = { target ->
-                                        when (target) {
-                                            VikiTab.SETTINGS -> openSettings()
-                                            VikiTab.DECKS -> Unit
-                                            else -> tab.value = target
-                                        }
-                                    },
-                                    onSeriesChange = { librarySeries.value = it },
-                                    onQueryChange = { libraryQuery.value = it },
-                                    onOpenBook = { openDecks() },
-                                )
-                            else ->
-                                VikiHomeScreen(
-                                    stats = stats.value,
-                                    onStartStudy = ::openDecks,
-                                    onOpenDecks = { tab.value = VikiTab.DECKS },
-                                    onOpenReport = { tab.value = VikiTab.REPORT },
-                                    onOpenSettings = ::openSettings,
-                                )
+                        if (quizOpen.value) {
+                            VikiQuizScreen(
+                                library = library.value,
+                                onExit = { quizOpen.value = false },
+                            )
+                        } else {
+                            when (tab.value) {
+                                VikiTab.REPORT ->
+                                    VikiReportScreen(
+                                        stats = stats.value,
+                                        dateLabel = dateLabel(),
+                                        onOpenHome = { tab.value = VikiTab.HOME },
+                                        onOpenDecks = { tab.value = VikiTab.DECKS },
+                                        onOpenSettings = ::openSettings,
+                                    )
+                                VikiTab.DECKS ->
+                                    VikiLibraryScreen(
+                                        library = library.value,
+                                        seriesId = librarySeries.value,
+                                        query = libraryQuery.value,
+                                        onTab = { target ->
+                                            when (target) {
+                                                VikiTab.SETTINGS -> openSettings()
+                                                VikiTab.DECKS -> Unit
+                                                else -> tab.value = target
+                                            }
+                                        },
+                                        onSeriesChange = { librarySeries.value = it },
+                                        onQueryChange = { libraryQuery.value = it },
+                                        onOpenBook = { openDecks() },
+                                    )
+                                else ->
+                                    VikiHomeScreen(
+                                        stats = stats.value,
+                                        onStartStudy = ::openDecks,
+                                        onOpenDecks = { tab.value = VikiTab.DECKS },
+                                        onOpenReport = { tab.value = VikiTab.REPORT },
+                                        onOpenSettings = ::openSettings,
+                                        onOpenQuiz = { quizOpen.value = true },
+                                    )
+                            }
                         }
                     }
                 }

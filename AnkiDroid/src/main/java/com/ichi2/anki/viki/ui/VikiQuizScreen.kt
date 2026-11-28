@@ -1,0 +1,460 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Viki Words：小测页（选择题 / 拼写听写）。
+// 小测独立于日常复习（UI_SPEC §6）：只做练习与反馈，不写调度、不改卡片到期时间。
+package com.ichi2.anki.viki.ui
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
+import kotlin.random.Random
+
+/** 小测范围：已导入分册的词条 */
+private fun quizPool(library: VikiLibrary?): List<VikiWord> {
+    if (library == null) return emptyList()
+    val imported = library.books.filter { it.imported }.map { it.code }.toSet()
+    if (imported.isEmpty()) return emptyList()
+    return library.words.filter { it.bookCode in imported }
+}
+
+private data class QuizQuestion(
+    val word: String,
+    val cn: String,
+    val pos: String,
+    val options: List<String> = emptyList(),
+)
+
+private fun buildQuestions(
+    pool: List<VikiWord>,
+    mode: QuizMode,
+    count: Int = 10,
+): List<QuizQuestion> {
+    if (pool.isEmpty()) return emptyList()
+    val picked = pool.shuffled(Random(System.currentTimeMillis())).take(count)
+    return picked.map { w ->
+        if (mode == QuizMode.CHOICE) {
+            // 干扰项：同册同词性优先 → 同册 → 同词性 → 全池，保证低年级小册子也有 3 个选项
+            val sameBook = pool.filter { it.word != w.word && it.cn != w.cn && it.bookCode == w.bookCode }
+            val candidates =
+                sameBook.filter { it.pos == w.pos }.ifEmpty {
+                    sameBook.ifEmpty {
+                        pool.filter { it.word != w.word && it.cn != w.cn && it.pos == w.pos }
+                            .ifEmpty { pool.filter { it.word != w.word && it.cn != w.cn } }
+                    }
+                }
+            val distractors = candidates.shuffled().map { it.cn }.distinct().take(3)
+            QuizQuestion(w.word, w.cn, w.pos, (distractors + w.cn).distinct().shuffled())
+        } else {
+            QuizQuestion(w.word, w.cn, w.pos)
+        }
+    }
+}
+
+enum class QuizMode(
+    val label: String,
+    val hint: String,
+) {
+    CHOICE("选择题", "看单词，选一个正确的意思"),
+    SPELL("拼写", "看中文，把单词拼出来"),
+}
+
+@Composable
+fun VikiQuizScreen(
+    library: VikiLibrary?,
+    onExit: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    val dims = MaterialTheme.vikiDimens
+    var mode by remember { mutableStateOf<QuizMode?>(null) }
+    var questions by remember { mutableStateOf<List<QuizQuestion>>(emptyList()) }
+    var index by remember { mutableStateOf(0) }
+    var correct by remember { mutableStateOf(0) }
+    var finished by remember { mutableStateOf(false) }
+    val pool = remember(library) { quizPool(library) }
+
+    fun start(next: QuizMode) {
+        val qs = buildQuestions(pool, next)
+        mode = next
+        questions = qs
+        index = 0
+        correct = 0
+        finished = qs.isEmpty()
+    }
+
+    Box(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(colors.background)
+                // 小测没有 Scaffold，必须自己让开状态栏与手势条，否则进度条会跑到状态栏后面
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .padding(horizontal = dims.screenEdge),
+    ) {
+        when {
+            mode == null ->
+                QuizChooser(
+                    poolSize = pool.size,
+                    onPick = ::start,
+                    onBack = onExit,
+                )
+            finished ->
+                QuizResult(
+                    correct = correct,
+                    total = questions.size,
+                    onRetry = { mode?.let { start(it) } },
+                    onExit = onExit,
+                )
+            else ->
+                QuizRunner(
+                    question = questions[index],
+                    mode = mode!!,
+                    index = index,
+                    total = questions.size,
+                    onAnswer = { ok ->
+                        if (ok) correct++
+                        if (index + 1 >= questions.size) {
+                            finished = true
+                        } else {
+                            index++
+                        }
+                    },
+                    onQuit = onExit,
+                )
+        }
+    }
+}
+
+@Composable
+private fun QuizChooser(
+    poolSize: Int,
+    onPick: (QuizMode) -> Unit,
+    onBack: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    val dims = MaterialTheme.vikiDimens
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+    ) {
+        Spacer(Modifier.height(dims.space24))
+        Text("小测", style = MaterialTheme.vikiType.pageTitle, color = colors.primary)
+        Text(
+            if (poolSize == 0) "词库还没导入，先去词库页看看" else "共 $poolSize 个词可以练，一次 10 题",
+            style = MaterialTheme.vikiType.caption,
+            color = colors.textSecondary,
+        )
+        QuizMode.entries.forEach { m ->
+            VikiCard(modifier = Modifier.clickable(enabled = poolSize > 0) { onPick(m) }) {
+                Text(m.label, style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp), color = colors.textPrimary)
+                Text(m.hint, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+            }
+        }
+        Spacer(Modifier.height(dims.space8))
+        Text(
+            "小测只练习，不计入每日学习时长，也不改卡片复习时间",
+            style = MaterialTheme.vikiType.caption,
+            color = colors.textTertiary,
+        )
+        VikiSecondaryButton(text = "回首页", onClick = onBack)
+        Spacer(Modifier.height(dims.space24))
+    }
+}
+
+@Composable
+private fun QuizRunner(
+    question: QuizQuestion,
+    mode: QuizMode,
+    index: Int,
+    total: Int,
+    onAnswer: (Boolean) -> Unit,
+    onQuit: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    val dims = MaterialTheme.vikiDimens
+    var chosen by remember(question) { mutableStateOf(-1) }
+    var revealed by remember(question) { mutableStateOf(false) }
+    val shake = remember(question) { Animatable(0f) }
+    var spelled by remember(question) { mutableStateOf("") }
+    var spellChecked by remember(question) { mutableStateOf(false) }
+    val coroutineScope = rememberCoroutineScope()
+
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+    ) {
+        Spacer(Modifier.height(dims.space12))
+        // 进度：胶囊条 + 7/10
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            VikiPillProgress(
+                progress = (index.toFloat() + 1f) / total,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(dims.space12))
+            Text("${index + 1}/$total", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+        }
+
+        VikiCard {
+            if (mode == QuizMode.CHOICE) {
+                Text(
+                    question.word,
+                    style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp),
+                    color = colors.textPrimary,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                )
+                Text(
+                    question.pos.ifBlank { " " },
+                    style = MaterialTheme.vikiType.caption,
+                    color = colors.textTertiary,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                )
+            } else {
+                Text(
+                    question.cn,
+                    style = MaterialTheme.vikiType.definition.copy(fontSize = 28.sp),
+                    color = colors.textPrimary,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                )
+                Text(
+                    question.pos.ifBlank { " " },
+                    style = MaterialTheme.vikiType.caption,
+                    color = colors.textTertiary,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                )
+                Text(
+                    "首字母 ${question.word.first().uppercase()} · ${question.word.length} 个字母",
+                    style = MaterialTheme.vikiType.caption,
+                    color = colors.textSecondary,
+                    modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
+
+        if (mode == QuizMode.CHOICE) {
+            question.options.forEachIndexed { i, option ->
+                val isRight = option == question.cn
+                val bg =
+                    when {
+                        revealed && isRight -> colors.ratingGood
+                        revealed && i == chosen -> colors.ratingAgain
+                        else -> colors.surface
+                    }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 64.dp)
+                            .offset(x = shake.value.dp)
+                            .clip(RoundedCornerShape(dims.innerCorner))
+                            .background(bg)
+                            .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
+                            .clickable(enabled = !revealed) {
+                                chosen = i
+                                revealed = true
+                                if (!isRight) {
+                                    // 答错：柔红 + 抖动 120ms，不出现「错」字
+                                    coroutineScope.launch {
+                                        shake.animateTo(8f, tween(60))
+                                        shake.animateTo(-8f, tween(60))
+                                        shake.animateTo(0f, tween(60))
+                                    }
+                                }
+                            }
+                            .padding(horizontal = dims.space16, vertical = dims.space12),
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .size(32.dp)
+                                .clip(CircleShape)
+                                .background(colors.primarySoft),
+                    ) {
+                        Text("${i + 1}", style = MaterialTheme.vikiType.caption, color = colors.primaryDark)
+                    }
+                    Spacer(Modifier.width(dims.space12))
+                    Text(option, style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp), color = colors.textPrimary)
+                }
+            }
+            if (revealed) {
+                val isRight = question.options.getOrNull(chosen) == question.cn
+                if (isRight) {
+                    Text("答对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
+                    VikiPrimaryButton(text = "下一题", onClick = { onAnswer(true) })
+                } else {
+                    Text("再试一次，正确答案已标绿", style = MaterialTheme.vikiType.exampleCn, color = colors.errorSoft)
+                    VikiPrimaryButton(text = "下一题", onClick = { onAnswer(false) })
+                }
+            }
+        } else {
+            SpellBoxes(word = question.word, value = spelled, enabled = !spellChecked, onChange = { spelled = it })
+            if (!spellChecked) {
+                VikiPrimaryButton(
+                    text = "检查",
+                    enabled = spelled.length >= question.word.length,
+                    onClick = { spellChecked = true },
+                )
+            } else if (spelled.equals(question.word, ignoreCase = true)) {
+                Text("写对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
+                VikiPrimaryButton(text = "下一题", onClick = { onAnswer(true) })
+            } else {
+                Text(
+                    "再试一次，正确是 ${question.word}",
+                    style = MaterialTheme.vikiType.exampleCn,
+                    color = colors.errorSoft,
+                )
+                VikiPrimaryButton(
+                    text = "再拼一次",
+                    onClick = {
+                        spelled = ""
+                        spellChecked = false
+                    },
+                )
+                VikiSecondaryButton(text = "算了，下一题", onClick = { onAnswer(false) })
+            }
+        }
+        Spacer(Modifier.height(dims.space8))
+        VikiSecondaryButton(text = "退出小测", onClick = onQuit)
+        Spacer(Modifier.height(dims.space24))
+    }
+}
+
+/** 字母格：每位 48×56dp，当前格描边主色，已填字 32sp（UI_SPEC §5.5） */
+@Composable
+private fun SpellBoxes(
+    word: String,
+    value: String,
+    enabled: Boolean,
+    onChange: (String) -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    Box {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+            word.indices.forEach { i ->
+                val letter = value.getOrNull(i)?.toString() ?: ""
+                val isCurrent = enabled && i == value.length
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .heightIn(min = 56.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(colors.surface)
+                            .border(
+                                width = if (isCurrent) 2.dp else 1.dp,
+                                color = if (isCurrent) colors.primary else colors.outline,
+                                shape = RoundedCornerShape(12.dp),
+                            ),
+                ) {
+                    Text(
+                        letter,
+                        style = MaterialTheme.vikiType.definition.copy(fontSize = 32.sp, fontWeight = FontWeight.Bold),
+                        color = colors.textPrimary,
+                    )
+                }
+            }
+        }
+        // 真实输入框铺满整行但整块透明（alpha=0）：点哪格都能唤起键盘，字母按顺序填进格子。
+        // 只把 textStyle 设透明不够——输入法组词（拼音候选）仍会画出来，所以整层隐藏。
+        BasicTextField(
+            value = value,
+            onValueChange = { raw -> onChange(raw.filter { it.isLetter() }.take(word.length)) },
+            enabled = enabled,
+            singleLine = true,
+            // 用 Ascii 不用 Password：Password 会让 Compose 打开 FLAG_SECURE（截图全黑、也无法录屏），
+            // 对家长查看孩子练习反而更糟。
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
+            textStyle = MaterialTheme.vikiType.definition.copy(fontSize = 16.sp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).alpha(0f),
+        )
+    }
+}
+
+@Composable
+private fun QuizResult(
+    correct: Int,
+    total: Int,
+    onRetry: () -> Unit,
+    onExit: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    val dims = MaterialTheme.vikiDimens
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+    ) {
+        Spacer(Modifier.height(dims.space24))
+        VikiCard {
+            Text("小测完成", style = MaterialTheme.vikiType.pageTitle, color = colors.textPrimary)
+            Text(
+                "答对 $correct / $total",
+                style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp),
+                color = colors.primary,
+                modifier = Modifier.padding(top = dims.space8),
+            )
+            Text(
+                when {
+                    total == 0 -> "还没有可以练的词"
+                    correct == total -> "全对，太棒了"
+                    correct * 2 >= total -> "不错，再练一遍会更熟"
+                    else -> "慢慢来，多练几次就好"
+                },
+                style = MaterialTheme.vikiType.exampleCn,
+                color = colors.textSecondary,
+                modifier = Modifier.padding(top = dims.space8),
+            )
+        }
+        VikiPrimaryButton(text = "再测一次", onClick = onRetry, enabled = total > 0)
+        VikiSecondaryButton(text = "回首页", onClick = onExit)
+        Spacer(Modifier.height(dims.space24))
+    }
+}
