@@ -17,10 +17,13 @@ import com.ichi2.anki.preferences.VikiSettingsFragment
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.VikiHomeScreen
+import com.ichi2.anki.viki.ui.VikiLibrary
+import com.ichi2.anki.viki.ui.VikiLibraryScreen
 import com.ichi2.anki.viki.ui.VikiReportScreen
 import com.ichi2.anki.viki.ui.VikiStats
 import com.ichi2.anki.viki.ui.VikiTab
 import com.ichi2.anki.viki.ui.VikiTheme
+import com.ichi2.anki.viki.ui.loadVikiLibraryWithProgress
 import com.ichi2.anki.viki.ui.loadVikiStats
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -37,6 +40,9 @@ import java.time.LocalDate
 class VikiHomeActivity : AnkiActivity() {
     private val tab = mutableStateOf(VikiTab.HOME)
     private val stats = mutableStateOf<VikiStats?>(null)
+    private val library = mutableStateOf<VikiLibrary?>(null)
+    private val librarySeries = mutableStateOf("BJ")
+    private val libraryQuery = mutableStateOf("")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,14 +67,30 @@ class VikiHomeActivity : AnkiActivity() {
                                     stats = stats.value,
                                     dateLabel = dateLabel(),
                                     onOpenHome = { tab.value = VikiTab.HOME },
-                                    onOpenDecks = ::openDecks,
+                                    onOpenDecks = { tab.value = VikiTab.DECKS },
                                     onOpenSettings = ::openSettings,
+                                )
+                            VikiTab.DECKS ->
+                                VikiLibraryScreen(
+                                    library = library.value,
+                                    seriesId = librarySeries.value,
+                                    query = libraryQuery.value,
+                                    onTab = { target ->
+                                        when (target) {
+                                            VikiTab.SETTINGS -> openSettings()
+                                            VikiTab.DECKS -> Unit
+                                            else -> tab.value = target
+                                        }
+                                    },
+                                    onSeriesChange = { librarySeries.value = it },
+                                    onQueryChange = { libraryQuery.value = it },
+                                    onOpenBook = { openDecks() },
                                 )
                             else ->
                                 VikiHomeScreen(
                                     stats = stats.value,
                                     onStartStudy = ::openDecks,
-                                    onOpenDecks = ::openDecks,
+                                    onOpenDecks = { tab.value = VikiTab.DECKS },
                                     onOpenReport = { tab.value = VikiTab.REPORT },
                                     onOpenSettings = ::openSettings,
                                 )
@@ -77,13 +99,26 @@ class VikiHomeActivity : AnkiActivity() {
                 }
             }
         setContentView(root)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 从复习页回来要刷新进度条与统计，否则会显示上一次的旧数字
         refreshStats()
+        refreshLibrary()
     }
 
     private fun refreshStats() {
         lifecycleScope.launch {
             val loaded = withContext(Dispatchers.IO) { loadVikiStats(this@VikiHomeActivity) }
             stats.value = loaded
+        }
+    }
+
+    private fun refreshLibrary() {
+        lifecycleScope.launch {
+            val loaded = withContext(Dispatchers.IO) { loadVikiLibraryWithProgress(this@VikiHomeActivity) }
+            library.value = loaded
         }
     }
 
