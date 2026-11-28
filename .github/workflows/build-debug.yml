@@ -1,13 +1,12 @@
 name: build-debug
 
-# 用于 fork 后免费出 debug APK（ubuntu runner 4C/16G，比本地 2C/3G 稳）
-# 用法：把本文件放到 fork 仓库的 .github/workflows/build-debug.yml，
-# push 后到 Actions 页面下载 artifact，adb install 即可。
+# Viki Words 出包改用云电脑本地 Gradle（scripts/build-local.sh），
+# GitHub 只做代码备份。本 workflow 只在手动触发时跑（兜底/异地复现）。
 
 on:
-  push:
-    branches: ["main", "dev"]
   workflow_dispatch:
+  push:
+    tags: ["v*"]
 
 jobs:
   build:
