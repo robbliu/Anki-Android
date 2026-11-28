@@ -68,7 +68,6 @@ import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import anki.frontend.SetSchedulingStatesRequest
 import anki.scheduler.CardAnswer.Rating
-import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.Snackbar
 import com.ichi2.anki.CollectionManager.TR
 import com.ichi2.anki.CollectionManager.withCol
@@ -557,7 +556,8 @@ open class Reviewer :
         }
 
         val answerArea = findViewById<ViewGroup>(R.id.answer_options_layout)
-        answerArea.setBackgroundColor(MaterialColors.getColor(this, CommonR.attr.showAnswerColor, 0))
+        // Viki Words：答案区不再用上游的深色 showAnswerColor，改跟随皮肤底色（明暗各一套）
+        answerArea.setBackgroundColor(ContextCompat.getColor(this, R.color.viki_review_surface))
         // The bottom inset is painted showAnswerColor by the background, extending the
         // answer area's color underneath the navigation bar - or, in immersive review,
         // down to the screen edge

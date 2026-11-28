@@ -384,16 +384,17 @@ private fun SwitchRow(
     onCheckedChange: (Boolean) -> Unit,
 ) {
     VikiCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(modifier = Modifier.weight(1f)) {
+        Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.vikiDimens.space4)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = title,
+                    modifier = Modifier.weight(1f),
                     style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
                     color = MaterialTheme.vikiColors.textPrimary,
                 )
-                Text(text = summary, style = MaterialTheme.vikiType.caption, color = MaterialTheme.vikiColors.textSecondary)
+                Switch(checked = checked, onCheckedChange = onCheckedChange)
             }
-            Switch(checked = checked, onCheckedChange = onCheckedChange)
+            Text(text = summary, style = MaterialTheme.vikiType.caption, color = MaterialTheme.vikiColors.textSecondary)
         }
     }
 }
@@ -406,22 +407,23 @@ private fun ValueRow(
     onClick: (() -> Unit)? = null,
 ) {
     VikiCard(modifier = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(modifier = Modifier.weight(1f)) {
+        Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.vikiDimens.space4)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = title,
+                    modifier = Modifier.weight(1f),
                     style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
                     color = MaterialTheme.vikiColors.textPrimary,
                 )
-                Text(text = summary, style = MaterialTheme.vikiType.caption, color = MaterialTheme.vikiColors.textSecondary)
+                if (value != null) {
+                    Text(
+                        text = value,
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium),
+                        color = MaterialTheme.vikiColors.primaryDark,
+                    )
+                }
             }
-            if (value != null) {
-                Text(
-                    text = value,
-                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium),
-                    color = MaterialTheme.vikiColors.primaryDark,
-                )
-            }
+            Text(text = summary, style = MaterialTheme.vikiType.caption, color = MaterialTheme.vikiColors.textSecondary)
         }
     }
 }

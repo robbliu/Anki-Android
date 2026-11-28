@@ -87,7 +87,7 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 .use { cur ->
                     while (cur.moveToNext()) {
                         val idx = ((todayStartMs - cur.getLong(0)) / DAY_MS).toInt()
-                        if (idx in 0..6) bars[6 - idx] += cur.getInt(1) / 60
+                        if (idx in 0..6) bars[6 - idx] += cur.getInt(1) / 60_000 // time 列单位是毫秒，除以 60000 得分钟
                     }
                 }
 

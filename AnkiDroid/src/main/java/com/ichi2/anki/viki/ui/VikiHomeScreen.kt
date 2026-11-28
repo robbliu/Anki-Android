@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -196,15 +197,18 @@ private fun GoalRing(
                 size = arcSize,
                 style = Stroke(width = stroke),
             )
-            drawArc(
-                color = colors.primary,
-                startAngle = -90f,
-                sweepAngle = 360f * progress.coerceIn(0f, 1f),
-                useCenter = false,
-                topLeft = Offset(inset, inset),
-                size = arcSize,
-                style = Stroke(width = stroke),
-            )
+            val sweep = 360f * progress.coerceIn(0f, 1f)
+            if (sweep > 0f) {
+                drawArc(
+                    color = colors.primary,
+                    startAngle = -90f,
+                    sweepAngle = sweep,
+                    useCenter = false,
+                    topLeft = Offset(inset, inset),
+                    size = arcSize,
+                    style = Stroke(width = stroke),
+                )
+            }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(text = top, style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.textPrimary)
@@ -256,7 +260,9 @@ fun VikiBottomBar(
             Modifier
                 .fillMaxWidth()
                 .background(colors.surface)
-                .padding(vertical = 10.dp),
+                // 必须给手势条留位：否则 14sp 文字正好压在系统手势区，点「报告/设置」会点不动
+                .navigationBarsPadding()
+                .padding(top = 6.dp, bottom = 6.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -267,6 +273,7 @@ fun VikiBottomBar(
                 modifier =
                     Modifier
                         .clickable { onSelect(tab) }
+                        .heightIn(min = 48.dp, max = 56.dp)
                         .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
                 Box(

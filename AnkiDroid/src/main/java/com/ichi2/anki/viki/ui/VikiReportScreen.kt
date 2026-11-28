@@ -31,6 +31,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.time.LocalDate
+import java.time.format.TextStyle
+import java.util.Locale
 
 @Composable
 fun VikiReportScreen(
@@ -155,15 +158,18 @@ private fun AccuracyRing(accuracy: Float) {
                 size = arcSize,
                 style = Stroke(width = stroke),
             )
-            drawArc(
-                color = colors.primary,
-                startAngle = -90f,
-                sweepAngle = 360f * accuracy.coerceIn(0f, 1f),
-                useCenter = false,
-                topLeft = Offset(inset, inset),
-                size = arcSize,
-                style = Stroke(width = stroke),
-            )
+            val sweep = 360f * accuracy.coerceIn(0f, 1f)
+            if (sweep > 0f) {
+                drawArc(
+                    color = colors.primary,
+                    startAngle = -90f,
+                    sweepAngle = sweep,
+                    useCenter = false,
+                    topLeft = Offset(inset, inset),
+                    size = arcSize,
+                    style = Stroke(width = stroke),
+                )
+            }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
@@ -208,6 +214,12 @@ private fun MetricRow(
     }
 }
 
+/** 中文单字星期标签：周一到周日 */
+private fun weekdayShort(date: LocalDate): String {
+    val full = date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.SIMPLIFIED_CHINESE)
+    return full.removePrefix("星期")
+}
+
 /** 七根柱子 + 顶部数值，纯 Canvas 绘制，最大值为今天的相对高度 */
 @Composable
 private fun WeekBars(
@@ -220,7 +232,9 @@ private fun WeekBars(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.Bottom,
     ) {
-        val labels = listOf("一", "二", "三", "四", "五", "六", "日")
+        // 标签按真实日期算，最后一个是今天（不能写死「一..日」，否则今天落到「日」）
+        val today = LocalDate.now()
+        val labels = (6 downTo 0).map { daysAgo -> weekdayShort(today.minusDays(daysAgo.toLong())) }
         minutes.forEachIndexed { index, value ->
             Column(
                 modifier = Modifier.weight(1f),

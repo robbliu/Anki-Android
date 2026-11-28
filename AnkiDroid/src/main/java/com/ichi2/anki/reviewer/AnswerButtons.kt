@@ -3,12 +3,10 @@
 package com.ichi2.anki.reviewer
 
 import android.content.Context
+import androidx.core.content.ContextCompat
 import com.ichi2.anki.AnkiActivity
+import com.ichi2.anki.R
 import com.ichi2.anki.cardviewer.ViewerCommand
-import com.ichi2.anki.common.android.animationEnabled
-import com.ichi2.anki.common.utils.android.getColorsFromAttrs
-import com.ichi2.anki.common.utils.android.getResFromAttr
-import com.ichi2.anki.common.android.R as CommonR
 
 /**
  * Handles mapping from an answer button to its position.
@@ -68,22 +66,21 @@ enum class AnswerButtons {
         }
 
     companion object {
-        fun getBackgroundColors(ctx: AnkiActivity): IntArray {
-            // One drawable for every ease: it takes the color from the button theme
-            val attr = if (ctx.animationEnabled()) CommonR.attr.answerButtonRippleRef else CommonR.attr.answerButtonRef
-            val background = getResFromAttr(ctx, attr)
-            return IntArray(entries.size) { background }
-        }
-
-        fun getTextColors(ctx: Context): IntArray =
-            getColorsFromAttrs(
-                ctx,
-                intArrayOf(
-                    CommonR.attr.againButtonTextColor,
-                    CommonR.attr.hardButtonTextColor,
-                    CommonR.attr.goodButtonTextColor,
-                    CommonR.attr.easyButtonTextColor,
-                ),
+        /**
+         * Viki Words：四档按钮不再共用上游同一个 drawable（那会让布局里的皮肤被运行时覆盖），
+         * 每档单独给一套「暖橙童趣」底色，明暗由 values / values-night 的语义色决定。
+         */
+        fun getBackgroundColors(ctx: AnkiActivity): IntArray =
+            intArrayOf(
+                R.drawable.viki_ans_again,
+                R.drawable.viki_ans_hard,
+                R.drawable.viki_ans_good,
+                R.drawable.viki_ans_easy,
             )
+
+        fun getTextColors(ctx: Context): IntArray {
+            val color = ContextCompat.getColor(ctx, R.color.viki_ans_text)
+            return IntArray(entries.size) { color }
+        }
     }
 }

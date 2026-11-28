@@ -16,4 +16,5 @@
     <color name="viki_ans_stroke">#E9DCD0</color>
     <color name="viki_ans_text">#3A2A20</color>
     <color name="viki_primary_bg">#FF8A3D</color>
+    <color name="viki_ripple">#33FF8A3D</color>
 </resources>

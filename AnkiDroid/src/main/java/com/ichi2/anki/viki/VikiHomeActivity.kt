@@ -3,14 +3,19 @@
 package com.ichi2.anki.viki
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.ichi2.anki.AnkiActivity
 import com.ichi2.anki.DeckPicker
 import com.ichi2.anki.preferences.PreferencesActivity
+import com.ichi2.anki.preferences.VikiSettingsFragment
+import com.ichi2.anki.settings.Prefs
+import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.VikiHomeScreen
 import com.ichi2.anki.viki.ui.VikiReportScreen
 import com.ichi2.anki.viki.ui.VikiStats
@@ -35,6 +40,16 @@ class VikiHomeActivity : AnkiActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 暖橙底色很浅：浅色主题下必须把状态栏图标改成深色，否则时间/电量几乎看不见
+        val isDark =
+            when (Prefs.appTheme) {
+                AppTheme.NIGHT -> true
+                AppTheme.DAY -> false
+                else ->
+                    (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                        Configuration.UI_MODE_NIGHT_YES
+            }
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !isDark
         val root =
             ComposeView(this).apply {
                 setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
@@ -77,7 +92,8 @@ class VikiHomeActivity : AnkiActivity() {
     }
 
     private fun openSettings() {
-        startActivity(Intent(this, PreferencesActivity::class.java))
+        // 不能直接 new Intent：PreferencesActivity 走 SingleFragmentActivity，缺 EXTRA_FRAGMENT_NAME 会 toast「出错了，请重试」然后 finish
+        startActivity(PreferencesActivity.getIntent(this, VikiSettingsFragment::class))
     }
 
     private fun dateLabel(): String {
