@@ -269,6 +269,7 @@ class HeaderFragment : SettingsFragment() {
         @StringRes
         fun getHeaderKeyForFragment(fragment: Fragment): Int? =
             when (fragment) {
+                is VikiSettingsFragment -> R.string.viki_settings_screen_key
                 is GeneralSettingsFragment -> R.string.pref_general_screen_key
                 is ReviewingSettingsFragment, is TimeboxSettingsFragment -> R.string.pref_reviewing_screen_key
                 is SyncSettingsFragment, is CustomSyncServerSettingsFragment -> R.string.pref_sync_screen_key

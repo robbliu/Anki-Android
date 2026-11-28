@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+  ~ Viki Words：设置页（UI_SPEC §6.1 A 组 + D 组上报异常提示）
+  -->
+<resources>
+    <string name="viki_settings_screen_key">vikiSettingsScreen</string>
+    <string name="viki_settings_title">Viki 设置</string>
+
+    <string name="viki_cat_study">学习</string>
+    <string name="viki_cat_about">关于</string>
+
+    <!-- 每日时长上限：只封顶计分时长，不锁使用 -->
+    <string name="viki_daily_limit_key">viki_daily_limit_min</string>
+    <string name="viki_daily_limit_title">每日时长上限</string>
+    <string name="viki_daily_limit_summary">到上限后不再累加计分时长，学习不受影响</string>
+    <string-array name="viki_daily_limit_entries">
+        <item>10 分钟</item>
+        <item>20 分钟</item>
+        <item>30 分钟</item>
+        <item>45 分钟</item>
+        <item>60 分钟</item>
+        <item>不限</item>
+    </string-array>
+    <string-array name="viki_daily_limit_values">
+        <item>10</item>
+        <item>20</item>
+        <item>30</item>
+        <item>45</item>
+        <item>60</item>
+        <item>0</item>
+    </string-array>
+
+    <!-- 到点锁定：家长锁，默认关 -->
+    <string name="viki_block_when_done_key">viki_block_when_done</string>
+    <string name="viki_block_when_done_title">到点锁定</string>
+    <string name="viki_block_when_done_summary">开：达到时长上限就挡出学习页；关：只提示不打断</string>
+
+    <string name="viki_parent_pin_key">viki_parent_pin</string>
+    <string name="viki_pin_title">家长密码</string>
+    <string name="viki_pin_set_message">首次使用请设置 4 位家长密码（以后改这个开关要输密码）</string>
+    <string name="viki_pin_verify_message">请输入家长密码</string>
+    <string name="viki_pin_wrong">密码不对</string>
+    <string name="viki_pin_invalid">请输入 4 位数字</string>
+
+    <!-- 屏幕常亮：复用 Anki keepScreenOn -->
+    <string name="viki_keep_screen_on_title">屏幕常亮</string>
+    <string name="viki_keep_screen_on_summary">做题时不自动黑屏</string>
+
+    <!-- 版本 / 许可 -->
+    <string name="viki_version_key">viki_version</string>
+    <string name="viki_version_title">版本</string>
+    <string name="viki_license_key">viki_license</string>
+    <string name="viki_license_title">开源许可</string>
+    <string name="viki_license_summary">GPL-3.0-or-later；基于 AnkiDroid</string>
+
+    <!-- 上报异常行（§6.1 D）：默认不显示 -->
+    <string name="viki_report_health_key">viki_report_health</string>
+    <string name="viki_report_health_title">同步异常，数据已本地留存</string>
+</resources>

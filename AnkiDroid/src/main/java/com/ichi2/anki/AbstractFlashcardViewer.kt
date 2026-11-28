@@ -69,8 +69,6 @@ import androidx.lifecycle.Lifecycle.State.RESUMED
 import androidx.lifecycle.lifecycleScope
 import anki.collection.OpChanges
 import anki.scheduler.CardAnswer.Rating
-import com.ichi2.anki.libanki.CardType
-import com.ichi2.anki.report.WordReport
 import com.drakeet.drawer.FullDraggableContainer
 import com.google.android.material.snackbar.Snackbar
 import com.ichi2.anki.AbstractFlashcardViewer.Signal.Companion.toSignal
@@ -122,6 +120,7 @@ import com.ichi2.anki.dialogs.tags.TagsDialogFactory
 import com.ichi2.anki.dialogs.tags.TagsDialogListener
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.libanki.CardId
+import com.ichi2.anki.libanki.CardType
 import com.ichi2.anki.libanki.Collection
 import com.ichi2.anki.libanki.DeckId
 import com.ichi2.anki.libanki.Decks
@@ -136,6 +135,7 @@ import com.ichi2.anki.observability.undoableOp
 import com.ichi2.anki.pages.PostRequestBridge
 import com.ichi2.anki.pages.PostRequestHandler
 import com.ichi2.anki.pages.PostRequestUri
+import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.reviewer.AutomaticAnswer
 import com.ichi2.anki.reviewer.AutomaticAnswer.AutomaticallyAnswered
 import com.ichi2.anki.reviewer.AutomaticAnswerAction
@@ -195,6 +195,9 @@ abstract class AbstractFlashcardViewer :
     PostRequestHandler {
     private var ttsInitialized = false
     private var replayOnTtsInit = false
+
+    // Viki Words：到点锁定的弹窗每次进入只弹一次，避免 finish 前重复弹出
+    private var goalLockDialogShown = false
 
     @VisibleForTesting
     val jsApi by lazy { AnkiDroidJsAPI(this) }
@@ -627,6 +630,17 @@ abstract class AbstractFlashcardViewer :
     override fun onResume() {
         super.onResume()
         WordReport.begin(this)
+        // Viki Words：家长开了「到点锁定」且今天已到上限 → 挡出学习页（预览器不拦）
+        if (this is com.ichi2.anki.Reviewer && !goalLockDialogShown && WordReport.goalLocked(this)) {
+            goalLockDialogShown = true
+            android.app.AlertDialog
+                .Builder(this)
+                .setTitle("今天目标完成啦")
+                .setMessage("已开启到点锁定，明天再来吧。休息一下眼睛～")
+                .setPositiveButton("知道了") { _, _ -> finish() }
+                .setCancelable(false)
+                .show()
+        }
         gestureDetectorImpl.startShakeDetector()
         if (this::cardMediaPlayer.isInitialized) {
             launchCatchingTask {
@@ -883,11 +897,12 @@ abstract class AbstractFlashcardViewer :
                     WordReport.onAnswer(this@AbstractFlashcardViewer, card.type == CardType.New, rating != Rating.AGAIN)
                 }
                 if (WordReport.consumeGoalNotification(this@AbstractFlashcardViewer)) {
-                    android.widget.Toast.makeText(
-                        this@AbstractFlashcardViewer,
-                        "今天目标完成啦，明天继续",
-                        android.widget.Toast.LENGTH_SHORT,
-                    ).show()
+                    android.widget.Toast
+                        .makeText(
+                            this@AbstractFlashcardViewer,
+                            "今天目标完成啦，明天继续",
+                            android.widget.Toast.LENGTH_SHORT,
+                        ).show()
                 }
 
                 answerCardInner(rating)

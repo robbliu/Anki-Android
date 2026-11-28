@@ -9,6 +9,7 @@ import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import androidx.preference.PreferenceManager
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
@@ -27,12 +28,16 @@ object WordReport {
     private const val KEY_DAY = "day"
     private const val KEY_DAY_SEC = "day_sec"
 
+    // 连续拿不到回执的次数（§6.1 D：≥3 时设置页顶部浮出灰行）
+    private const val KEY_UNKNOWN_STREAK = "unknown_streak"
+
     private const val ACTION = "com.family.screenlock.REPORT_WORD"
     private const val TARGET_PKG = "com.family.screenlock"
     private const val TARGET_CLS = "com.family.screenlock.WordReportReceiver"
 
     private const val MAX_QUEUE = 200
-    private const val PREF_LIMIT_MIN = "viki_daily_limit_min"   // 0 = 不限
+    private const val PREF_LIMIT_MIN = "viki_daily_limit_min" // 0 = 不限
+    private const val PREF_BLOCK = "viki_block_when_done"
     private const val DEFAULT_LIMIT_MIN = 30
     private const val KEY_GOAL_NOTIFIED = "goal_notified_day"
     private const val GAP_CAP_MS = 120_000L
@@ -54,7 +59,10 @@ object WordReport {
 
     // ---------------------------------------------------------------- 会话
 
-    fun begin(ctx: Context, type: String = "study") {
+    fun begin(
+        ctx: Context,
+        type: String = "study",
+    ) {
         val existing = current
         if (existing != null && existing.type == type) return
         close(ctx, "back")
@@ -64,7 +72,11 @@ object WordReport {
     }
 
     /** 每题作答调用一次；isNew=首学卡，isCorrect=非「忘记」 */
-    fun onAnswer(ctx: Context, isNew: Boolean, isCorrect: Boolean) {
+    fun onAnswer(
+        ctx: Context,
+        isNew: Boolean,
+        isCorrect: Boolean,
+    ) {
         val s = current ?: return
         val now = System.currentTimeMillis()
         // 有效时长：两次作答间隔超过 2 分钟视为离开，只按 2 分钟计
@@ -77,9 +89,15 @@ object WordReport {
     }
 
     /** 会话结束：正常返回 / 息屏 / 被杀前回调 */
-    fun end(ctx: Context, exitReason: String) = close(ctx, exitReason)
+    fun end(
+        ctx: Context,
+        exitReason: String,
+    ) = close(ctx, exitReason)
 
-    private fun close(ctx: Context, exitReason: String) {
+    private fun close(
+        ctx: Context,
+        exitReason: String,
+    ) {
         val s = current ?: return
         current = null
         val now = System.currentTimeMillis()
@@ -97,11 +115,19 @@ object WordReport {
 
     // ---------------------------------------------------------------- payload
 
-    private fun buildPayload(ctx: Context, s: Session, exitReason: String): String {
+    private fun buildPayload(
+        ctx: Context,
+        s: Session,
+        exitReason: String,
+    ): String {
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val today = dayString(System.currentTimeMillis())
         if (prefs.getString(KEY_DAY, null) != today) {
-            prefs.edit().putString(KEY_DAY, today).putLong(KEY_DAY_SEC, 0L).apply()
+            prefs
+                .edit()
+                .putString(KEY_DAY, today)
+                .putLong(KEY_DAY_SEC, 0L)
+                .apply()
         }
         val usedSec = prefs.getLong(KEY_DAY_SEC, 0L)
         val limitSec = dailyLimitSec(ctx)
@@ -109,28 +135,39 @@ object WordReport {
         val cappedMs = (s.durationMs / 1000).coerceAtMost(remaining).let { it * 1000 }
         prefs.edit().putLong(KEY_DAY_SEC, usedSec + cappedMs / 1000).apply()
 
-        return JSONObject().apply {
-            put("session_id", s.id)
-            put("session_type", s.type)
-            put("duration_ms", cappedMs)
-            put("new_count", s.newCount)
-            put("review_count", s.reviewCount)
-            put("answer_count", s.answerCount)
-            put("correct_count", s.correctCount)
-            put("first_answer_count", s.answerCount)
-            put("started_at", iso8601(s.startedAt))
-            put("ended_at", iso8601(System.currentTimeMillis()))
-            put("exit_reason", exitReason)
-            put("idle_ms", 0)
-            put("offline", true)
-            put("suspicious", false)
-        }.toString()
+        return JSONObject()
+            .apply {
+                put("session_id", s.id)
+                put("session_type", s.type)
+                put("duration_ms", cappedMs)
+                put("new_count", s.newCount)
+                put("review_count", s.reviewCount)
+                put("answer_count", s.answerCount)
+                put("correct_count", s.correctCount)
+                put("first_answer_count", s.answerCount)
+                put("started_at", iso8601(s.startedAt))
+                put("ended_at", iso8601(System.currentTimeMillis()))
+                put("exit_reason", exitReason)
+                put("idle_ms", 0)
+                put("offline", true)
+                put("suspicious", false)
+            }.toString()
     }
 
     /** 每日计分时长上限（秒）；0 表示不限。只封顶计分，不锁使用 */
     fun dailyLimitSec(ctx: Context): Long {
-        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val min = prefs.getInt(PREF_LIMIT_MIN, DEFAULT_LIMIT_MIN)
+        // 设置页（Viki 设置）写的是 Anki 默认 SharedPreferences，值为字符串 "10".."60"/"0"
+        val appPrefs = PreferenceManager.getDefaultSharedPreferences(ctx)
+        val raw = appPrefs.getString(PREF_LIMIT_MIN, null)
+        val min =
+            if (raw != null) {
+                raw.toIntOrNull() ?: DEFAULT_LIMIT_MIN
+            } else {
+                // 兼容旧版本：值写在 viki_word_report 里的 Int
+                ctx
+                    .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    .getInt(PREF_LIMIT_MIN, DEFAULT_LIMIT_MIN)
+            }
         return if (min <= 0) 0 else min.toLong() * 60
     }
 
@@ -157,28 +194,87 @@ object WordReport {
         return true
     }
 
-    /** 家长开关：到点锁定（默认关，需要家长密码，UI 未落地前直接读 pref） */
-    fun blockWhenGoalReached(ctx: Context): Boolean =
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("viki_block_when_done", false)
+    /** 家长开关：到点锁定（默认关，需家长密码；设置页「Viki 设置」里改） */
+    fun blockWhenGoalReached(ctx: Context): Boolean {
+        val appPrefs = PreferenceManager.getDefaultSharedPreferences(ctx)
+        if (appPrefs.contains(PREF_BLOCK)) return appPrefs.getBoolean(PREF_BLOCK, false)
+        // 兼容旧版本：值写在 viki_word_report 里
+        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(PREF_BLOCK, false)
+    }
+
+    /** 到点锁定生效中：开了开关且今天已到上限 */
+    fun goalLocked(ctx: Context): Boolean {
+        if (!blockWhenGoalReached(ctx)) return false
+        val limit = dailyLimitSec(ctx)
+        return limit > 0 && todayUsedSec(ctx) >= limit
+    }
+
+    // ---------------------------------------------------------------- 上报健康度（§6.1 D）
+
+    /** 连续拿不到回执的次数；一次 accepted/duplicate 后清零 */
+    fun unknownStreak(ctx: Context): Int = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY_UNKNOWN_STREAK, 0)
+
+    /** 待续传（pending/unknown）条数 */
+    fun pendingCount(ctx: Context): Int {
+        val arr = JSONArray(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_QUEUE, "[]"))
+        var n = 0
+        for (i in 0 until arr.length()) {
+            val o = arr.optJSONObject(i) ?: continue
+            if (o.optString("state") in setOf("pending", "unknown")) n++
+        }
+        return n
+    }
+
+    /** 手动重发：清掉异常计数并把 pending/unknown 全部重发一次 */
+    fun retryNow(ctx: Context) {
+        ctx
+            .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putInt(KEY_UNKNOWN_STREAK, 0)
+            .apply()
+        flushQueue(ctx)
+    }
+
+    private fun bumpStreak(
+        ctx: Context,
+        reset: Boolean,
+    ) {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (reset) {
+            if (prefs.getInt(KEY_UNKNOWN_STREAK, 0) != 0) prefs.edit().putInt(KEY_UNKNOWN_STREAK, 0).apply()
+        } else {
+            prefs.edit().putInt(KEY_UNKNOWN_STREAK, prefs.getInt(KEY_UNKNOWN_STREAK, 0) + 1).apply()
+        }
+    }
 
     // ---------------------------------------------------------------- 队列
 
-    private fun enqueue(ctx: Context, sid: String, payload: String) {
+    private fun enqueue(
+        ctx: Context,
+        sid: String,
+        payload: String,
+    ) {
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val arr = JSONArray(prefs.getString(KEY_QUEUE, "[]"))
-        val entry = JSONObject().apply {
-            put("session_id", sid)
-            put("payload", payload)
-            put("state", "pending")
-            put("attempts", 0)
-            put("ts", System.currentTimeMillis())
-        }
+        val entry =
+            JSONObject().apply {
+                put("session_id", sid)
+                put("payload", payload)
+                put("state", "pending")
+                put("attempts", 0)
+                put("ts", System.currentTimeMillis())
+            }
         arr.put(entry)
         while (arr.length() > MAX_QUEUE) arr.remove(0)
         prefs.edit().putString(KEY_QUEUE, arr.toString()).apply()
     }
 
-    private fun setState(ctx: Context, sid: String, state: String, detail: String? = null) {
+    private fun setState(
+        ctx: Context,
+        sid: String,
+        state: String,
+        detail: String? = null,
+    ) {
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val arr = JSONArray(prefs.getString(KEY_QUEUE, "[]"))
         for (i in 0 until arr.length()) {
@@ -225,53 +321,71 @@ object WordReport {
      * 显式有序广播 + 回执。判定必须同时看 resultCode 与 extras（§9.8）：
      * 无接收方或无权限时 resultCode 仍是初始值、extras 为空。
      */
-    private fun send(ctx: Context, sid: String, payload: String) {
-        val intent = Intent(ACTION).apply {
-            setComponent(ComponentName(TARGET_PKG, TARGET_CLS))
-            putExtra("payload", payload)
-        }
+    private fun send(
+        ctx: Context,
+        sid: String,
+        payload: String,
+    ) {
+        val intent =
+            Intent(ACTION).apply {
+                setComponent(ComponentName(TARGET_PKG, TARGET_CLS))
+                putExtra("payload", payload)
+            }
         val appCtx = ctx.applicationContext
         val handler = Handler(Looper.getMainLooper())
         var settled = false
-        val timeout = Runnable {
-            if (!settled) {
-                settled = true
-                Log.w(TAG, "session $sid 回执超时 → unknown")
-                setState(appCtx, sid, "unknown", "timeout")
-            }
-        }
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(c: Context, intent: Intent) {
-                if (settled) return
-                settled = true
-                handler.removeCallbacks(timeout)
-                val extras = getResultExtras(false)
-                val hasDay = extras?.containsKey("day") == true
-                val sec = extras?.getInt("today_duration_sec", -1) ?: -1
-                if (sec >= 0) {
-                    appCtx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                        .edit().putLong("last_today_sec", sec.toLong()).apply()
-                }
-                when {
-                    resultCode == 0 && hasDay -> {
-                        setState(appCtx, sid, "accepted")
-                        Log.i(TAG, "session $sid accepted today_sec=$sec")
-                    }
-                    resultCode == 1 && hasDay -> {
-                        setState(appCtx, sid, "duplicate")
-                        Log.i(TAG, "session $sid duplicate")
-                    }
-                    resultCode == 2 -> {
-                        setState(appCtx, sid, "rejected", resultData)
-                        Log.w(TAG, "session $sid rejected: $resultData")
-                    }
-                    else -> {
-                        setState(appCtx, sid, "unknown", "no_receiver")
-                        Log.w(TAG, "session $sid 无回执（缺接收方/无权限）→ unknown")
-                    }
+        val timeout =
+            Runnable {
+                if (!settled) {
+                    settled = true
+                    Log.w(TAG, "session $sid 回执超时 → unknown")
+                    setState(appCtx, sid, "unknown", "timeout")
+                    bumpStreak(appCtx, reset = false)
                 }
             }
-        }
+        val receiver =
+            object : BroadcastReceiver() {
+                override fun onReceive(
+                    c: Context,
+                    intent: Intent,
+                ) {
+                    if (settled) return
+                    settled = true
+                    handler.removeCallbacks(timeout)
+                    val extras = getResultExtras(false)
+                    val hasDay = extras?.containsKey("day") == true
+                    val sec = extras?.getInt("today_duration_sec", -1) ?: -1
+                    if (sec >= 0) {
+                        appCtx
+                            .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                            .edit()
+                            .putLong("last_today_sec", sec.toLong())
+                            .apply()
+                    }
+                    when {
+                        resultCode == 0 && hasDay -> {
+                            setState(appCtx, sid, "accepted")
+                            bumpStreak(appCtx, reset = true)
+                            Log.i(TAG, "session $sid accepted today_sec=$sec")
+                        }
+                        resultCode == 1 && hasDay -> {
+                            setState(appCtx, sid, "duplicate")
+                            bumpStreak(appCtx, reset = true)
+                            Log.i(TAG, "session $sid duplicate")
+                        }
+                        resultCode == 2 -> {
+                            setState(appCtx, sid, "rejected", resultData)
+                            bumpStreak(appCtx, reset = true)
+                            Log.w(TAG, "session $sid rejected: $resultData")
+                        }
+                        else -> {
+                            setState(appCtx, sid, "unknown", "no_receiver")
+                            bumpStreak(appCtx, reset = false)
+                            Log.w(TAG, "session $sid 无回执（缺接收方/无权限）→ unknown")
+                        }
+                    }
+                }
+            }
         handler.postDelayed(timeout, ACK_TIMEOUT_MS)
         try {
             appCtx.sendOrderedBroadcast(intent, null, receiver, handler, android.app.Activity.RESULT_CANCELED, null, null)
@@ -280,6 +394,7 @@ object WordReport {
             handler.removeCallbacks(timeout)
             Log.w(TAG, "session $sid 发送异常: ${e.message}")
             setState(appCtx, sid, "unknown", "exception")
+            bumpStreak(appCtx, reset = false)
         }
     }
 
@@ -287,17 +402,22 @@ object WordReport {
 
     private fun newSessionId(now: Long): String {
         val fmt = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US)
-        val rand = UUID.randomUUID().toString().replace("-", "").take(6)
+        val rand =
+            UUID
+                .randomUUID()
+                .toString()
+                .replace("-", "")
+                .take(6)
         return "s-${fmt.format(Date(now))}-$rand"
     }
 
-    private fun dayString(now: Long): String =
-        SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(now))
+    private fun dayString(now: Long): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(now))
 
     private fun iso8601(ts: Long): String {
-        val fmt = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).apply {
-            timeZone = TimeZone.getTimeZone("UTC")
-        }
+        val fmt =
+            SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).apply {
+                timeZone = TimeZone.getTimeZone("UTC")
+            }
         return fmt.format(Date(ts))
     }
 }

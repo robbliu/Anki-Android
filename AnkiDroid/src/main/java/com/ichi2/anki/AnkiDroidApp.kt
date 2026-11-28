@@ -5,8 +5,6 @@
 
 package com.ichi2.anki
 
-import com.ichi2.anki.report.WordReport
-
 import android.app.Activity
 import android.app.Application
 import android.content.Context
@@ -68,6 +66,7 @@ import com.ichi2.anki.navigation.initializeNavigator
 import com.ichi2.anki.observability.ChangeManager
 import com.ichi2.anki.preferences.SharedPreferencesProvider
 import com.ichi2.anki.recorder.VoiceRecorder
+import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.reviewreminders.ReminderLogTree
 import com.ichi2.anki.servicelayer.DebugInfoService
 import com.ichi2.anki.servicelayer.ThrowableFilterService

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+  ~ Viki Words：设置页内容（UI_SPEC §6.1 A 组 + D 组）
+  -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/viki_settings_title">
+
+    <PreferenceCategory android:title="@string/viki_cat_study">
+
+        <ListPreference
+            android:defaultValue="30"
+            android:entries="@array/viki_daily_limit_entries"
+            android:entryValues="@array/viki_daily_limit_values"
+            android:key="@string/viki_daily_limit_key"
+            android:summary="@string/viki_daily_limit_summary"
+            android:title="@string/viki_daily_limit_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/viki_block_when_done_key"
+            android:summary="@string/viki_block_when_done_summary"
+            android:title="@string/viki_block_when_done_title" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/keep_screen_on_preference"
+            android:summary="@string/viki_keep_screen_on_summary"
+            android:title="@string/viki_keep_screen_on_title" />
+
+    </PreferenceCategory>
+
+    <Preference
+        android:icon="@android:drawable/stat_notify_error"
+        android:key="@string/viki_report_health_key"
+        android:title="@string/viki_report_health_title"
+        android:visible="false" />
+
+    <PreferenceCategory android:title="@string/viki_cat_about">
+
+        <Preference
+            android:key="@string/viki_version_key"
+            android:title="@string/viki_version_title" />
+
+        <Preference
+            android:key="@string/viki_license_key"
+            android:summary="@string/viki_license_summary"
+            android:title="@string/viki_license_title" />
+
+    </PreferenceCategory>
+</PreferenceScreen>

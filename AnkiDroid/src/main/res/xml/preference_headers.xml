@@ -16,6 +16,12 @@
 
     <!--  General Preferences -->
     <com.ichi2.preferences.HeaderPreference
+        android:fragment="com.ichi2.anki.preferences.VikiSettingsFragment"
+        android:icon="@drawable/ic_settings_black"
+        android:key="@string/viki_settings_screen_key"
+        android:title="@string/viki_settings_title" />
+
+    <com.ichi2.preferences.HeaderPreference
         android:fragment="com.ichi2.anki.preferences.GeneralSettingsFragment"
         android:title="@string/pref_cat_general"
         android:icon="@drawable/ic_settings_black"
