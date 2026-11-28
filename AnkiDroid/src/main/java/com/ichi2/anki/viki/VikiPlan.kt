@@ -114,6 +114,12 @@ object VikiPlan {
                     "deck:\"" + it.replace("\u001f", "::") + "\""
                 } + ")"
             val existing = decks.idForName(DECK_NAME)
+            // 错题本里有多少词：仅用于日志与「先补错题」的说明，不再单独加搜索项
+            // （实测把 tag 搜索项放在最前面时，后面的 is:due / is:new 项一张卡都不取，整组只出错题）
+            val weakCount =
+                db.query("select count(*) from notes where tags like '%${VikiWeak.TAG}%'").use {
+                    if (it.moveToNext()) it.getInt(0) else 0
+                }
             val input =
                 filteredDeckForUpdate {
                     id = existing ?: 0
@@ -123,14 +129,7 @@ object VikiPlan {
                         filtered {
                             // 重新排期：在筛牌组里答的卡按正常记忆曲线走，不会掉回「新卡」
                             reschedule = true
-                            // 错题优先：先补 1~2 张打过 viki_weak 的卡（不管它是新卡还是到期的）
-                            searchTerms.add(
-                                searchTerm {
-                                    search = "tag:${VikiWeak.TAG}"
-                                    limit = VikiWeak.SESSION_LIMIT
-                                    order = Order.RANDOM
-                                },
-                            )
+                            // 错题已在 markWrong 时改成「今天到期」，所以排进 is:due 里，按到期日排在最前
                             searchTerms.add(
                                 searchTerm {
                                     search = "is:due"
@@ -150,7 +149,7 @@ object VikiPlan {
             val changes = sched.addOrUpdateFilteredDeck(input)
             val did = changes.id
             decks.select(did)
-            android.util.Log.i("VikiPlan", "筛牌组已重建 did=$did new=$newSearch")
+            android.util.Log.i("VikiPlan", "筛牌组已重建 did=$did new=$newSearch weak=$weakCount")
             did
         }
 

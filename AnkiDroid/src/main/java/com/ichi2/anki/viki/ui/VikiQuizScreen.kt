@@ -787,7 +787,7 @@ private fun QuizResult(
                     modifier = Modifier.padding(top = dims.space8),
                 )
                 Text(
-                    "已经记进错题本，下次学习会先补 1~2 个；连对两次就自动划掉",
+                    "已经记进错题本，下次学习会安排复习；连对两次就自动划掉",
                     style = MaterialTheme.vikiType.caption,
                     color = colors.textTertiary,
                     modifier = Modifier.padding(top = dims.space8),
