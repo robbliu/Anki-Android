@@ -6,6 +6,9 @@
     <color name="viki_orange_light">#FFC46B</color>
     <color name="viki_cream">#FFF7EC</color>
     <color name="viki_ink">#3A2A20</color>
+    <!-- 顶栏/复习页在深色下用的固定色（不依赖系统 night 限定，跟随 App 内主题判断） -->
+    <color name="viki_ink_on_dark">#F3E6DA</color>
+    <color name="viki_surface_dark">#1E1915</color>
 
     <!-- 复习页浅色皮肤（跟随明暗）：四档按钮底色 / 描边 / 按钮文字 / 练习区底色 -->
     <color name="viki_review_surface">#FFF7EC</color>

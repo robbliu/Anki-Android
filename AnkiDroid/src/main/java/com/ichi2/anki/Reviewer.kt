@@ -47,6 +47,7 @@ import androidx.annotation.IntDef
 import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.graphics.drawable.DrawerArrowDrawable
 import androidx.appcompat.view.menu.MenuBuilder
 import androidx.appcompat.widget.ThemeUtils
 import androidx.appcompat.widget.Toolbar
@@ -395,10 +396,10 @@ open class Reviewer :
         val answerButtonsAtBottom = answerButtonsPosition == "bottom"
         val immersive = fullscreenMode.isFullScreenReview()
         enableEdgeToEdge(
-            // the status bar sits over the app bar, which is dark in every theme except E-Ink
+            // Viki Words：顶栏改成暖色浅底，状态栏图标要跟着明暗走（浅色主题下必须深色图标）
             statusBarStyle =
                 SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) {
-                    currentTheme != DayTheme.EINK
+                    Themes.isNightTheme
                 },
             navigationBarStyle =
                 if (answerButtonsAtBottom) {
@@ -487,6 +488,14 @@ open class Reviewer :
             }
         }
 
+        findViewById<View>(R.id.toolbar_container).also { toolbarContainer ->
+            // Viki Words：上游顶栏是品牌蓝，与暖橙皮肤冲突，改为与答案区同一暖色 surface
+            val vikiSurface = vikiSurfaceColor()
+            toolbarContainer.setBackgroundColor(vikiSurface)
+            // include_toolbar.xml 里的 Toolbar 自己也带一层 appBarColor 背景，必须一起换掉
+            toolbar.setBackgroundColor(vikiSurface)
+        }
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.toolbar_container)) { container, insets ->
             val bars = insets.bars()
             container.updatePadding(left = bars.left, top = bars.top, right = bars.right)
@@ -557,7 +566,7 @@ open class Reviewer :
 
         val answerArea = findViewById<ViewGroup>(R.id.answer_options_layout)
         // Viki Words：答案区不再用上游的深色 showAnswerColor，改跟随皮肤底色（明暗各一套）
-        answerArea.setBackgroundColor(ContextCompat.getColor(this, R.color.viki_review_surface))
+        answerArea.setBackgroundColor(vikiSurfaceColor())
         // The bottom inset is painted showAnswerColor by the background, extending the
         // answer area's color underneath the navigation bar - or, in immersive review,
         // down to the screen edge
@@ -568,6 +577,20 @@ open class Reviewer :
 
         syncControlsWithSystemBars()
     }
+
+    /** 复习页底色：跟随 App 内主题判断，而不是系统 night 限定符 */
+    private fun vikiSurfaceColor(): Int =
+        ContextCompat.getColor(
+            this,
+            if (Themes.isNightTheme) R.color.viki_surface_dark else R.color.viki_cream,
+        )
+
+    /** 顶栏图标/文字色：浅色底用暖棕，深色底用奶白 */
+    private fun vikiBarInkColor(): Int =
+        ContextCompat.getColor(
+            this,
+            if (Themes.isNightTheme) R.color.viki_ink_on_dark else R.color.viki_ink,
+        )
 
     /**
      * When system bars are animating away, only reset the insets when the fade ends.
@@ -1382,6 +1405,23 @@ open class Reviewer :
 
         increaseHorizontalPaddingOfOverflowMenuIcons(menu)
         tintOverflowMenuIcons(menu, skipIf = { isFlagItem(it) })
+
+        // Viki Words：顶栏底从品牌蓝换成暖色浅底，原本为深色顶栏设计的白色图标在浅色主题下
+        // 会看不见，这里按当前明暗统一着色（含子菜单图标与导航图标）
+        val vikiBarInk = vikiBarInkColor()
+        toolbar.navigationIcon?.mutate()?.setTint(vikiBarInk)
+        // 抽屉的汉堡图标是 DrawerArrowDrawable，不吃 tint，必须直接改它的 paint 颜色
+        (toolbar.navigationIcon as? DrawerArrowDrawable)?.color = vikiBarInk
+        toolbar.overflowIcon?.mutate()?.setTint(vikiBarInk)
+        toolbar.setTitleTextColor(vikiBarInk)
+        fun tintMenuIcons(m: Menu) {
+            for (i in 0 until m.size()) {
+                val item = m.getItem(i)
+                item.icon?.mutate()?.setTint(vikiBarInk)
+                item.subMenu?.let { tintMenuIcons(it) }
+            }
+        }
+        tintMenuIcons(menu)
 
         return super.onCreateOptionsMenu(menu)
     }

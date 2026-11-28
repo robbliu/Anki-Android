@@ -1,0 +1,274 @@
+/* Viki Words · 卡片样式（暖橙童趣版）
+   设计 token 与 App 侧 VikiTheme 对齐：
+   --vw-accent  #FE8A3C   暖橙主强调
+   --vw-bg      #FFF7EC   奶油底（不用纯白）
+   --vw-ink     #3B2A1B   深棕文字（不用纯黑）
+   --vw-muted   #9A8570   次要文字
+   --vw-radius  16px
+   字号阶梯：40 / 32 / 24 / 18 / 16 / 13
+*/
+
+.card {
+  font-family: -apple-system, "HarmonyOS Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #FFF7EC;
+  color: #3B2A1B;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 夜间：与 viki_review_surface(#1E1915) 同底 */
+.card:is(.nightMode, .night_mode),
+:is(.nightMode, .night_mode) .card {
+  background: #1E1915;
+  color: #F5E7D6;
+}
+
+/* ---------- 卡片外框 ---------- */
+.vw-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 24px 16px;
+  min-height: 88vh;
+}
+
+/* ---------- 图片区（约 34% 高） ---------- */
+.vw-media {
+  width: 100%;
+  flex: 0 0 auto;
+  height: 34vh;
+  max-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #FFF1DE;
+}
+
+.vw-media--back {
+  height: 26vh;
+  max-height: 220px;
+  margin: 8px 0 12px;
+}
+
+.vw-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* 无图占位：奶油渐变 + 橙色水印 */
+.vw-media--empty {
+  background: linear-gradient(135deg, #FFE7CC 0%, #FFF6EA 55%, #FFEEDA 100%);
+}
+
+.vw-media--empty::after {
+  content: "Viki";
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(254, 138, 60, 0.22);
+}
+
+/* ---------- 词头 ---------- */
+.vw-head {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.vw-head--back {
+  margin-top: 4px;
+}
+
+.vw-word {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+  word-break: break-word;
+  color: #3B2A1B;
+}
+
+.vw-word--back {
+  font-size: 32px;
+}
+
+.vw-sub {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: #9A8570;
+  font-size: 16px;
+}
+
+.vw-ipa {
+  font-family: "Times New Roman", "Noto Serif", serif;
+  letter-spacing: 0.5px;
+}
+
+.vw-pos {
+  font-size: 13px;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: rgba(254, 138, 60, 0.14);
+  color: #C75A12;
+}
+
+/* ---------- 发音 ---------- */
+.vw-audios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.vw-audio {
+  min-height: 48px;
+  min-width: 96px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: rgba(254, 138, 60, 0.10);
+  color: #C75A12;
+  font-size: 16px;
+  line-height: 48px;
+}
+
+.vw-audio-lb {
+  font-size: 13px;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(254, 138, 60, 0.18);
+  color: #C75A12;
+}
+
+/* ---------- 夜间覆盖 ---------- */
+.card:is(.nightMode, .night_mode) .vw-audio,
+:is(.nightMode, .night_mode) .vw-audio {
+  background: rgba(255, 178, 103, 0.14);
+  color: #FFB267;
+}
+
+.card:is(.nightMode, .night_mode) .vw-audio-lb,
+:is(.nightMode, .night_mode) .vw-audio-lb {
+  background: rgba(255, 178, 103, 0.22);
+  color: #FFC48D;
+}
+
+.card:is(.nightMode, .night_mode) .vw-media,
+:is(.nightMode, .night_mode) .vw-media {
+  background: #2A211A;
+}
+
+.card:is(.nightMode, .night_mode) .vw-media--empty,
+:is(.nightMode, .night_mode) .vw-media--empty {
+  background: linear-gradient(135deg, #35281D 0%, #2A211A 55%, #322419 100%);
+}
+
+.card:is(.nightMode, .night_mode) .vw-media--empty::after,
+:is(.nightMode, .night_mode) .vw-media--empty::after {
+  color: rgba(255, 178, 103, 0.26);
+}
+
+.card:is(.nightMode, .night_mode) .vw-word,
+:is(.nightMode, .night_mode) .vw-word {
+  color: #F5E7D6;
+}
+
+/* ---------- 释义 ---------- */
+.vw-meaning {
+  width: 100%;
+  margin: 18px 0 8px;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  background: #FFFFFF;
+  border: 1px solid #F3E3D2;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: pre-line;
+  text-align: left;
+  color: #3B2A1B;
+}
+
+.card:is(.nightMode, .night_mode) .vw-meaning,
+:is(.nightMode, .night_mode) .vw-meaning {
+  background: #2A211A;
+  border-color: #3A2C22;
+  color: #F5E7D6;
+}
+
+/* ---------- 例句 ---------- */
+.vw-example {
+  width: 100%;
+  margin: 6px 0;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  border-left: 3px solid rgba(254, 138, 60, 0.45);
+  border-radius: 0 12px 12px 0;
+  background: rgba(254, 138, 60, 0.06);
+  text-align: left;
+}
+
+.vw-example-en {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.vw-example-cn {
+  margin-top: 4px;
+  font-size: 16px;
+  color: #9A8570;
+}
+
+/* ---------- 音节 / 元信息 ---------- */
+.vw-syllable {
+  margin: 10px 0 0;
+  font-size: 16px;
+  color: #9A8570;
+  letter-spacing: 1px;
+}
+
+.vw-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #A8947E;
+}
+
+.vw-hint {
+  color: #B5A28E;
+}
+
+.vw-meta {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3px;
+}
+
+@media (min-aspect-ratio: 4/3) and (orientation: landscape) {
+  .vw-card { max-width: 720px; }
+}
