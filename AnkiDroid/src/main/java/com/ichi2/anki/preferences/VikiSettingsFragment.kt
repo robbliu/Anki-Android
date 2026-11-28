@@ -29,8 +29,21 @@ class VikiSettingsFragment : SettingsFragment() {
     override fun initSubscreen() {
         initDailyLimit()
         initBlockWhenDone()
+        initDarkMode()
         initReportHealth()
         initVersionAndLicense()
+    }
+
+    /** 深色模式：直接复用 Anki 的 appTheme（跟随系统/常亮/常暗），改完重建 Activity 生效 */
+    private fun initDarkMode() {
+        val pref = requirePreference<ListPreference>(R.string.app_theme_key)
+        pref.setOnPreferenceChangeListener { _, newValue ->
+            val value = newValue as? String ?: return@setOnPreferenceChangeListener false
+            // 写完后重建当前 Activity，由 AnkiActivity 重新应用主题
+            appPrefs.edit().putString(pref.key, value).apply()
+            requireActivity().recreate()
+            false
+        }
     }
 
     // ------------------------------------------------------------ 每日时长上限

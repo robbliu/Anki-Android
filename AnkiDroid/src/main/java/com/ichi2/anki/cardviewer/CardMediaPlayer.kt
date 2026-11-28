@@ -6,6 +6,7 @@ import android.media.MediaPlayer
 import android.net.Uri
 import androidx.annotation.CheckResult
 import androidx.annotation.VisibleForTesting
+import androidx.preference.PreferenceManager
 import com.ichi2.anki.AbstractFlashcardViewer.Companion.getMediaBaseUrl
 import com.ichi2.anki.AndroidTtsError
 import com.ichi2.anki.AndroidTtsPlayer
@@ -159,13 +160,21 @@ class CardMediaPlayer : Closeable {
     }
 
     suspend fun autoplayAllForSide(cardSide: CardSide) {
+        if (!vikiSoundEnabled()) return
         if (config?.autoplay == true) {
             playAllForSide(cardSide)
         }
     }
 
+    /** Viki Words：设置页「音效开关」关掉后，卡片音频/TTS 一律不播（手动点播放键也不响） */
+    private fun vikiSoundEnabled(): Boolean =
+        PreferenceManager
+            .getDefaultSharedPreferences(appContext)
+            .getBoolean("viki_sound_enabled", true)
+
     suspend fun playAllForSide(cardSide: CardSide) {
         if (!isEnabled) return
+        if (!vikiSoundEnabled()) return
         playAvTagsJob =
             playbackMutex.withLock {
                 playAvTagsJob?.cancelAndJoin()
@@ -179,6 +188,7 @@ class CardMediaPlayer : Closeable {
 
     suspend fun playOne(tag: AvTag) {
         if (!isEnabled) return
+        if (!vikiSoundEnabled()) return
 
         suspend fun play(tag: AvTag) = play(tag, isAutomaticPlayback = false)
 

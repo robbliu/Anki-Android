@@ -31,8 +31,54 @@
         <item>0</item>
     </string-array>
 
-    <!-- 到点锁定：家长锁，默认关 -->
-    <string name="viki_block_when_done_key">viki_block_when_done</string>
+    <!-- 三档预设 + 每日新词（真正写入牌组选项见 VikiDeckPreset） -->
+    <string name="viki_deck_preset_key">viki_deck_preset</string>
+    <string name="viki_deck_preset_title">学习强度预设</string>
+    <string name="viki_deck_preset_summary">写进牌组选项：新卡/复习上限 + 学习步骤</string>
+    <string-array name="viki_preset_entries">
+        <item>轻松（1–2 年级）</item>
+        <item>标准（3–6 年级）</item>
+        <item>严格（初中）</item>
+    </string-array>
+    <string-array name="viki_preset_values">
+        <item>light</item>
+        <item>standard</item>
+        <item>strict</item>
+    </string-array>
+
+    <string name="viki_new_per_day_key">viki_new_per_day</string>
+    <string name="viki_new_per_day_title">每日新词</string>
+    <string name="viki_new_per_day_summary">覆盖预设里的「新卡/日」，5–50 个</string>
+    <string-array name="viki_new_per_day_entries">
+        <item>5 个</item>
+        <item>10 个</item>
+        <item>15 个</item>
+        <item>20 个</item>
+        <item>25 个</item>
+        <item>30 个</item>
+        <item>40 个</item>
+        <item>50 个</item>
+    </string-array>
+    <string-array name="viki_new_per_day_values">
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>25</item>
+        <item>30</item>
+        <item>40</item>
+        <item>50</item>
+    </string-array>
+
+    <!-- 音效 -->
+    <string name="viki_sound_enabled_key">viki_sound_enabled</string>
+    <string name="viki_sound_enabled_title">音效开关</string>
+    <string name="viki_sound_enabled_summary">单词音频与 TTS；关掉后一律不发声</string>
+
+    <!-- 深色模式：直接用 Anki 的 appTheme -->
+    <string name="viki_dark_mode_title">深色模式</string>
+
+    <!-- 到点锁定：家长锁，默认关 -->    <string name="viki_block_when_done_key">viki_block_when_done</string>
     <string name="viki_block_when_done_title">到点锁定</string>
     <string name="viki_block_when_done_summary">开：达到时长上限就挡出学习页；关：只提示不打断</string>
 

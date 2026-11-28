@@ -631,6 +631,12 @@ abstract class AbstractFlashcardViewer :
         super.onResume()
         WordReport.begin(this)
         // Viki Words：家长开了「到点锁定」且今天已到上限 → 挡出学习页（预览器不拦）
+        if (this is com.ichi2.anki.Reviewer) {
+            launchCatchingTask {
+                com.ichi2.anki.viki.VikiDeckPreset
+                    .applyIfNeeded(this@AbstractFlashcardViewer)
+            }
+        }
         if (this is com.ichi2.anki.Reviewer && !goalLockDialogShown && WordReport.goalLocked(this)) {
             goalLockDialogShown = true
             android.app.AlertDialog

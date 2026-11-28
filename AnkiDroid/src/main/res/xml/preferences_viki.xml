@@ -18,6 +18,37 @@
             android:title="@string/viki_daily_limit_title"
             app:useSimpleSummaryProvider="true" />
 
+        <ListPreference
+            android:defaultValue="standard"
+            android:entries="@array/viki_preset_entries"
+            android:entryValues="@array/viki_preset_values"
+            android:key="@string/viki_deck_preset_key"
+            android:summary="@string/viki_deck_preset_summary"
+            android:title="@string/viki_deck_preset_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:defaultValue="20"
+            android:entries="@array/viki_new_per_day_entries"
+            android:entryValues="@array/viki_new_per_day_values"
+            android:key="@string/viki_new_per_day_key"
+            android:summary="@string/viki_new_per_day_summary"
+            android:title="@string/viki_new_per_day_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/viki_sound_enabled_key"
+            android:summary="@string/viki_sound_enabled_summary"
+            android:title="@string/viki_sound_enabled_title" />
+
+        <ListPreference
+            android:entries="@array/app_theme_labels"
+            android:entryValues="@array/app_theme_values"
+            android:key="@string/app_theme_key"
+            android:title="@string/viki_dark_mode_title"
+            app:useSimpleSummaryProvider="true" />
+
         <SwitchPreferenceCompat
             android:defaultValue="false"
             android:key="@string/viki_block_when_done_key"
