@@ -42,13 +42,7 @@
     </com.ichi2.preferences.HeaderPreference>
 
     <!-- Sync Preferences -->
-    <com.ichi2.preferences.HeaderPreference
-        android:fragment="com.ichi2.anki.preferences.SyncSettingsFragment"
-        android:key="@string/pref_sync_screen_key"
-        android:title="@string/pref_cat_sync"
-        android:icon="@drawable/ic_sync"
-        app:summaryEntries="@array/sync_summary_entries">
-    </com.ichi2.preferences.HeaderPreference>
+    <!-- VIKI §6.1 C 已移除：同步（AnkiWeb/自定义同步服务器） -->
 
     <!-- Notifications -->
     <com.ichi2.preferences.HeaderPreference
@@ -60,28 +54,13 @@
     </com.ichi2.preferences.HeaderPreference>
 
     <!-- Review Reminders -->
-    <com.ichi2.preferences.HeaderPreference
-        android:fragment="com.ichi2.anki.reviewreminders.ScheduleRemindersFragment"
-        android:key="@string/pref_review_reminders_screen_key"
-        android:title="@string/review_reminders_title"
-        android:icon="@drawable/ic_notifications"
-        app:summaryEntries="@array/review_reminders_summary_entries">
-    </com.ichi2.preferences.HeaderPreference>
+    <!-- VIKI §6.1 C 已移除：复习提醒 -->
 
     <!-- Appearance Preferences  -->
-    <com.ichi2.preferences.HeaderPreference
-        android:fragment="com.ichi2.anki.preferences.AppearanceSettingsFragment"
-        android:key="@string/pref_appearance_screen_key"
-        android:icon="@drawable/ic_color_lens_white_24dp"
-        app:summaryEntries="@array/appearance_summary_entries">
-    </com.ichi2.preferences.HeaderPreference>
+    <!-- VIKI §6.1 C 已移除：外观组（主题/字体/动画，色板由 VikiTheme 锁定） -->
 
     <!-- Switch Profile Preferences  -->
-    <com.ichi2.preferences.HeaderPreference
-        android:key="@string/pref_switch_profile_screen_key"
-        android:title="@string/switch_profile"
-        android:icon="@drawable/ic_switch_profile"
-        android:fragment="com.ichi2.anki.preferences.profiles.SwitchProfilesFragment" />
+    <!-- VIKI §6.1 C 已移除：切换配置 Profiles -->
 
     <!-- Keybinding preferences -->
     <com.ichi2.preferences.HeaderPreference
@@ -93,13 +72,7 @@
     </com.ichi2.preferences.HeaderPreference>
 
     <!-- Accessibility -->
-    <com.ichi2.preferences.HeaderPreference
-        android:fragment="com.ichi2.anki.preferences.AccessibilitySettingsFragment"
-        android:key="@string/pref_accessibility_screen_key"
-        android:title="@string/accessibility"
-        android:icon="@drawable/ic_accessibility_24"
-        app:summaryEntries="@array/accessibility_summary_entries">
-    </com.ichi2.preferences.HeaderPreference>
+    <!-- VIKI §6.1 C 已移除：无障碍细节 -->
 
     <!-- Backup Limits Preferences -->
     <com.ichi2.preferences.HeaderPreference
@@ -110,13 +83,7 @@
         tools:title="Backups"/>
 
     <!-- Advanced Preferences -->
-    <com.ichi2.preferences.HeaderPreference
-        android:fragment="com.ichi2.anki.preferences.AdvancedSettingsFragment"
-        android:key="@string/pref_advanced_screen_key"
-        android:title="@string/pref_cat_advanced"
-        android:icon="@drawable/ic_tune_white"
-        app:summaryEntries="@array/advanced_summary_entries">
-    </com.ichi2.preferences.HeaderPreference>
+    <!-- VIKI §6.1 C 已移除：高级（家长维护入口并入设置页底部只读区） -->
 
     <com.ichi2.preferences.HeaderPreference
         android:key="@string/pref_developer_options_screen_key"
