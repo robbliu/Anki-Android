@@ -54,9 +54,17 @@ class HeaderFragment : SettingsFragment() {
         requirePreference<Preference>(R.string.pref_developer_options_screen_key)
             .isVisible = Prefs.isDeveloperOptionsEnabled
 
-        requirePreference<HeaderPreference>(R.string.pref_review_reminders_screen_key).isVisible = Prefs.newReviewRemindersEnabled
-        requirePreference<HeaderPreference>(R.string.pref_notifications_screen_key).isVisible = !Prefs.newReviewRemindersEnabled
-        requirePreference<HeaderPreference>(R.string.pref_switch_profile_screen_key).isVisible = Prefs.switchProfileEnabled
+        // Viki Words: 按 UI_SPEC §6.1 C 隐藏同步、外观、无障碍、高级、Profiles、复习提醒入口
+        // （必须保留 preference 节点，否则 requirePreference 抛 missing preference）
+        listOf(
+            R.string.pref_sync_screen_key,
+            R.string.pref_appearance_screen_key,
+            R.string.pref_accessibility_screen_key,
+            R.string.pref_advanced_screen_key,
+            R.string.pref_switch_profile_screen_key,
+            R.string.pref_review_reminders_screen_key,
+        ).forEach { requirePreference<Preference>(it).isVisible = false }
+        requirePreference<HeaderPreference>(R.string.pref_notifications_screen_key).isVisible = true
 
         configureSearchBar(
             requireActivity() as AppCompatActivity,
