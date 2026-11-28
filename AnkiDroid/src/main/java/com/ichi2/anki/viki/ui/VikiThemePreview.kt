@@ -12,7 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 
 /** 主题自检稿：把 §2 配色、§5 组件在明暗两套下各画一遍，用来核对落地效果。 */
 @Composable

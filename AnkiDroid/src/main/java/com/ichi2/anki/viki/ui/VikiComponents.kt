@@ -180,5 +180,3 @@ private fun RowScope.RatingButton(
         }
     }
 }
-
-
