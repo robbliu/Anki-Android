@@ -43,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -50,6 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager.withCol
+import com.ichi2.anki.viki.VikiWeak
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
@@ -194,6 +196,10 @@ fun VikiQuizScreen(
     // 小测范围：默认只考「当前计划」里的册；计划为空时退到全部已学
     var scopeAll by remember { mutableStateOf(planCodes.isEmpty()) }
     var learnedWords by remember { mutableStateOf<Set<String>?>(null) }
+    /** 本轮答错的词，结果页给「再练这几个」用 */
+    var wrongWords by remember { mutableStateOf<List<String>>(emptyList()) }
+    val scope = rememberCoroutineScope()
+    val ctx = LocalContext.current
     val pool =
         remember(library, planCodes, scopeAll, learnedWords) {
             quizPool(library, if (scopeAll) null else planCodes, learnedWords)
@@ -207,10 +213,23 @@ fun VikiQuizScreen(
 
     fun start(next: QuizMode) {
         val qs = buildQuestions(pool, next, syllables, fallbackPool = library?.words.orEmpty())
+        wrongWords = emptyList()
         mode = next
         questions = qs
         index = 0
         correct = 0
+        finished = qs.isEmpty()
+    }
+
+    /** 只练本轮答错的词：词库里有对应条目才练 */
+    fun restartWrong() {
+        val words = wrongWords.mapNotNull { raw -> library?.words?.firstOrNull { it.word.equals(raw, ignoreCase = true) } }
+        if (words.isEmpty()) return
+        val qs = buildQuestions(words, mode ?: QuizMode.CHOICE, syllables, fallbackPool = library?.words.orEmpty())
+        questions = qs
+        index = 0
+        correct = 0
+        wrongWords = emptyList()
         finished = qs.isEmpty()
     }
 
@@ -238,7 +257,9 @@ fun VikiQuizScreen(
                 QuizResult(
                     correct = correct,
                     total = questions.size,
+                    wrongWords = wrongWords,
                     onRetry = { mode?.let { start(it) } },
+                    onRetryWrong = ::restartWrong,
                     onExit = onExit,
                 )
             else ->
@@ -249,7 +270,14 @@ fun VikiQuizScreen(
                     total = questions.size,
                     speaker = speaker,
                     onAnswer = { ok ->
-                        if (ok) correct++
+                        val word = questions[index].word
+                        if (ok) {
+                            correct++
+                            scope.launch { VikiWeak.markRight(ctx, word) }
+                        } else {
+                            wrongWords = (wrongWords + word).distinct()
+                            scope.launch { VikiWeak.markWrong(ctx, word) }
+                        }
                         if (index + 1 >= questions.size) {
                             finished = true
                         } else {
@@ -713,7 +741,9 @@ private fun SpellBoxes(
 private fun QuizResult(
     correct: Int,
     total: Int,
+    wrongWords: List<String> = emptyList(),
     onRetry: () -> Unit,
+    onRetryWrong: () -> Unit,
     onExit: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
@@ -743,7 +773,31 @@ private fun QuizResult(
                 modifier = Modifier.padding(top = dims.space8),
             )
         }
-        VikiPrimaryButton(text = "再测一次", onClick = onRetry, enabled = total > 0)
+        if (wrongWords.isNotEmpty()) {
+            VikiCard {
+                Text(
+                    "这几题错了：",
+                    style = MaterialTheme.vikiType.exampleCn,
+                    color = colors.textSecondary,
+                )
+                Text(
+                    wrongWords.joinToString("、"),
+                    style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
+                    color = colors.textPrimary,
+                    modifier = Modifier.padding(top = dims.space8),
+                )
+                Text(
+                    "已经记进错题本，下次学习会先补 1~2 个；连对两次就自动划掉",
+                    style = MaterialTheme.vikiType.caption,
+                    color = colors.textTertiary,
+                    modifier = Modifier.padding(top = dims.space8),
+                )
+            }
+        }
+        if (wrongWords.isNotEmpty()) {
+            VikiPrimaryButton(text = "只练这几个", onClick = onRetryWrong)
+        }
+        VikiSecondaryButton(text = "再测一次", onClick = onRetry, enabled = total > 0)
         VikiSecondaryButton(text = "回首页", onClick = onExit)
         Spacer(Modifier.height(dims.space24))
     }

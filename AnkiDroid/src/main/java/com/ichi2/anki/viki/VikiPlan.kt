@@ -123,6 +123,14 @@ object VikiPlan {
                         filtered {
                             // 重新排期：在筛牌组里答的卡按正常记忆曲线走，不会掉回「新卡」
                             reschedule = true
+                            // 错题优先：先补 1~2 张打过 viki_weak 的卡（不管它是新卡还是到期的）
+                            searchTerms.add(
+                                searchTerm {
+                                    search = "tag:${VikiWeak.TAG}"
+                                    limit = VikiWeak.SESSION_LIMIT
+                                    order = Order.RANDOM
+                                },
+                            )
                             searchTerms.add(
                                 searchTerm {
                                     search = "is:due"
