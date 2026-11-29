@@ -4,6 +4,7 @@ package com.ichi2.anki.viki.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,6 +40,8 @@ import java.util.Locale
 fun VikiReportScreen(
     stats: VikiStats?,
     dateLabel: String,
+    weakCount: Int = 0,
+    onOpenWeak: () -> Unit = {},
     onOpenHome: () -> Unit,
     onOpenDecks: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -100,6 +103,24 @@ fun VikiReportScreen(
                         MetricRow("新学单词", "${stats?.todayNew ?: 0}", "个", colors.accentGreen)
                         MetricRow("复习单词", "${stats?.todayRev ?: 0}", "个", colors.accentBlue)
                     }
+                }
+            }
+
+            VikiCard(modifier = Modifier.clip(RoundedCornerShape(24.dp)).clickable(onClick = onOpenWeak)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("错题本", style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp), color = colors.textPrimary)
+                        Text(
+                            if (weakCount > 0) "$weakCount 词等着拼一拼" else "还没有错题，继续保持",
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                            color = colors.textSecondary,
+                        )
+                    }
+                    Text(
+                        if (weakCount > 0) "$weakCount 词 →" else "去看看 →",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        color = colors.primary,
+                    )
                 }
             }
 

@@ -20,7 +20,9 @@ import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.VikiHomeScreen
 import com.ichi2.anki.viki.ui.VikiLibrary
 import com.ichi2.anki.viki.ui.VikiLibraryScreen
+import com.ichi2.anki.viki.ui.QuizMode
 import com.ichi2.anki.viki.ui.VikiQuizScreen
+import com.ichi2.anki.viki.ui.VikiWeakScreen
 import com.ichi2.anki.viki.ui.VikiReportScreen
 import com.ichi2.anki.viki.ui.VikiStats
 import com.ichi2.anki.viki.ui.VikiTab
@@ -49,6 +51,13 @@ class VikiHomeActivity : AnkiActivity() {
     private val planCodes = mutableStateOf<Set<String>>(emptySet())
     /** 小测是首页卡片区进入的临时页，不占底部导航的四个格 */
     private val quizOpen = mutableStateOf(false)
+    /** 错题本是首页之上的临时页，也不占底部导航 */
+    private val weakOpen = mutableStateOf(false)
+    /** 错题本「拼一拼」带出来的词与题型：进小测后直接开考 */
+    private val drillWords = mutableStateOf<List<String>>(emptyList())
+    private val drillMode = mutableStateOf<QuizMode?>(null)
+    /** 错题本词数（词库页胶囊 / 报告页格子都要显示） */
+    private val weakCount = mutableStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,11 +77,29 @@ class VikiHomeActivity : AnkiActivity() {
                 setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
                 setContent {
                     VikiTheme {
-                        if (quizOpen.value) {
+                        if (weakOpen.value) {
+                            VikiWeakScreen(
+                                onBack = { weakOpen.value = false },
+                                onStartDrill = { words ->
+                                    drillWords.value = words
+                                    drillMode.value = QuizMode.SPELL
+                                    weakOpen.value = false
+                                    quizOpen.value = true
+                                },
+                            )
+                        } else if (quizOpen.value) {
                             VikiQuizScreen(
                                 library = library.value,
                                 planCodes = planCodes.value,
-                                onExit = { quizOpen.value = false },
+                                onExit = {
+                                    quizOpen.value = false
+                                    drillWords.value = emptyList()
+                                    drillMode.value = null
+                                    refreshStats()
+                                    refreshLibrary()
+                                },
+                                startWords = drillWords.value,
+                                startMode = drillMode.value,
                             )
                         } else {
                             when (tab.value) {
@@ -80,6 +107,8 @@ class VikiHomeActivity : AnkiActivity() {
                                     VikiReportScreen(
                                         stats = stats.value,
                                         dateLabel = dateLabel(),
+                                        weakCount = weakCount.value,
+                                        onOpenWeak = { weakOpen.value = true },
                                         onOpenHome = { tab.value = VikiTab.HOME },
                                         onOpenDecks = { tab.value = VikiTab.DECKS },
                                         onOpenSettings = ::openSettings,
@@ -90,6 +119,8 @@ class VikiHomeActivity : AnkiActivity() {
                                         seriesId = librarySeries.value,
                                         query = libraryQuery.value,
                                         planCodes = planCodes.value,
+                                        weakCount = weakCount.value,
+                                        onOpenWeak = { weakOpen.value = true },
                                         onTab = { target ->
                                             when (target) {
                                                 VikiTab.SETTINGS -> openSettings()
@@ -129,12 +160,19 @@ class VikiHomeActivity : AnkiActivity() {
         // 从复习页回来要刷新进度条与统计，否则会显示上一次的旧数字
         refreshStats()
         refreshLibrary()
+        refreshWeakCount()
     }
 
     private fun refreshStats() {
         lifecycleScope.launch {
             val loaded = withContext(Dispatchers.IO) { loadVikiStats(this@VikiHomeActivity) }
             stats.value = loaded
+        }
+    }
+
+    private fun refreshWeakCount() {
+        lifecycleScope.launch {
+            weakCount.value = withContext(Dispatchers.IO) { VikiWeak.count() }
         }
     }
 

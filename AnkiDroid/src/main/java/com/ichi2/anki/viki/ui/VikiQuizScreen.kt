@@ -348,6 +348,9 @@ fun VikiQuizScreen(
     library: VikiLibrary?,
     planCodes: Set<String> = emptySet(),
     onExit: () -> Unit,
+    /** 错题本「拼一拼」：直接带这批词进指定题型，不走选型页 */
+    startWords: List<String> = emptyList(),
+    startMode: QuizMode? = null,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -365,6 +368,8 @@ fun VikiQuizScreen(
 
     /** 本轮答错的词，结果页给「再练这几个」用 */
     var wrongWords by remember { mutableStateOf<List<String>>(emptyList()) }
+    /** 刚毕业的词：拼一拼里跨天拼对第 2 次时轻提示一次 */
+    var graduatedWord by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
     val pool =
@@ -380,14 +385,31 @@ fun VikiQuizScreen(
         learnedWords = loadLearnedWords()
     }
 
-    fun start(next: QuizMode) {
-        val qs = buildQuestions(pool, next, syllables, images, examples, fallbackPool = library?.words.orEmpty())
+    fun start(
+        next: QuizMode,
+        only: List<String>? = null,
+    ) {
+        val source =
+            if (only.isNullOrEmpty()) {
+                pool
+            } else {
+                // 只练指定词：词库里有条目的才出题，顺序沿用传入顺序
+                only.mapNotNull { raw -> library?.words?.firstOrNull { it.word.equals(raw, ignoreCase = true) } }
+            }
+        val qs = buildQuestions(source, next, syllables, images, examples, fallbackPool = library?.words.orEmpty())
         wrongWords = emptyList()
         mode = next
         questions = qs
         index = 0
         correct = 0
         finished = qs.isEmpty()
+    }
+
+    // 错题本「拼一拼」上来就开考，不必先选题型；library 还没加载好时等它
+    LaunchedEffect(library, startMode, startWords) {
+        if (library != null && startMode != null && startWords.isNotEmpty() && mode == null && questions.isEmpty()) {
+            start(startMode, startWords)
+        }
     }
 
     /** 只练本轮答错的词：词库里有对应条目才练 */
@@ -441,12 +463,21 @@ fun VikiQuizScreen(
                     speaker = speaker,
                     onAnswer = { ok ->
                         val word = questions[index].word
+                        val output = mode == QuizMode.SPELL || mode == QuizMode.UNSCRAMBLE
                         if (ok) {
                             correct++
-                            scope.launch { VikiWeak.markRight(ctx, word) }
+                            scope.launch {
+                                if (output) {
+                                    if (VikiWeak.markOutputRight(ctx, word)) graduatedWord = word
+                                } else {
+                                    VikiWeak.markRecognized(ctx, word)
+                                }
+                            }
                         } else {
                             wrongWords = (wrongWords + word).distinct()
-                            scope.launch { VikiWeak.markWrong(ctx, word) }
+                            scope.launch {
+                                if (output) VikiWeak.markOutputWrong(ctx, word) else VikiWeak.markRecognizedWrong(ctx, word)
+                            }
                         }
                         if (index + 1 >= questions.size) {
                             finished = true
@@ -456,6 +487,24 @@ fun VikiQuizScreen(
                     },
                     onQuit = onExit,
                 )
+        }
+        // 毕业提示（§3.2 第 5 条）：拼一拼里跨天拼对第 2 次时轻提示
+        graduatedWord?.let { word ->
+            LaunchedEffect(word) {
+                kotlinx.coroutines.delay(2200)
+                graduatedWord = null
+            }
+            Box(
+                modifier =
+                    Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = dims.space24)
+                        .clip(RoundedCornerShape(dims.tagCorner))
+                        .background(colors.accentGreen)
+                        .padding(horizontal = dims.space16, vertical = dims.space8),
+            ) {
+                Text("「$word」毕业啦", style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp), color = Color.White)
+            }
         }
     }
 }

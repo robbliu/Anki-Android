@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -41,6 +42,8 @@ fun VikiLibraryScreen(
     seriesId: String,
     query: String,
     planCodes: Set<String>,
+    weakCount: Int = 0,
+    onOpenWeak: () -> Unit = {},
     onTab: (VikiTab) -> Unit,
     onSeriesChange: (String) -> Unit,
     onQueryChange: (String) -> Unit,
@@ -69,6 +72,34 @@ fun VikiLibraryScreen(
                 style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                 color = colors.textSecondary,
             )
+
+            // 错题本胶囊（§3.4 入口之一）：有错题才显眼，没错题也留着入口
+            Surface(
+                modifier =
+                    Modifier
+                        .clip(RoundedCornerShape(dims.buttonCorner))
+                        .clickable(onClick = onOpenWeak),
+                shape = RoundedCornerShape(dims.buttonCorner),
+                color = if (weakCount > 0) colors.primarySoft else Color.Transparent,
+                border = androidx.compose.foundation.BorderStroke(1.dp, colors.outline),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = dims.touchMin).padding(horizontal = dims.space16),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "错题本 · $weakCount 词",
+                        style = MaterialTheme.vikiType.definition.copy(fontSize = 20.sp),
+                        color = colors.textPrimary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        if (weakCount > 0) "拼一拼 →" else "还没有错题 →",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                        color = colors.primary,
+                    )
+                }
+            }
 
             SeriesSwitcher(
                 series = library?.series.orEmpty(),
