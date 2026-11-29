@@ -113,6 +113,12 @@ private data class QuizQuestion(
     val image: String = "",
     /** T8 乱序拼词：已打乱的字母块 */
     val letters: List<Char> = emptyList(),
+    /** T4 例句填空：挖空后的句子（Alice ____ a red pen.） */
+    val exampleBlank: String = "",
+    /** T4：原句，答完回显整句 */
+    val exampleFull: String = "",
+    /** T4：例句中文 */
+    val exampleCn: String = "",
 )
 
 private fun buildQuestions(
@@ -120,6 +126,7 @@ private fun buildQuestions(
     mode: QuizMode,
     syllables: Map<String, String> = emptyMap(),
     images: Map<String, String> = emptyMap(),
+    examples: Map<String, Pair<String, String>> = emptyMap(),
     count: Int = 10,
     /** 干扰项兜底：小范围（如只考当前计划）词太少时，从全库借几个不像的词凑够 3 个选项 */
     fallbackPool: List<VikiWord> = emptyList(),
@@ -131,6 +138,8 @@ private fun buildQuestions(
         when (mode) {
             QuizMode.SPELL, QuizMode.UNSCRAMBLE -> pool.filter { w -> w.word.all { it.isLetter() } }
             QuizMode.IMAGE -> pool.filter { images.containsKey(it.word.lowercase()) }
+            // 例句填空只出「例句里真的出现这个词」的词，否则挖不出空
+            QuizMode.EXAMPLE -> pool.filter { blankExample(it.word, examples[it.word]?.first.orEmpty()) != null }
             else -> pool
         }
     if (source.isEmpty()) return emptyList()
@@ -156,6 +165,19 @@ private fun buildQuestions(
                     syllable,
                     image = images[w.word.lowercase()].orEmpty(),
                 )
+            QuizMode.EXAMPLE -> {
+                val (full, cnEx) = examples[w.word] ?: ("" to "")
+                QuizQuestion(
+                    w.word,
+                    w.cn,
+                    w.pos,
+                    (englishDistractors(w, pool, fallbackPool) + w.word).distinct().shuffled(),
+                    syllable,
+                    exampleBlank = blankExample(w.word, full).orEmpty(),
+                    exampleFull = full,
+                    exampleCn = cnEx,
+                )
+            }
             else -> {
                 // 干扰项：同册同词性优先 → 同册 → 同词性 → 全池 → 全库
                 val sameBook = pool.filter { it.word != w.word && it.cn != w.cn && it.bookCode == w.bookCode }
@@ -246,6 +268,16 @@ private fun scrambleLetters(word: String): List<Char> {
     }
 }
 
+/** T4 例句填空：把例句里第一次出现的这个词挖成空；句子没出现该词返回 null（这类词不出题） */
+private fun blankExample(
+    word: String,
+    example: String,
+): String? {
+    if (example.isBlank()) return null
+    val match = Regex("\\b" + Regex.escape(word) + "\\b", RegexOption.IGNORE_CASE).find(example) ?: return null
+    return example.replaceRange(match.range, "____")
+}
+
 enum class QuizMode(
     val label: String,
     val hint: String,
@@ -253,6 +285,7 @@ enum class QuizMode(
     CHOICE("选择题", "看单词，选一个正确的意思"),
     LISTEN("听音辨义", "只听发音，选一个正确的意思"),
     IMAGE("看图选词", "看图，选出对应的英文单词"),
+    EXAMPLE("例句填空", "读句子，选出合适的英文单词"),
     SPELL("拼写", "看中文，把单词拼出来"),
     UNSCRAMBLE("乱序拼词", "把打乱的字母点成正确的单词"),
 }
@@ -293,6 +326,23 @@ private suspend fun loadSyllables(): Map<String, String> =
         map
     }.getOrDefault(emptyMap())
 
+/** 从集合里读例句中英（Word → (ExampleEn, ExampleCn)），失败返回空表。 */
+private suspend fun loadExamples(): Map<String, Pair<String, String>> =
+    runCatching {
+        val map = mutableMapOf<String, Pair<String, String>>()
+        withCol {
+            db.query("select flds from notes").use { cur ->
+                while (cur.moveToNext()) {
+                    val f = (cur.getString(0) ?: "").split('\u001f')
+                    if (f.size > 5 && f[0].isNotBlank() && f[4].isNotBlank()) {
+                        map[f[0]] = f[4].trim() to f[5].trim()
+                    }
+                }
+            }
+        }
+        map
+    }.getOrDefault(emptyMap())
+
 @Composable
 fun VikiQuizScreen(
     library: VikiLibrary?,
@@ -308,6 +358,7 @@ fun VikiQuizScreen(
     var finished by remember { mutableStateOf(false) }
     var syllables by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var images by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    var examples by remember { mutableStateOf<Map<String, Pair<String, String>>>(emptyMap()) }
     // 小测范围：默认只考「当前计划」里的册；计划为空时退到全部已学
     var scopeAll by remember { mutableStateOf(planCodes.isEmpty()) }
     var learnedWords by remember { mutableStateOf<Set<String>?>(null) }
@@ -325,11 +376,12 @@ fun VikiQuizScreen(
     LaunchedEffect(Unit) {
         if (syllables.isEmpty()) syllables = loadSyllables()
         if (images.isEmpty()) images = loadImages()
+        if (examples.isEmpty()) examples = loadExamples()
         learnedWords = loadLearnedWords()
     }
 
     fun start(next: QuizMode) {
-        val qs = buildQuestions(pool, next, syllables, images, fallbackPool = library?.words.orEmpty())
+        val qs = buildQuestions(pool, next, syllables, images, examples, fallbackPool = library?.words.orEmpty())
         wrongWords = emptyList()
         mode = next
         questions = qs
@@ -342,7 +394,8 @@ fun VikiQuizScreen(
     fun restartWrong() {
         val words = wrongWords.mapNotNull { raw -> library?.words?.firstOrNull { it.word.equals(raw, ignoreCase = true) } }
         if (words.isEmpty()) return
-        val qs = buildQuestions(words, mode ?: QuizMode.CHOICE, syllables, images, fallbackPool = library?.words.orEmpty())
+        val qs =
+            buildQuestions(words, mode ?: QuizMode.CHOICE, syllables, images, examples, fallbackPool = library?.words.orEmpty())
         questions = qs
         index = 0
         correct = 0
@@ -662,6 +715,32 @@ private fun QuizRunner(
                         textAlign = TextAlign.Center,
                     )
                 }
+                QuizMode.EXAMPLE -> {
+                    Text(
+                        question.exampleBlank,
+                        style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 24.sp),
+                        color = colors.textPrimary,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
+                    if (revealed) {
+                        // 答完回显整句 + 中文，把这一句完整读一遍
+                        Text(
+                            question.exampleFull,
+                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 18.sp),
+                            color = colors.textSecondary,
+                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                            textAlign = TextAlign.Center,
+                        )
+                        Text(
+                            question.exampleCn,
+                            style = MaterialTheme.vikiType.exampleCn,
+                            color = colors.textTertiary,
+                            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
                 QuizMode.UNSCRAMBLE -> {
                     Text(
                         question.cn,
@@ -850,7 +929,7 @@ private fun QuizRunner(
             }
             else -> {
                 // 选择题 / 听音辨义选的是中文意思；看图选词选的是英文单词
-                val rightAnswer = if (mode == QuizMode.IMAGE) question.word else question.cn
+                val rightAnswer = if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE) question.word else question.cn
                 question.options.forEachIndexed { i, option ->
                     val isRight = option == rightAnswer
                     val bg =
@@ -896,7 +975,7 @@ private fun QuizRunner(
                         Text(
                             option,
                             style =
-                                if (mode == QuizMode.IMAGE) {
+                                if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE) {
                                     MaterialTheme.vikiType.wordMedium.copy(fontSize = 24.sp)
                                 } else {
                                     MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp)
@@ -912,7 +991,7 @@ private fun QuizRunner(
                     } else {
                         Text("再试一次，正确答案已标绿", style = MaterialTheme.vikiType.exampleCn, color = colors.errorSoft)
                     }
-                    if (mode == QuizMode.IMAGE && isRight) {
+                    if ((mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE) && isRight) {
                         // 看图答对后补上中文释义与英文，形成一次完整记忆
                         Text(
                             "${question.word} · ${question.cn}",
