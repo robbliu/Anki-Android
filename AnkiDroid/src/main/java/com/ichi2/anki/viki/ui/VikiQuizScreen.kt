@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,8 +29,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -42,16 +41,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -234,7 +232,8 @@ private fun englishDistractors(
 
 /** 把单词字母打乱成块；保证至少和原顺序不同一次（单个字母的词原样返回） */
 private fun scrambleLetters(word: String): List<Char> {
-    val base = word.lowercase().toList()
+    // 字母块大小写与单词本身一致（用户要求：grandpa 就是小写，China 就带大写 C）
+    val base = word.toList()
     if (base.size < 2) return base
     repeat(12) {
         val shuffled = base.shuffled(Random(System.nanoTime()))
@@ -652,7 +651,7 @@ private fun QuizRunner(
                         )
                     }
                     Text(
-                        "首字母 ${question.word.first().uppercase()} · ${question.word.length} 个字母" +
+                        "首字母 ${question.word.first()} · ${question.word.length} 个字母" +
                             syllableChunks(question.word, question.syllable)
                                 .takeIf { it.size > 1 }
                                 ?.let { " · ${it.size} 个音节" }
@@ -709,9 +708,17 @@ private fun QuizRunner(
                     value = spelled,
                     enabled = !spellChecked,
                     speaker = speaker,
-                    onChange = { spelled = it },
                 )
                 if (!spellChecked) {
+                    // 自绘键盘：只收单词里可能出现的字符，长度不超过目标词
+                    VikiKeyboard(
+                        enabled = true,
+                        onKey = { key ->
+                            val next = spelled + key
+                            if (next.length <= question.word.length) spelled = next
+                        },
+                        onBackspace = { spelled = spelled.dropLast(1) },
+                    )
                     VikiPrimaryButton(
                         text = "检查",
                         enabled = spelled.length >= question.word.length,
@@ -799,7 +806,7 @@ private fun QuizRunner(
                                             .clickable(enabled = !unscrambleChecked && !used) { picked = picked + idx },
                                 ) {
                                     Text(
-                                        letters[idx].uppercaseChar().toString(),
+                                        letters[idx].toString(),
                                         style =
                                             MaterialTheme.vikiType.definition.copy(
                                                 fontSize = 24.sp,
@@ -947,7 +954,6 @@ private fun SpellBoxes(
     value: String,
     enabled: Boolean,
     speaker: VikiSpeaker,
-    onChange: (String) -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val chunks = syllableChunks(word, syllable)
@@ -1043,18 +1049,69 @@ private fun SpellBoxes(
                 }
             }
         }
-        // 真实输入框铺满整行但整块透明（alpha=0）：点哪格都能唤起键盘，字母按顺序填进格子。
-        // 只把 textStyle 设透明不够——输入法组词（拼音候选）仍会画出来，所以整层隐藏。
-        BasicTextField(
-            value = value,
-            onValueChange = { raw -> onChange(raw.filter { it.isLetter() }.take(word.length)) },
-            enabled = enabled,
-            singleLine = true,
-            // 用 Ascii 不用 Password：Password 会让 Compose 打开 FLAG_SECURE（截图全黑、也无法录屏），
-            // 对家长查看孩子练习反而更糟。
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
-            textStyle = MaterialTheme.vikiType.definition.copy(fontSize = 16.sp),
-            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).alpha(0f),
+    }
+}
+
+/**
+ * 自绘 QWERTY 键盘（FEATURE_SPEC §8.5）：拼写/听写一律不用系统输入法——
+ * 系统联想、候选词、语音输入都由输入法 App 控制，应用层关不掉，换机即失效。
+ * 只做小写字母，不给 Shift；退格 / 空格 / - / ' 同层。
+ */
+@Composable
+private fun VikiKeyboard(
+    enabled: Boolean,
+    onKey: (String) -> Unit,
+    onBackspace: () -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    val tap: (() -> Unit) -> Unit = { action ->
+        if (enabled) {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            action()
+        }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        listOf("qwertyuiop", "asdfghjkl", "zxcvbnm").forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                val pad = (10 - row.length) / 2f
+                if (pad > 0f) Spacer(Modifier.weight(pad))
+                row.forEach { c ->
+                    KeyCap(c.toString(), enabled) { tap { onKey(c.toString()) } }
+                }
+                if (pad > 0f) Spacer(Modifier.weight(pad))
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+            KeyCap("空格", enabled, Modifier.weight(3f)) { tap { onKey(" ") } }
+            KeyCap("-", enabled) { tap { onKey("-") } }
+            KeyCap("'", enabled) { tap { onKey("'") } }
+            KeyCap("⌫", enabled, Modifier.weight(1.4f)) { tap { onBackspace() } }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.KeyCap(
+    label: String,
+    enabled: Boolean,
+    modifier: Modifier = Modifier.weight(1f),
+    action: () -> Unit,
+) {
+    val colors = MaterialTheme.vikiColors
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier =
+            modifier
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(if (enabled) colors.primarySoft else colors.surface)
+                .border(1.dp, colors.outline, RoundedCornerShape(10.dp))
+                .clickable(enabled = enabled) { action() },
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold),
+            color = if (enabled) colors.textPrimary else colors.textTertiary,
         )
     }
 }
