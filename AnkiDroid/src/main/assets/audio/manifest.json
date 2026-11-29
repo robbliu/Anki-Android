@@ -1,0 +1,6325 @@
+{
+  "generated": "2026-11-29",
+  "rate": "-15%",
+  "voices": {
+    "us": "en-US-AriaNeural",
+    "uk": "en-GB-SoniaNeural"
+  },
+  "items": {
+    "April": {
+      "slug": "april",
+      "us": "audio/us/april.mp3",
+      "uk": "audio/uk/april.mp3"
+    },
+    "Asia": {
+      "slug": "asia",
+      "us": "audio/us/asia.mp3",
+      "uk": "audio/uk/asia.mp3"
+    },
+    "August": {
+      "slug": "august",
+      "us": "audio/us/august.mp3",
+      "uk": "audio/uk/august.mp3"
+    },
+    "BeiDou Navigation Satellite System": {
+      "slug": "beidou_navigation_satellite_system",
+      "us": "audio/us/beidou_navigation_satellite_system.mp3",
+      "uk": "audio/uk/beidou_navigation_satellite_system.mp3"
+    },
+    "Beijing opera": {
+      "slug": "beijing_opera",
+      "us": "audio/us/beijing_opera.mp3",
+      "uk": "audio/uk/beijing_opera.mp3"
+    },
+    "Beijing roast duck": {
+      "slug": "beijing_roast_duck",
+      "us": "audio/us/beijing_roast_duck.mp3",
+      "uk": "audio/uk/beijing_roast_duck.mp3"
+    },
+    "Bell and Drum Towers": {
+      "slug": "bell_and_drum_towers",
+      "us": "audio/us/bell_and_drum_towers.mp3",
+      "uk": "audio/uk/bell_and_drum_towers.mp3"
+    },
+    "Big Ben": {
+      "slug": "big_ben",
+      "us": "audio/us/big_ben.mp3",
+      "uk": "audio/uk/big_ben.mp3"
+    },
+    "Bird's Nest": {
+      "slug": "bird_s_nest",
+      "us": "audio/us/bird_s_nest.mp3",
+      "uk": "audio/uk/bird_s_nest.mp3"
+    },
+    "British": {
+      "slug": "british",
+      "us": "audio/us/british.mp3",
+      "uk": "audio/uk/british.mp3"
+    },
+    "Canada": {
+      "slug": "canada",
+      "us": "audio/us/canada.mp3",
+      "uk": "audio/uk/canada.mp3"
+    },
+    "Canadian": {
+      "slug": "canadian",
+      "us": "audio/us/canadian.mp3",
+      "uk": "audio/uk/canadian.mp3"
+    },
+    "Central Axis": {
+      "slug": "central_axis",
+      "us": "audio/us/central_axis.mp3",
+      "uk": "audio/uk/central_axis.mp3"
+    },
+    "China": {
+      "slug": "china",
+      "us": "audio/us/china.mp3",
+      "uk": "audio/uk/china.mp3"
+    },
+    "China Science and Technology Museum": {
+      "slug": "china_science_and_technology_museum",
+      "us": "audio/us/china_science_and_technology_museum.mp3",
+      "uk": "audio/uk/china_science_and_technology_museum.mp3"
+    },
+    "Chinese": {
+      "slug": "chinese",
+      "us": "audio/us/chinese.mp3",
+      "uk": "audio/uk/chinese.mp3"
+    },
+    "December": {
+      "slug": "december",
+      "us": "audio/us/december.mp3",
+      "uk": "audio/uk/december.mp3"
+    },
+    "Denmark": {
+      "slug": "denmark",
+      "us": "audio/us/denmark.mp3",
+      "uk": "audio/uk/denmark.mp3"
+    },
+    "Double Ninth Festival": {
+      "slug": "double_ninth_festival",
+      "us": "audio/us/double_ninth_festival.mp3",
+      "uk": "audio/uk/double_ninth_festival.mp3"
+    },
+    "Earth": {
+      "slug": "earth",
+      "us": "audio/us/earth.mp3",
+      "uk": "audio/uk/earth.mp3"
+    },
+    "English": {
+      "slug": "english",
+      "us": "audio/us/english.mp3",
+      "uk": "audio/uk/english.mp3"
+    },
+    "Europe": {
+      "slug": "europe",
+      "us": "audio/us/europe.mp3",
+      "uk": "audio/uk/europe.mp3"
+    },
+    "Excuse me.": {
+      "slug": "excuse_me",
+      "us": "audio/us/excuse_me.mp3",
+      "uk": "audio/uk/excuse_me.mp3"
+    },
+    "February": {
+      "slug": "february",
+      "us": "audio/us/february.mp3",
+      "uk": "audio/uk/february.mp3"
+    },
+    "Finland": {
+      "slug": "finland",
+      "us": "audio/us/finland.mp3",
+      "uk": "audio/uk/finland.mp3"
+    },
+    "France": {
+      "slug": "france",
+      "us": "audio/us/france.mp3",
+      "uk": "audio/uk/france.mp3"
+    },
+    "French": {
+      "slug": "french",
+      "us": "audio/us/french.mp3",
+      "uk": "audio/uk/french.mp3"
+    },
+    "Friday": {
+      "slug": "friday",
+      "us": "audio/us/friday.mp3",
+      "uk": "audio/uk/friday.mp3"
+    },
+    "Germany": {
+      "slug": "germany",
+      "us": "audio/us/germany.mp3",
+      "uk": "audio/uk/germany.mp3"
+    },
+    "Good morning": {
+      "slug": "good_morning",
+      "us": "audio/us/good_morning.mp3",
+      "uk": "audio/uk/good_morning.mp3"
+    },
+    "Happy Chinese New Year": {
+      "slug": "happy_chinese_new_year",
+      "us": "audio/us/happy_chinese_new_year.mp3",
+      "uk": "audio/uk/happy_chinese_new_year.mp3"
+    },
+    "Here you are.": {
+      "slug": "here_you_are",
+      "us": "audio/us/here_you_are.mp3",
+      "uk": "audio/uk/here_you_are.mp3"
+    },
+    "Hi My name is Lingling.": {
+      "slug": "hi_my_name_is_lingling",
+      "us": "audio/us/hi_my_name_is_lingling.mp3",
+      "uk": "audio/uk/hi_my_name_is_lingling.mp3"
+    },
+    "I'm hungry": {
+      "slug": "i_m_hungry",
+      "us": "audio/us/i_m_hungry.mp3",
+      "uk": "audio/uk/i_m_hungry.mp3"
+    },
+    "India": {
+      "slug": "india",
+      "us": "audio/us/india.mp3",
+      "uk": "audio/uk/india.mp3"
+    },
+    "Inner Mongolia": {
+      "slug": "inner_mongolia",
+      "us": "audio/us/inner_mongolia.mp3",
+      "uk": "audio/uk/inner_mongolia.mp3"
+    },
+    "Internet": {
+      "slug": "internet",
+      "us": "audio/us/internet.mp3",
+      "uk": "audio/uk/internet.mp3"
+    },
+    "Italy": {
+      "slug": "italy",
+      "us": "audio/us/italy.mp3",
+      "uk": "audio/uk/italy.mp3"
+    },
+    "January": {
+      "slug": "january",
+      "us": "audio/us/january.mp3",
+      "uk": "audio/uk/january.mp3"
+    },
+    "July": {
+      "slug": "july",
+      "us": "audio/us/july.mp3",
+      "uk": "audio/uk/july.mp3"
+    },
+    "June": {
+      "slug": "june",
+      "us": "audio/us/june.mp3",
+      "uk": "audio/uk/june.mp3"
+    },
+    "Labour Day": {
+      "slug": "labour_day",
+      "us": "audio/us/labour_day.mp3",
+      "uk": "audio/uk/labour_day.mp3"
+    },
+    "Lantern Festival": {
+      "slug": "lantern_festival",
+      "us": "audio/us/lantern_festival.mp3",
+      "uk": "audio/uk/lantern_festival.mp3"
+    },
+    "London": {
+      "slug": "london",
+      "us": "audio/us/london.mp3",
+      "uk": "audio/uk/london.mp3"
+    },
+    "March": {
+      "slug": "march",
+      "us": "audio/us/march.mp3",
+      "uk": "audio/uk/march.mp3"
+    },
+    "March of the Volunteers": {
+      "slug": "march_of_the_volunteers",
+      "us": "audio/us/march_of_the_volunteers.mp3",
+      "uk": "audio/uk/march_of_the_volunteers.mp3"
+    },
+    "May": {
+      "slug": "may",
+      "us": "audio/us/may.mp3",
+      "uk": "audio/uk/may.mp3"
+    },
+    "Mid-Autumn Festival": {
+      "slug": "mid_autumn_festival",
+      "us": "audio/us/mid_autumn_festival.mp3",
+      "uk": "audio/uk/mid_autumn_festival.mp3"
+    },
+    "Miss": {
+      "slug": "miss",
+      "us": "audio/us/miss.mp3",
+      "uk": "audio/uk/miss.mp3"
+    },
+    "Monday": {
+      "slug": "monday",
+      "us": "audio/us/monday.mp3",
+      "uk": "audio/uk/monday.mp3"
+    },
+    "Mother's Day": {
+      "slug": "mother_s_day",
+      "us": "audio/us/mother_s_day.mp3",
+      "uk": "audio/uk/mother_s_day.mp3"
+    },
+    "Mr": {
+      "slug": "mr",
+      "us": "audio/us/mr.mp3",
+      "uk": "audio/uk/mr.mp3"
+    },
+    "Mrs": {
+      "slug": "mrs",
+      "us": "audio/us/mrs.mp3",
+      "uk": "audio/uk/mrs.mp3"
+    },
+    "Ms": {
+      "slug": "ms",
+      "us": "audio/us/ms.mp3",
+      "uk": "audio/uk/ms.mp3"
+    },
+    "Naadam": {
+      "slug": "naadam",
+      "us": "audio/us/naadam.mp3",
+      "uk": "audio/uk/naadam.mp3"
+    },
+    "National Day": {
+      "slug": "national_day",
+      "us": "audio/us/national_day.mp3",
+      "uk": "audio/uk/national_day.mp3"
+    },
+    "National Library of China": {
+      "slug": "national_library_of_china",
+      "us": "audio/us/national_library_of_china.mp3",
+      "uk": "audio/uk/national_library_of_china.mp3"
+    },
+    "New Delhi": {
+      "slug": "new_delhi",
+      "us": "audio/us/new_delhi.mp3",
+      "uk": "audio/uk/new_delhi.mp3"
+    },
+    "New York": {
+      "slug": "new_york",
+      "us": "audio/us/new_york.mp3",
+      "uk": "audio/uk/new_york.mp3"
+    },
+    "Nice to meet you": {
+      "slug": "nice_to_meet_you",
+      "us": "audio/us/nice_to_meet_you.mp3",
+      "uk": "audio/uk/nice_to_meet_you.mp3"
+    },
+    "North America": {
+      "slug": "north_america",
+      "us": "audio/us/north_america.mp3",
+      "uk": "audio/uk/north_america.mp3"
+    },
+    "November": {
+      "slug": "november",
+      "us": "audio/us/november.mp3",
+      "uk": "audio/uk/november.mp3"
+    },
+    "OK": {
+      "slug": "ok",
+      "us": "audio/us/ok.mp3",
+      "uk": "audio/uk/ok.mp3"
+    },
+    "October": {
+      "slug": "october",
+      "us": "audio/us/october.mp3",
+      "uk": "audio/uk/october.mp3"
+    },
+    "Olympics": {
+      "slug": "olympics",
+      "us": "audio/us/olympics.mp3",
+      "uk": "audio/uk/olympics.mp3"
+    },
+    "Ottawa": {
+      "slug": "ottawa",
+      "us": "audio/us/ottawa.mp3",
+      "uk": "audio/uk/ottawa.mp3"
+    },
+    "PE": {
+      "slug": "pe",
+      "us": "audio/us/pe.mp3",
+      "uk": "audio/uk/pe.mp3"
+    },
+    "Panda House": {
+      "slug": "panda_house",
+      "us": "audio/us/panda_house.mp3",
+      "uk": "audio/uk/panda_house.mp3"
+    },
+    "Paris": {
+      "slug": "paris",
+      "us": "audio/us/paris.mp3",
+      "uk": "audio/uk/paris.mp3"
+    },
+    "Pigsy": {
+      "slug": "pigsy",
+      "us": "audio/us/pigsy.mp3",
+      "uk": "audio/uk/pigsy.mp3"
+    },
+    "River Thames": {
+      "slug": "river_thames",
+      "us": "audio/us/river_thames.mp3",
+      "uk": "audio/uk/river_thames.mp3"
+    },
+    "Rome": {
+      "slug": "rome",
+      "us": "audio/us/rome.mp3",
+      "uk": "audio/uk/rome.mp3"
+    },
+    "Saturday": {
+      "slug": "saturday",
+      "us": "audio/us/saturday.mp3",
+      "uk": "audio/uk/saturday.mp3"
+    },
+    "September": {
+      "slug": "september",
+      "us": "audio/us/september.mp3",
+      "uk": "audio/uk/september.mp3"
+    },
+    "Smart Education of China": {
+      "slug": "smart_education_of_china",
+      "us": "audio/us/smart_education_of_china.mp3",
+      "uk": "audio/uk/smart_education_of_china.mp3"
+    },
+    "Spring Festival": {
+      "slug": "spring_festival",
+      "us": "audio/us/spring_festival.mp3",
+      "uk": "audio/uk/spring_festival.mp3"
+    },
+    "Sunday": {
+      "slug": "sunday",
+      "us": "audio/us/sunday.mp3",
+      "uk": "audio/uk/sunday.mp3"
+    },
+    "T-shirt": {
+      "slug": "t_shirt",
+      "us": "audio/us/t_shirt.mp3",
+      "uk": "audio/uk/t_shirt.mp3"
+    },
+    "Taj Mahal": {
+      "slug": "taj_mahal",
+      "us": "audio/us/taj_mahal.mp3",
+      "uk": "audio/uk/taj_mahal.mp3"
+    },
+    "Teachers' Day": {
+      "slug": "teachers_day",
+      "us": "audio/us/teachers_day.mp3",
+      "uk": "audio/uk/teachers_day.mp3"
+    },
+    "Thursday": {
+      "slug": "thursday",
+      "us": "audio/us/thursday.mp3",
+      "uk": "audio/uk/thursday.mp3"
+    },
+    "Tian'anmen Square Complex": {
+      "slug": "tian_anmen_square_complex",
+      "us": "audio/us/tian_anmen_square_complex.mp3",
+      "uk": "audio/uk/tian_anmen_square_complex.mp3"
+    },
+    "Tomb-sweeping Day": {
+      "slug": "tomb_sweeping_day",
+      "us": "audio/us/tomb_sweeping_day.mp3",
+      "uk": "audio/uk/tomb_sweeping_day.mp3"
+    },
+    "Toronto": {
+      "slug": "toronto",
+      "us": "audio/us/toronto.mp3",
+      "uk": "audio/uk/toronto.mp3"
+    },
+    "Tuesday": {
+      "slug": "tuesday",
+      "us": "audio/us/tuesday.mp3",
+      "uk": "audio/uk/tuesday.mp3"
+    },
+    "UK": {
+      "slug": "uk",
+      "us": "audio/us/uk.mp3",
+      "uk": "audio/uk/uk.mp3"
+    },
+    "UN": {
+      "slug": "un",
+      "us": "audio/us/un.mp3",
+      "uk": "audio/uk/un.mp3"
+    },
+    "VR": {
+      "slug": "vr",
+      "us": "audio/us/vr.mp3",
+      "uk": "audio/uk/vr.mp3"
+    },
+    "Venice": {
+      "slug": "venice",
+      "us": "audio/us/venice.mp3",
+      "uk": "audio/uk/venice.mp3"
+    },
+    "WHO": {
+      "slug": "who",
+      "us": "audio/us/who.mp3",
+      "uk": "audio/uk/who.mp3"
+    },
+    "Water-Splashing Festival": {
+      "slug": "water_splashing_festival",
+      "us": "audio/us/water_splashing_festival.mp3",
+      "uk": "audio/uk/water_splashing_festival.mp3"
+    },
+    "Wednesday": {
+      "slug": "wednesday",
+      "us": "audio/us/wednesday.mp3",
+      "uk": "audio/uk/wednesday.mp3"
+    },
+    "Weekend": {
+      "slug": "weekend",
+      "us": "audio/us/weekend.mp3",
+      "uk": "audio/uk/weekend.mp3"
+    },
+    "You're welcome.": {
+      "slug": "you_re_welcome",
+      "us": "audio/us/you_re_welcome.mp3",
+      "uk": "audio/uk/you_re_welcome.mp3"
+    },
+    "a few": {
+      "slug": "a_few",
+      "us": "audio/us/a_few.mp3",
+      "uk": "audio/uk/a_few.mp3"
+    },
+    "a pair of": {
+      "slug": "a_pair_of",
+      "us": "audio/us/a_pair_of.mp3",
+      "uk": "audio/uk/a_pair_of.mp3"
+    },
+    "a.m.": {
+      "slug": "a_m",
+      "us": "audio/us/a_m.mp3",
+      "uk": "audio/uk/a_m.mp3"
+    },
+    "about": {
+      "slug": "about",
+      "us": "audio/us/about.mp3",
+      "uk": "audio/uk/about.mp3"
+    },
+    "address": {
+      "slug": "address",
+      "us": "audio/us/address.mp3",
+      "uk": "audio/uk/address.mp3"
+    },
+    "advice": {
+      "slug": "advice",
+      "us": "audio/us/advice.mp3",
+      "uk": "audio/uk/advice.mp3"
+    },
+    "afraid": {
+      "slug": "afraid",
+      "us": "audio/us/afraid.mp3",
+      "uk": "audio/uk/afraid.mp3"
+    },
+    "after": {
+      "slug": "after",
+      "us": "audio/us/after.mp3",
+      "uk": "audio/uk/after.mp3"
+    },
+    "afternoon": {
+      "slug": "afternoon",
+      "us": "audio/us/afternoon.mp3",
+      "uk": "audio/uk/afternoon.mp3"
+    },
+    "again": {
+      "slug": "again",
+      "us": "audio/us/again.mp3",
+      "uk": "audio/uk/again.mp3"
+    },
+    "age": {
+      "slug": "age",
+      "us": "audio/us/age.mp3",
+      "uk": "audio/uk/age.mp3"
+    },
+    "ago": {
+      "slug": "ago",
+      "us": "audio/us/ago.mp3",
+      "uk": "audio/uk/ago.mp3"
+    },
+    "air": {
+      "slug": "air",
+      "us": "audio/us/air.mp3",
+      "uk": "audio/uk/air.mp3"
+    },
+    "airport": {
+      "slug": "airport",
+      "us": "audio/us/airport.mp3",
+      "uk": "audio/uk/airport.mp3"
+    },
+    "all": {
+      "slug": "all",
+      "us": "audio/us/all.mp3",
+      "uk": "audio/uk/all.mp3"
+    },
+    "aloud": {
+      "slug": "aloud",
+      "us": "audio/us/aloud.mp3",
+      "uk": "audio/uk/aloud.mp3"
+    },
+    "also": {
+      "slug": "also",
+      "us": "audio/us/also.mp3",
+      "uk": "audio/uk/also.mp3"
+    },
+    "always": {
+      "slug": "always",
+      "us": "audio/us/always.mp3",
+      "uk": "audio/uk/always.mp3"
+    },
+    "amazing": {
+      "slug": "amazing",
+      "us": "audio/us/amazing.mp3",
+      "uk": "audio/uk/amazing.mp3"
+    },
+    "ancient": {
+      "slug": "ancient",
+      "us": "audio/us/ancient.mp3",
+      "uk": "audio/uk/ancient.mp3"
+    },
+    "and": {
+      "slug": "and",
+      "us": "audio/us/and.mp3",
+      "uk": "audio/uk/and.mp3"
+    },
+    "angry": {
+      "slug": "angry",
+      "us": "audio/us/angry.mp3",
+      "uk": "audio/uk/angry.mp3"
+    },
+    "animal": {
+      "slug": "animal",
+      "us": "audio/us/animal.mp3",
+      "uk": "audio/uk/animal.mp3"
+    },
+    "another": {
+      "slug": "another",
+      "us": "audio/us/another.mp3",
+      "uk": "audio/uk/another.mp3"
+    },
+    "any": {
+      "slug": "any",
+      "us": "audio/us/any.mp3",
+      "uk": "audio/uk/any.mp3"
+    },
+    "anytime": {
+      "slug": "anytime",
+      "us": "audio/us/anytime.mp3",
+      "uk": "audio/uk/anytime.mp3"
+    },
+    "anywhere": {
+      "slug": "anywhere",
+      "us": "audio/us/anywhere.mp3",
+      "uk": "audio/uk/anywhere.mp3"
+    },
+    "apple": {
+      "slug": "apple",
+      "us": "audio/us/apple.mp3",
+      "uk": "audio/uk/apple.mp3"
+    },
+    "apples": {
+      "slug": "apples",
+      "us": "audio/us/apples.mp3",
+      "uk": "audio/uk/apples.mp3"
+    },
+    "arm": {
+      "slug": "arm",
+      "us": "audio/us/arm.mp3",
+      "uk": "audio/uk/arm.mp3"
+    },
+    "around": {
+      "slug": "around",
+      "us": "audio/us/around.mp3",
+      "uk": "audio/uk/around.mp3"
+    },
+    "art": {
+      "slug": "art",
+      "us": "audio/us/art.mp3",
+      "uk": "audio/uk/art.mp3"
+    },
+    "as before": {
+      "slug": "as_before",
+      "us": "audio/us/as_before.mp3",
+      "uk": "audio/uk/as_before.mp3"
+    },
+    "ask": {
+      "slug": "ask",
+      "us": "audio/us/ask.mp3",
+      "uk": "audio/uk/ask.mp3"
+    },
+    "astronaut": {
+      "slug": "astronaut",
+      "us": "audio/us/astronaut.mp3",
+      "uk": "audio/uk/astronaut.mp3"
+    },
+    "at": {
+      "slug": "at",
+      "us": "audio/us/at.mp3",
+      "uk": "audio/uk/at.mp3"
+    },
+    "aunt": {
+      "slug": "aunt",
+      "us": "audio/us/aunt.mp3",
+      "uk": "audio/uk/aunt.mp3"
+    },
+    "autumn": {
+      "slug": "autumn",
+      "us": "audio/us/autumn.mp3",
+      "uk": "audio/uk/autumn.mp3"
+    },
+    "away": {
+      "slug": "away",
+      "us": "audio/us/away.mp3",
+      "uk": "audio/uk/away.mp3"
+    },
+    "baby": {
+      "slug": "baby",
+      "us": "audio/us/baby.mp3",
+      "uk": "audio/uk/baby.mp3"
+    },
+    "back": {
+      "slug": "back",
+      "us": "audio/us/back.mp3",
+      "uk": "audio/uk/back.mp3"
+    },
+    "bad": {
+      "slug": "bad",
+      "us": "audio/us/bad.mp3",
+      "uk": "audio/uk/bad.mp3"
+    },
+    "badly": {
+      "slug": "badly",
+      "us": "audio/us/badly.mp3",
+      "uk": "audio/uk/badly.mp3"
+    },
+    "badminton": {
+      "slug": "badminton",
+      "us": "audio/us/badminton.mp3",
+      "uk": "audio/uk/badminton.mp3"
+    },
+    "bag": {
+      "slug": "bag",
+      "us": "audio/us/bag.mp3",
+      "uk": "audio/uk/bag.mp3"
+    },
+    "balance": {
+      "slug": "balance",
+      "us": "audio/us/balance.mp3",
+      "uk": "audio/uk/balance.mp3"
+    },
+    "ball": {
+      "slug": "ball",
+      "us": "audio/us/ball.mp3",
+      "uk": "audio/uk/ball.mp3"
+    },
+    "banana": {
+      "slug": "banana",
+      "us": "audio/us/banana.mp3",
+      "uk": "audio/uk/banana.mp3"
+    },
+    "bananas": {
+      "slug": "bananas",
+      "us": "audio/us/bananas.mp3",
+      "uk": "audio/uk/bananas.mp3"
+    },
+    "bank": {
+      "slug": "bank",
+      "us": "audio/us/bank.mp3",
+      "uk": "audio/uk/bank.mp3"
+    },
+    "basketball": {
+      "slug": "basketball",
+      "us": "audio/us/basketball.mp3",
+      "uk": "audio/uk/basketball.mp3"
+    },
+    "bat": {
+      "slug": "bat",
+      "us": "audio/us/bat.mp3",
+      "uk": "audio/uk/bat.mp3"
+    },
+    "be good at": {
+      "slug": "be_good_at",
+      "us": "audio/us/be_good_at.mp3",
+      "uk": "audio/uk/be_good_at.mp3"
+    },
+    "be interested in ...": {
+      "slug": "be_interested_in",
+      "us": "audio/us/be_interested_in.mp3",
+      "uk": "audio/uk/be_interested_in.mp3"
+    },
+    "be named after": {
+      "slug": "be_named_after",
+      "us": "audio/us/be_named_after.mp3",
+      "uk": "audio/uk/be_named_after.mp3"
+    },
+    "beach": {
+      "slug": "beach",
+      "us": "audio/us/beach.mp3",
+      "uk": "audio/uk/beach.mp3"
+    },
+    "bean": {
+      "slug": "bean",
+      "us": "audio/us/bean.mp3",
+      "uk": "audio/uk/bean.mp3"
+    },
+    "bear": {
+      "slug": "bear",
+      "us": "audio/us/bear.mp3",
+      "uk": "audio/uk/bear.mp3"
+    },
+    "beautiful": {
+      "slug": "beautiful",
+      "us": "audio/us/beautiful.mp3",
+      "uk": "audio/uk/beautiful.mp3"
+    },
+    "because": {
+      "slug": "because",
+      "us": "audio/us/because.mp3",
+      "uk": "audio/uk/because.mp3"
+    },
+    "bed": {
+      "slug": "bed",
+      "us": "audio/us/bed.mp3",
+      "uk": "audio/uk/bed.mp3"
+    },
+    "bee": {
+      "slug": "bee",
+      "us": "audio/us/bee.mp3",
+      "uk": "audio/uk/bee.mp3"
+    },
+    "before": {
+      "slug": "before",
+      "us": "audio/us/before.mp3",
+      "uk": "audio/uk/before.mp3"
+    },
+    "begin": {
+      "slug": "begin",
+      "us": "audio/us/begin.mp3",
+      "uk": "audio/uk/begin.mp3"
+    },
+    "behind": {
+      "slug": "behind",
+      "us": "audio/us/behind.mp3",
+      "uk": "audio/uk/behind.mp3"
+    },
+    "beside": {
+      "slug": "beside",
+      "us": "audio/us/beside.mp3",
+      "uk": "audio/uk/beside.mp3"
+    },
+    "best": {
+      "slug": "best",
+      "us": "audio/us/best.mp3",
+      "uk": "audio/uk/best.mp3"
+    },
+    "better": {
+      "slug": "better",
+      "us": "audio/us/better.mp3",
+      "uk": "audio/uk/better.mp3"
+    },
+    "between": {
+      "slug": "between",
+      "us": "audio/us/between.mp3",
+      "uk": "audio/uk/between.mp3"
+    },
+    "big": {
+      "slug": "big",
+      "us": "audio/us/big.mp3",
+      "uk": "audio/uk/big.mp3"
+    },
+    "bike": {
+      "slug": "bike",
+      "us": "audio/us/bike.mp3",
+      "uk": "audio/uk/bike.mp3"
+    },
+    "bin": {
+      "slug": "bin",
+      "us": "audio/us/bin.mp3",
+      "uk": "audio/uk/bin.mp3"
+    },
+    "bird": {
+      "slug": "bird",
+      "us": "audio/us/bird.mp3",
+      "uk": "audio/uk/bird.mp3"
+    },
+    "bird's-eye view": {
+      "slug": "bird_s_eye_view",
+      "us": "audio/us/bird_s_eye_view.mp3",
+      "uk": "audio/uk/bird_s_eye_view.mp3"
+    },
+    "birthday": {
+      "slug": "birthday",
+      "us": "audio/us/birthday.mp3",
+      "uk": "audio/uk/birthday.mp3"
+    },
+    "birthday cake": {
+      "slug": "birthday_cake",
+      "us": "audio/us/birthday_cake.mp3",
+      "uk": "audio/uk/birthday_cake.mp3"
+    },
+    "black": {
+      "slug": "black",
+      "us": "audio/us/black.mp3",
+      "uk": "audio/uk/black.mp3"
+    },
+    "blackboard": {
+      "slug": "blackboard",
+      "us": "audio/us/blackboard.mp3",
+      "uk": "audio/uk/blackboard.mp3"
+    },
+    "blow": {
+      "slug": "blow",
+      "us": "audio/us/blow.mp3",
+      "uk": "audio/uk/blow.mp3"
+    },
+    "blue": {
+      "slug": "blue",
+      "us": "audio/us/blue.mp3",
+      "uk": "audio/uk/blue.mp3"
+    },
+    "board": {
+      "slug": "board",
+      "us": "audio/us/board.mp3",
+      "uk": "audio/uk/board.mp3"
+    },
+    "boat": {
+      "slug": "boat",
+      "us": "audio/us/boat.mp3",
+      "uk": "audio/uk/boat.mp3"
+    },
+    "body": {
+      "slug": "body",
+      "us": "audio/us/body.mp3",
+      "uk": "audio/uk/body.mp3"
+    },
+    "book": {
+      "slug": "book",
+      "us": "audio/us/book.mp3",
+      "uk": "audio/uk/book.mp3"
+    },
+    "born": {
+      "slug": "born",
+      "us": "audio/us/born.mp3",
+      "uk": "audio/uk/born.mp3"
+    },
+    "bowl": {
+      "slug": "bowl",
+      "us": "audio/us/bowl.mp3",
+      "uk": "audio/uk/bowl.mp3"
+    },
+    "box": {
+      "slug": "box",
+      "us": "audio/us/box.mp3",
+      "uk": "audio/uk/box.mp3"
+    },
+    "boy": {
+      "slug": "boy",
+      "us": "audio/us/boy.mp3",
+      "uk": "audio/uk/boy.mp3"
+    },
+    "boys": {
+      "slug": "boys",
+      "us": "audio/us/boys.mp3",
+      "uk": "audio/uk/boys.mp3"
+    },
+    "brave": {
+      "slug": "brave",
+      "us": "audio/us/brave.mp3",
+      "uk": "audio/uk/brave.mp3"
+    },
+    "bread": {
+      "slug": "bread",
+      "us": "audio/us/bread.mp3",
+      "uk": "audio/uk/bread.mp3"
+    },
+    "break": {
+      "slug": "break",
+      "us": "audio/us/break.mp3",
+      "uk": "audio/uk/break.mp3"
+    },
+    "breakfast": {
+      "slug": "breakfast",
+      "us": "audio/us/breakfast.mp3",
+      "uk": "audio/uk/breakfast.mp3"
+    },
+    "bring": {
+      "slug": "bring",
+      "us": "audio/us/bring.mp3",
+      "uk": "audio/uk/bring.mp3"
+    },
+    "brother": {
+      "slug": "brother",
+      "us": "audio/us/brother.mp3",
+      "uk": "audio/uk/brother.mp3"
+    },
+    "brown": {
+      "slug": "brown",
+      "us": "audio/us/brown.mp3",
+      "uk": "audio/uk/brown.mp3"
+    },
+    "brush": {
+      "slug": "brush",
+      "us": "audio/us/brush.mp3",
+      "uk": "audio/uk/brush.mp3"
+    },
+    "build": {
+      "slug": "build",
+      "us": "audio/us/build.mp3",
+      "uk": "audio/uk/build.mp3"
+    },
+    "building": {
+      "slug": "building",
+      "us": "audio/us/building.mp3",
+      "uk": "audio/uk/building.mp3"
+    },
+    "bus": {
+      "slug": "bus",
+      "us": "audio/us/bus.mp3",
+      "uk": "audio/uk/bus.mp3"
+    },
+    "busy": {
+      "slug": "busy",
+      "us": "audio/us/busy.mp3",
+      "uk": "audio/uk/busy.mp3"
+    },
+    "but": {
+      "slug": "but",
+      "us": "audio/us/but.mp3",
+      "uk": "audio/uk/but.mp3"
+    },
+    "butterfly": {
+      "slug": "butterfly",
+      "us": "audio/us/butterfly.mp3",
+      "uk": "audio/uk/butterfly.mp3"
+    },
+    "buy": {
+      "slug": "buy",
+      "us": "audio/us/buy.mp3",
+      "uk": "audio/uk/buy.mp3"
+    },
+    "by": {
+      "slug": "by",
+      "us": "audio/us/by.mp3",
+      "uk": "audio/uk/by.mp3"
+    },
+    "cabbage": {
+      "slug": "cabbage",
+      "us": "audio/us/cabbage.mp3",
+      "uk": "audio/uk/cabbage.mp3"
+    },
+    "cake": {
+      "slug": "cake",
+      "us": "audio/us/cake.mp3",
+      "uk": "audio/uk/cake.mp3"
+    },
+    "calendar": {
+      "slug": "calendar",
+      "us": "audio/us/calendar.mp3",
+      "uk": "audio/uk/calendar.mp3"
+    },
+    "call": {
+      "slug": "call",
+      "us": "audio/us/call.mp3",
+      "uk": "audio/uk/call.mp3"
+    },
+    "calligraphy": {
+      "slug": "calligraphy",
+      "us": "audio/us/calligraphy.mp3",
+      "uk": "audio/uk/calligraphy.mp3"
+    },
+    "calm down": {
+      "slug": "calm_down",
+      "us": "audio/us/calm_down.mp3",
+      "uk": "audio/uk/calm_down.mp3"
+    },
+    "camp": {
+      "slug": "camp",
+      "us": "audio/us/camp.mp3",
+      "uk": "audio/uk/camp.mp3"
+    },
+    "can": {
+      "slug": "can",
+      "us": "audio/us/can.mp3",
+      "uk": "audio/uk/can.mp3"
+    },
+    "candle": {
+      "slug": "candle",
+      "us": "audio/us/candle.mp3",
+      "uk": "audio/uk/candle.mp3"
+    },
+    "candy": {
+      "slug": "candy",
+      "us": "audio/us/candy.mp3",
+      "uk": "audio/uk/candy.mp3"
+    },
+    "cap": {
+      "slug": "cap",
+      "us": "audio/us/cap.mp3",
+      "uk": "audio/uk/cap.mp3"
+    },
+    "capital": {
+      "slug": "capital",
+      "us": "audio/us/capital.mp3",
+      "uk": "audio/uk/capital.mp3"
+    },
+    "car": {
+      "slug": "car",
+      "us": "audio/us/car.mp3",
+      "uk": "audio/uk/car.mp3"
+    },
+    "card": {
+      "slug": "card",
+      "us": "audio/us/card.mp3",
+      "uk": "audio/uk/card.mp3"
+    },
+    "care": {
+      "slug": "care",
+      "us": "audio/us/care.mp3",
+      "uk": "audio/uk/care.mp3"
+    },
+    "careful": {
+      "slug": "careful",
+      "us": "audio/us/careful.mp3",
+      "uk": "audio/uk/careful.mp3"
+    },
+    "carry": {
+      "slug": "carry",
+      "us": "audio/us/carry.mp3",
+      "uk": "audio/uk/carry.mp3"
+    },
+    "cat": {
+      "slug": "cat",
+      "us": "audio/us/cat.mp3",
+      "uk": "audio/uk/cat.mp3"
+    },
+    "centre": {
+      "slug": "centre",
+      "us": "audio/us/centre.mp3",
+      "uk": "audio/uk/centre.mp3"
+    },
+    "ceremony": {
+      "slug": "ceremony",
+      "us": "audio/us/ceremony.mp3",
+      "uk": "audio/uk/ceremony.mp3"
+    },
+    "chair": {
+      "slug": "chair",
+      "us": "audio/us/chair.mp3",
+      "uk": "audio/uk/chair.mp3"
+    },
+    "change": {
+      "slug": "change",
+      "us": "audio/us/change.mp3",
+      "uk": "audio/uk/change.mp3"
+    },
+    "character": {
+      "slug": "character",
+      "us": "audio/us/character.mp3",
+      "uk": "audio/uk/character.mp3"
+    },
+    "check": {
+      "slug": "check",
+      "us": "audio/us/check.mp3",
+      "uk": "audio/uk/check.mp3"
+    },
+    "chess": {
+      "slug": "chess",
+      "us": "audio/us/chess.mp3",
+      "uk": "audio/uk/chess.mp3"
+    },
+    "chick": {
+      "slug": "chick",
+      "us": "audio/us/chick.mp3",
+      "uk": "audio/uk/chick.mp3"
+    },
+    "chicken": {
+      "slug": "chicken",
+      "us": "audio/us/chicken.mp3",
+      "uk": "audio/uk/chicken.mp3"
+    },
+    "child": {
+      "slug": "child",
+      "us": "audio/us/child.mp3",
+      "uk": "audio/uk/child.mp3"
+    },
+    "choice": {
+      "slug": "choice",
+      "us": "audio/us/choice.mp3",
+      "uk": "audio/uk/choice.mp3"
+    },
+    "choose": {
+      "slug": "choose",
+      "us": "audio/us/choose.mp3",
+      "uk": "audio/uk/choose.mp3"
+    },
+    "chopsticks": {
+      "slug": "chopsticks",
+      "us": "audio/us/chopsticks.mp3",
+      "uk": "audio/uk/chopsticks.mp3"
+    },
+    "chore": {
+      "slug": "chore",
+      "us": "audio/us/chore.mp3",
+      "uk": "audio/uk/chore.mp3"
+    },
+    "cinema": {
+      "slug": "cinema",
+      "us": "audio/us/cinema.mp3",
+      "uk": "audio/uk/cinema.mp3"
+    },
+    "city": {
+      "slug": "city",
+      "us": "audio/us/city.mp3",
+      "uk": "audio/uk/city.mp3"
+    },
+    "class": {
+      "slug": "class",
+      "us": "audio/us/class.mp3",
+      "uk": "audio/uk/class.mp3"
+    },
+    "classroom": {
+      "slug": "classroom",
+      "us": "audio/us/classroom.mp3",
+      "uk": "audio/uk/classroom.mp3"
+    },
+    "clean": {
+      "slug": "clean",
+      "us": "audio/us/clean.mp3",
+      "uk": "audio/uk/clean.mp3"
+    },
+    "clear": {
+      "slug": "clear",
+      "us": "audio/us/clear.mp3",
+      "uk": "audio/uk/clear.mp3"
+    },
+    "climb": {
+      "slug": "climb",
+      "us": "audio/us/climb.mp3",
+      "uk": "audio/uk/climb.mp3"
+    },
+    "clock": {
+      "slug": "clock",
+      "us": "audio/us/clock.mp3",
+      "uk": "audio/uk/clock.mp3"
+    },
+    "close": {
+      "slug": "close",
+      "us": "audio/us/close.mp3",
+      "uk": "audio/uk/close.mp3"
+    },
+    "clothes": {
+      "slug": "clothes",
+      "us": "audio/us/clothes.mp3",
+      "uk": "audio/uk/clothes.mp3"
+    },
+    "cloud": {
+      "slug": "cloud",
+      "us": "audio/us/cloud.mp3",
+      "uk": "audio/uk/cloud.mp3"
+    },
+    "cloudy": {
+      "slug": "cloudy",
+      "us": "audio/us/cloudy.mp3",
+      "uk": "audio/uk/cloudy.mp3"
+    },
+    "club": {
+      "slug": "club",
+      "us": "audio/us/club.mp3",
+      "uk": "audio/uk/club.mp3"
+    },
+    "coat": {
+      "slug": "coat",
+      "us": "audio/us/coat.mp3",
+      "uk": "audio/uk/coat.mp3"
+    },
+    "cold": {
+      "slug": "cold",
+      "us": "audio/us/cold.mp3",
+      "uk": "audio/uk/cold.mp3"
+    },
+    "collect": {
+      "slug": "collect",
+      "us": "audio/us/collect.mp3",
+      "uk": "audio/uk/collect.mp3"
+    },
+    "collection": {
+      "slug": "collection",
+      "us": "audio/us/collection.mp3",
+      "uk": "audio/uk/collection.mp3"
+    },
+    "colour": {
+      "slug": "colour",
+      "us": "audio/us/colour.mp3",
+      "uk": "audio/uk/colour.mp3"
+    },
+    "colourful": {
+      "slug": "colourful",
+      "us": "audio/us/colourful.mp3",
+      "uk": "audio/uk/colourful.mp3"
+    },
+    "colourful flowers": {
+      "slug": "colourful_flowers",
+      "us": "audio/us/colourful_flowers.mp3",
+      "uk": "audio/uk/colourful_flowers.mp3"
+    },
+    "come": {
+      "slug": "come",
+      "us": "audio/us/come.mp3",
+      "uk": "audio/uk/come.mp3"
+    },
+    "come from": {
+      "slug": "come_from",
+      "us": "audio/us/come_from.mp3",
+      "uk": "audio/uk/come_from.mp3"
+    },
+    "come out": {
+      "slug": "come_out",
+      "us": "audio/us/come_out.mp3",
+      "uk": "audio/uk/come_out.mp3"
+    },
+    "come true": {
+      "slug": "come_true",
+      "us": "audio/us/come_true.mp3",
+      "uk": "audio/uk/come_true.mp3"
+    },
+    "comfortable": {
+      "slug": "comfortable",
+      "us": "audio/us/comfortable.mp3",
+      "uk": "audio/uk/comfortable.mp3"
+    },
+    "communication": {
+      "slug": "communication",
+      "us": "audio/us/communication.mp3",
+      "uk": "audio/uk/communication.mp3"
+    },
+    "community": {
+      "slug": "community",
+      "us": "audio/us/community.mp3",
+      "uk": "audio/uk/community.mp3"
+    },
+    "computer": {
+      "slug": "computer",
+      "us": "audio/us/computer.mp3",
+      "uk": "audio/uk/computer.mp3"
+    },
+    "connect": {
+      "slug": "connect",
+      "us": "audio/us/connect.mp3",
+      "uk": "audio/uk/connect.mp3"
+    },
+    "convenient": {
+      "slug": "convenient",
+      "us": "audio/us/convenient.mp3",
+      "uk": "audio/uk/convenient.mp3"
+    },
+    "cook": {
+      "slug": "cook",
+      "us": "audio/us/cook.mp3",
+      "uk": "audio/uk/cook.mp3"
+    },
+    "cool": {
+      "slug": "cool",
+      "us": "audio/us/cool.mp3",
+      "uk": "audio/uk/cool.mp3"
+    },
+    "could": {
+      "slug": "could",
+      "us": "audio/us/could.mp3",
+      "uk": "audio/uk/could.mp3"
+    },
+    "cousin": {
+      "slug": "cousin",
+      "us": "audio/us/cousin.mp3",
+      "uk": "audio/uk/cousin.mp3"
+    },
+    "cover": {
+      "slug": "cover",
+      "us": "audio/us/cover.mp3",
+      "uk": "audio/uk/cover.mp3"
+    },
+    "cow": {
+      "slug": "cow",
+      "us": "audio/us/cow.mp3",
+      "uk": "audio/uk/cow.mp3"
+    },
+    "crop": {
+      "slug": "crop",
+      "us": "audio/us/crop.mp3",
+      "uk": "audio/uk/crop.mp3"
+    },
+    "cross": {
+      "slug": "cross",
+      "us": "audio/us/cross.mp3",
+      "uk": "audio/uk/cross.mp3"
+    },
+    "crowd": {
+      "slug": "crowd",
+      "us": "audio/us/crowd.mp3",
+      "uk": "audio/uk/crowd.mp3"
+    },
+    "cry": {
+      "slug": "cry",
+      "us": "audio/us/cry.mp3",
+      "uk": "audio/uk/cry.mp3"
+    },
+    "cup": {
+      "slug": "cup",
+      "us": "audio/us/cup.mp3",
+      "uk": "audio/uk/cup.mp3"
+    },
+    "cut": {
+      "slug": "cut",
+      "us": "audio/us/cut.mp3",
+      "uk": "audio/uk/cut.mp3"
+    },
+    "cut down on": {
+      "slug": "cut_down_on",
+      "us": "audio/us/cut_down_on.mp3",
+      "uk": "audio/uk/cut_down_on.mp3"
+    },
+    "cute": {
+      "slug": "cute",
+      "us": "audio/us/cute.mp3",
+      "uk": "audio/uk/cute.mp3"
+    },
+    "dad": {
+      "slug": "dad",
+      "us": "audio/us/dad.mp3",
+      "uk": "audio/uk/dad.mp3"
+    },
+    "dance": {
+      "slug": "dance",
+      "us": "audio/us/dance.mp3",
+      "uk": "audio/uk/dance.mp3"
+    },
+    "danger": {
+      "slug": "danger",
+      "us": "audio/us/danger.mp3",
+      "uk": "audio/uk/danger.mp3"
+    },
+    "dangerous": {
+      "slug": "dangerous",
+      "us": "audio/us/dangerous.mp3",
+      "uk": "audio/uk/dangerous.mp3"
+    },
+    "dark": {
+      "slug": "dark",
+      "us": "audio/us/dark.mp3",
+      "uk": "audio/uk/dark.mp3"
+    },
+    "day": {
+      "slug": "day",
+      "us": "audio/us/day.mp3",
+      "uk": "audio/uk/day.mp3"
+    },
+    "daytime": {
+      "slug": "daytime",
+      "us": "audio/us/daytime.mp3",
+      "uk": "audio/uk/daytime.mp3"
+    },
+    "deal with": {
+      "slug": "deal_with",
+      "us": "audio/us/deal_with.mp3",
+      "uk": "audio/uk/deal_with.mp3"
+    },
+    "dear": {
+      "slug": "dear",
+      "us": "audio/us/dear.mp3",
+      "uk": "audio/uk/dear.mp3"
+    },
+    "decide": {
+      "slug": "decide",
+      "us": "audio/us/decide.mp3",
+      "uk": "audio/uk/decide.mp3"
+    },
+    "delicious": {
+      "slug": "delicious",
+      "us": "audio/us/delicious.mp3",
+      "uk": "audio/uk/delicious.mp3"
+    },
+    "desk": {
+      "slug": "desk",
+      "us": "audio/us/desk.mp3",
+      "uk": "audio/uk/desk.mp3"
+    },
+    "dessert": {
+      "slug": "dessert",
+      "us": "audio/us/dessert.mp3",
+      "uk": "audio/uk/dessert.mp3"
+    },
+    "develop": {
+      "slug": "develop",
+      "us": "audio/us/develop.mp3",
+      "uk": "audio/uk/develop.mp3"
+    },
+    "different": {
+      "slug": "different",
+      "us": "audio/us/different.mp3",
+      "uk": "audio/uk/different.mp3"
+    },
+    "difficult": {
+      "slug": "difficult",
+      "us": "audio/us/difficult.mp3",
+      "uk": "audio/uk/difficult.mp3"
+    },
+    "dinner": {
+      "slug": "dinner",
+      "us": "audio/us/dinner.mp3",
+      "uk": "audio/uk/dinner.mp3"
+    },
+    "dish": {
+      "slug": "dish",
+      "us": "audio/us/dish.mp3",
+      "uk": "audio/uk/dish.mp3"
+    },
+    "do": {
+      "slug": "do",
+      "us": "audio/us/do.mp3",
+      "uk": "audio/uk/do.mp3"
+    },
+    "doctor": {
+      "slug": "doctor",
+      "us": "audio/us/doctor.mp3",
+      "uk": "audio/uk/doctor.mp3"
+    },
+    "dog": {
+      "slug": "dog",
+      "us": "audio/us/dog.mp3",
+      "uk": "audio/uk/dog.mp3"
+    },
+    "doll": {
+      "slug": "doll",
+      "us": "audio/us/doll.mp3",
+      "uk": "audio/uk/doll.mp3"
+    },
+    "door": {
+      "slug": "door",
+      "us": "audio/us/door.mp3",
+      "uk": "audio/uk/door.mp3"
+    },
+    "double": {
+      "slug": "double",
+      "us": "audio/us/double.mp3",
+      "uk": "audio/uk/double.mp3"
+    },
+    "down": {
+      "slug": "down",
+      "us": "audio/us/down.mp3",
+      "uk": "audio/uk/down.mp3"
+    },
+    "dragon": {
+      "slug": "dragon",
+      "us": "audio/us/dragon.mp3",
+      "uk": "audio/uk/dragon.mp3"
+    },
+    "draw": {
+      "slug": "draw",
+      "us": "audio/us/draw.mp3",
+      "uk": "audio/uk/draw.mp3"
+    },
+    "dress": {
+      "slug": "dress",
+      "us": "audio/us/dress.mp3",
+      "uk": "audio/uk/dress.mp3"
+    },
+    "drink": {
+      "slug": "drink",
+      "us": "audio/us/drink.mp3",
+      "uk": "audio/uk/drink.mp3"
+    },
+    "driver": {
+      "slug": "driver",
+      "us": "audio/us/driver.mp3",
+      "uk": "audio/uk/driver.mp3"
+    },
+    "duck": {
+      "slug": "duck",
+      "us": "audio/us/duck.mp3",
+      "uk": "audio/uk/duck.mp3"
+    },
+    "during": {
+      "slug": "during",
+      "us": "audio/us/during.mp3",
+      "uk": "audio/uk/during.mp3"
+    },
+    "each": {
+      "slug": "each",
+      "us": "audio/us/each.mp3",
+      "uk": "audio/uk/each.mp3"
+    },
+    "ear": {
+      "slug": "ear",
+      "us": "audio/us/ear.mp3",
+      "uk": "audio/uk/ear.mp3"
+    },
+    "early": {
+      "slug": "early",
+      "us": "audio/us/early.mp3",
+      "uk": "audio/uk/early.mp3"
+    },
+    "ears": {
+      "slug": "ears",
+      "us": "audio/us/ears.mp3",
+      "uk": "audio/uk/ears.mp3"
+    },
+    "east": {
+      "slug": "east",
+      "us": "audio/us/east.mp3",
+      "uk": "audio/uk/east.mp3"
+    },
+    "easy": {
+      "slug": "easy",
+      "us": "audio/us/easy.mp3",
+      "uk": "audio/uk/easy.mp3"
+    },
+    "eat": {
+      "slug": "eat",
+      "us": "audio/us/eat.mp3",
+      "uk": "audio/uk/eat.mp3"
+    },
+    "education": {
+      "slug": "education",
+      "us": "audio/us/education.mp3",
+      "uk": "audio/uk/education.mp3"
+    },
+    "educator": {
+      "slug": "educator",
+      "us": "audio/us/educator.mp3",
+      "uk": "audio/uk/educator.mp3"
+    },
+    "egg": {
+      "slug": "egg",
+      "us": "audio/us/egg.mp3",
+      "uk": "audio/uk/egg.mp3"
+    },
+    "eggs": {
+      "slug": "eggs",
+      "us": "audio/us/eggs.mp3",
+      "uk": "audio/uk/eggs.mp3"
+    },
+    "eight": {
+      "slug": "eight",
+      "us": "audio/us/eight.mp3",
+      "uk": "audio/uk/eight.mp3"
+    },
+    "eighth": {
+      "slug": "eighth",
+      "us": "audio/us/eighth.mp3",
+      "uk": "audio/uk/eighth.mp3"
+    },
+    "eighty": {
+      "slug": "eighty",
+      "us": "audio/us/eighty.mp3",
+      "uk": "audio/uk/eighty.mp3"
+    },
+    "elder": {
+      "slug": "elder",
+      "us": "audio/us/elder.mp3",
+      "uk": "audio/uk/elder.mp3"
+    },
+    "elephant": {
+      "slug": "elephant",
+      "us": "audio/us/elephant.mp3",
+      "uk": "audio/uk/elephant.mp3"
+    },
+    "eleven": {
+      "slug": "eleven",
+      "us": "audio/us/eleven.mp3",
+      "uk": "audio/uk/eleven.mp3"
+    },
+    "else": {
+      "slug": "else",
+      "us": "audio/us/else.mp3",
+      "uk": "audio/uk/else.mp3"
+    },
+    "email": {
+      "slug": "email",
+      "us": "audio/us/email.mp3",
+      "uk": "audio/uk/email.mp3"
+    },
+    "end": {
+      "slug": "end",
+      "us": "audio/us/end.mp3",
+      "uk": "audio/uk/end.mp3"
+    },
+    "enjoy": {
+      "slug": "enjoy",
+      "us": "audio/us/enjoy.mp3",
+      "uk": "audio/uk/enjoy.mp3"
+    },
+    "environment": {
+      "slug": "environment",
+      "us": "audio/us/environment.mp3",
+      "uk": "audio/uk/environment.mp3"
+    },
+    "eraser": {
+      "slug": "eraser",
+      "us": "audio/us/eraser.mp3",
+      "uk": "audio/uk/eraser.mp3"
+    },
+    "even": {
+      "slug": "even",
+      "us": "audio/us/even.mp3",
+      "uk": "audio/uk/even.mp3"
+    },
+    "evening": {
+      "slug": "evening",
+      "us": "audio/us/evening.mp3",
+      "uk": "audio/uk/evening.mp3"
+    },
+    "every": {
+      "slug": "every",
+      "us": "audio/us/every.mp3",
+      "uk": "audio/uk/every.mp3"
+    },
+    "everything": {
+      "slug": "everything",
+      "us": "audio/us/everything.mp3",
+      "uk": "audio/uk/everything.mp3"
+    },
+    "everywhere": {
+      "slug": "everywhere",
+      "us": "audio/us/everywhere.mp3",
+      "uk": "audio/uk/everywhere.mp3"
+    },
+    "excited": {
+      "slug": "excited",
+      "us": "audio/us/excited.mp3",
+      "uk": "audio/uk/excited.mp3"
+    },
+    "exciting": {
+      "slug": "exciting",
+      "us": "audio/us/exciting.mp3",
+      "uk": "audio/uk/exciting.mp3"
+    },
+    "excuse me": {
+      "slug": "excuse_me",
+      "us": "audio/us/excuse_me.mp3",
+      "uk": "audio/uk/excuse_me.mp3"
+    },
+    "exercise": {
+      "slug": "exercise",
+      "us": "audio/us/exercise.mp3",
+      "uk": "audio/uk/exercise.mp3"
+    },
+    "exit": {
+      "slug": "exit",
+      "us": "audio/us/exit.mp3",
+      "uk": "audio/uk/exit.mp3"
+    },
+    "experiment": {
+      "slug": "experiment",
+      "us": "audio/us/experiment.mp3",
+      "uk": "audio/uk/experiment.mp3"
+    },
+    "eye": {
+      "slug": "eye",
+      "us": "audio/us/eye.mp3",
+      "uk": "audio/uk/eye.mp3"
+    },
+    "eyes": {
+      "slug": "eyes",
+      "us": "audio/us/eyes.mp3",
+      "uk": "audio/uk/eyes.mp3"
+    },
+    "face": {
+      "slug": "face",
+      "us": "audio/us/face.mp3",
+      "uk": "audio/uk/face.mp3"
+    },
+    "fall": {
+      "slug": "fall",
+      "us": "audio/us/fall.mp3",
+      "uk": "audio/uk/fall.mp3"
+    },
+    "fall back": {
+      "slug": "fall_back",
+      "us": "audio/us/fall_back.mp3",
+      "uk": "audio/uk/fall_back.mp3"
+    },
+    "fall over": {
+      "slug": "fall_over",
+      "us": "audio/us/fall_over.mp3",
+      "uk": "audio/uk/fall_over.mp3"
+    },
+    "family": {
+      "slug": "family",
+      "us": "audio/us/family.mp3",
+      "uk": "audio/uk/family.mp3"
+    },
+    "famous": {
+      "slug": "famous",
+      "us": "audio/us/famous.mp3",
+      "uk": "audio/uk/famous.mp3"
+    },
+    "fan": {
+      "slug": "fan",
+      "us": "audio/us/fan.mp3",
+      "uk": "audio/uk/fan.mp3"
+    },
+    "far": {
+      "slug": "far",
+      "us": "audio/us/far.mp3",
+      "uk": "audio/uk/far.mp3"
+    },
+    "far from": {
+      "slug": "far_from",
+      "us": "audio/us/far_from.mp3",
+      "uk": "audio/uk/far_from.mp3"
+    },
+    "farm": {
+      "slug": "farm",
+      "us": "audio/us/farm.mp3",
+      "uk": "audio/uk/farm.mp3"
+    },
+    "farmer": {
+      "slug": "farmer",
+      "us": "audio/us/farmer.mp3",
+      "uk": "audio/uk/farmer.mp3"
+    },
+    "fast": {
+      "slug": "fast",
+      "us": "audio/us/fast.mp3",
+      "uk": "audio/uk/fast.mp3"
+    },
+    "father": {
+      "slug": "father",
+      "us": "audio/us/father.mp3",
+      "uk": "audio/uk/father.mp3"
+    },
+    "favourite": {
+      "slug": "favourite",
+      "us": "audio/us/favourite.mp3",
+      "uk": "audio/uk/favourite.mp3"
+    },
+    "feed": {
+      "slug": "feed",
+      "us": "audio/us/feed.mp3",
+      "uk": "audio/uk/feed.mp3"
+    },
+    "feel": {
+      "slug": "feel",
+      "us": "audio/us/feel.mp3",
+      "uk": "audio/uk/feel.mp3"
+    },
+    "feeling": {
+      "slug": "feeling",
+      "us": "audio/us/feeling.mp3",
+      "uk": "audio/uk/feeling.mp3"
+    },
+    "fifteen": {
+      "slug": "fifteen",
+      "us": "audio/us/fifteen.mp3",
+      "uk": "audio/uk/fifteen.mp3"
+    },
+    "fifteenth": {
+      "slug": "fifteenth",
+      "us": "audio/us/fifteenth.mp3",
+      "uk": "audio/uk/fifteenth.mp3"
+    },
+    "fifty": {
+      "slug": "fifty",
+      "us": "audio/us/fifty.mp3",
+      "uk": "audio/uk/fifty.mp3"
+    },
+    "film": {
+      "slug": "film",
+      "us": "audio/us/film.mp3",
+      "uk": "audio/uk/film.mp3"
+    },
+    "finally": {
+      "slug": "finally",
+      "us": "audio/us/finally.mp3",
+      "uk": "audio/uk/finally.mp3"
+    },
+    "find": {
+      "slug": "find",
+      "us": "audio/us/find.mp3",
+      "uk": "audio/uk/find.mp3"
+    },
+    "find out": {
+      "slug": "find_out",
+      "us": "audio/us/find_out.mp3",
+      "uk": "audio/uk/find_out.mp3"
+    },
+    "fine": {
+      "slug": "fine",
+      "us": "audio/us/fine.mp3",
+      "uk": "audio/uk/fine.mp3"
+    },
+    "finger": {
+      "slug": "finger",
+      "us": "audio/us/finger.mp3",
+      "uk": "audio/uk/finger.mp3"
+    },
+    "finish": {
+      "slug": "finish",
+      "us": "audio/us/finish.mp3",
+      "uk": "audio/uk/finish.mp3"
+    },
+    "fire": {
+      "slug": "fire",
+      "us": "audio/us/fire.mp3",
+      "uk": "audio/uk/fire.mp3"
+    },
+    "firefighter": {
+      "slug": "firefighter",
+      "us": "audio/us/firefighter.mp3",
+      "uk": "audio/uk/firefighter.mp3"
+    },
+    "firework": {
+      "slug": "firework",
+      "us": "audio/us/firework.mp3",
+      "uk": "audio/uk/firework.mp3"
+    },
+    "first": {
+      "slug": "first",
+      "us": "audio/us/first.mp3",
+      "uk": "audio/uk/first.mp3"
+    },
+    "fish": {
+      "slug": "fish",
+      "us": "audio/us/fish.mp3",
+      "uk": "audio/uk/fish.mp3"
+    },
+    "five": {
+      "slug": "five",
+      "us": "audio/us/five.mp3",
+      "uk": "audio/uk/five.mp3"
+    },
+    "fix": {
+      "slug": "fix",
+      "us": "audio/us/fix.mp3",
+      "uk": "audio/uk/fix.mp3"
+    },
+    "flag": {
+      "slug": "flag",
+      "us": "audio/us/flag.mp3",
+      "uk": "audio/uk/flag.mp3"
+    },
+    "flea market": {
+      "slug": "flea_market",
+      "us": "audio/us/flea_market.mp3",
+      "uk": "audio/uk/flea_market.mp3"
+    },
+    "floor": {
+      "slug": "floor",
+      "us": "audio/us/floor.mp3",
+      "uk": "audio/uk/floor.mp3"
+    },
+    "flower": {
+      "slug": "flower",
+      "us": "audio/us/flower.mp3",
+      "uk": "audio/uk/flower.mp3"
+    },
+    "flowers": {
+      "slug": "flowers",
+      "us": "audio/us/flowers.mp3",
+      "uk": "audio/uk/flowers.mp3"
+    },
+    "fly": {
+      "slug": "fly",
+      "us": "audio/us/fly.mp3",
+      "uk": "audio/uk/fly.mp3"
+    },
+    "fly a kite": {
+      "slug": "fly_a_kite",
+      "us": "audio/us/fly_a_kite.mp3",
+      "uk": "audio/uk/fly_a_kite.mp3"
+    },
+    "folk": {
+      "slug": "folk",
+      "us": "audio/us/folk.mp3",
+      "uk": "audio/uk/folk.mp3"
+    },
+    "follow": {
+      "slug": "follow",
+      "us": "audio/us/follow.mp3",
+      "uk": "audio/uk/follow.mp3"
+    },
+    "food": {
+      "slug": "food",
+      "us": "audio/us/food.mp3",
+      "uk": "audio/uk/food.mp3"
+    },
+    "foot": {
+      "slug": "foot",
+      "us": "audio/us/foot.mp3",
+      "uk": "audio/uk/foot.mp3"
+    },
+    "football": {
+      "slug": "football",
+      "us": "audio/us/football.mp3",
+      "uk": "audio/uk/football.mp3"
+    },
+    "for": {
+      "slug": "for",
+      "us": "audio/us/for.mp3",
+      "uk": "audio/uk/for.mp3"
+    },
+    "for example": {
+      "slug": "for_example",
+      "us": "audio/us/for_example.mp3",
+      "uk": "audio/uk/for_example.mp3"
+    },
+    "forest": {
+      "slug": "forest",
+      "us": "audio/us/forest.mp3",
+      "uk": "audio/uk/forest.mp3"
+    },
+    "forget": {
+      "slug": "forget",
+      "us": "audio/us/forget.mp3",
+      "uk": "audio/uk/forget.mp3"
+    },
+    "fork": {
+      "slug": "fork",
+      "us": "audio/us/fork.mp3",
+      "uk": "audio/uk/fork.mp3"
+    },
+    "forty": {
+      "slug": "forty",
+      "us": "audio/us/forty.mp3",
+      "uk": "audio/uk/forty.mp3"
+    },
+    "forty-five": {
+      "slug": "forty_five",
+      "us": "audio/us/forty_five.mp3",
+      "uk": "audio/uk/forty_five.mp3"
+    },
+    "four": {
+      "slug": "four",
+      "us": "audio/us/four.mp3",
+      "uk": "audio/uk/four.mp3"
+    },
+    "fourteen": {
+      "slug": "fourteen",
+      "us": "audio/us/fourteen.mp3",
+      "uk": "audio/uk/fourteen.mp3"
+    },
+    "free": {
+      "slug": "free",
+      "us": "audio/us/free.mp3",
+      "uk": "audio/uk/free.mp3"
+    },
+    "friend": {
+      "slug": "friend",
+      "us": "audio/us/friend.mp3",
+      "uk": "audio/uk/friend.mp3"
+    },
+    "friendly": {
+      "slug": "friendly",
+      "us": "audio/us/friendly.mp3",
+      "uk": "audio/uk/friendly.mp3"
+    },
+    "friendship": {
+      "slug": "friendship",
+      "us": "audio/us/friendship.mp3",
+      "uk": "audio/uk/friendship.mp3"
+    },
+    "from": {
+      "slug": "from",
+      "us": "audio/us/from.mp3",
+      "uk": "audio/uk/from.mp3"
+    },
+    "from then on": {
+      "slug": "from_then_on",
+      "us": "audio/us/from_then_on.mp3",
+      "uk": "audio/uk/from_then_on.mp3"
+    },
+    "front": {
+      "slug": "front",
+      "us": "audio/us/front.mp3",
+      "uk": "audio/uk/front.mp3"
+    },
+    "fruit": {
+      "slug": "fruit",
+      "us": "audio/us/fruit.mp3",
+      "uk": "audio/uk/fruit.mp3"
+    },
+    "fun": {
+      "slug": "fun",
+      "us": "audio/us/fun.mp3",
+      "uk": "audio/uk/fun.mp3"
+    },
+    "funny": {
+      "slug": "funny",
+      "us": "audio/us/funny.mp3",
+      "uk": "audio/uk/funny.mp3"
+    },
+    "future": {
+      "slug": "future",
+      "us": "audio/us/future.mp3",
+      "uk": "audio/uk/future.mp3"
+    },
+    "game": {
+      "slug": "game",
+      "us": "audio/us/game.mp3",
+      "uk": "audio/uk/game.mp3"
+    },
+    "garden": {
+      "slug": "garden",
+      "us": "audio/us/garden.mp3",
+      "uk": "audio/uk/garden.mp3"
+    },
+    "gate": {
+      "slug": "gate",
+      "us": "audio/us/gate.mp3",
+      "uk": "audio/uk/gate.mp3"
+    },
+    "get": {
+      "slug": "get",
+      "us": "audio/us/get.mp3",
+      "uk": "audio/uk/get.mp3"
+    },
+    "get up": {
+      "slug": "get_up",
+      "us": "audio/us/get_up.mp3",
+      "uk": "audio/uk/get_up.mp3"
+    },
+    "gift": {
+      "slug": "gift",
+      "us": "audio/us/gift.mp3",
+      "uk": "audio/uk/gift.mp3"
+    },
+    "girl": {
+      "slug": "girl",
+      "us": "audio/us/girl.mp3",
+      "uk": "audio/uk/girl.mp3"
+    },
+    "girls": {
+      "slug": "girls",
+      "us": "audio/us/girls.mp3",
+      "uk": "audio/uk/girls.mp3"
+    },
+    "give": {
+      "slug": "give",
+      "us": "audio/us/give.mp3",
+      "uk": "audio/uk/give.mp3"
+    },
+    "give up": {
+      "slug": "give_up",
+      "us": "audio/us/give_up.mp3",
+      "uk": "audio/uk/give_up.mp3"
+    },
+    "glad": {
+      "slug": "glad",
+      "us": "audio/us/glad.mp3",
+      "uk": "audio/uk/glad.mp3"
+    },
+    "glass": {
+      "slug": "glass",
+      "us": "audio/us/glass.mp3",
+      "uk": "audio/uk/glass.mp3"
+    },
+    "glow": {
+      "slug": "glow",
+      "us": "audio/us/glow.mp3",
+      "uk": "audio/uk/glow.mp3"
+    },
+    "go": {
+      "slug": "go",
+      "us": "audio/us/go.mp3",
+      "uk": "audio/uk/go.mp3"
+    },
+    "go fishing": {
+      "slug": "go_fishing",
+      "us": "audio/us/go_fishing.mp3",
+      "uk": "audio/uk/go_fishing.mp3"
+    },
+    "go home": {
+      "slug": "go_home",
+      "us": "audio/us/go_home.mp3",
+      "uk": "audio/uk/go_home.mp3"
+    },
+    "go into service": {
+      "slug": "go_into_service",
+      "us": "audio/us/go_into_service.mp3",
+      "uk": "audio/uk/go_into_service.mp3"
+    },
+    "go over": {
+      "slug": "go_over",
+      "us": "audio/us/go_over.mp3",
+      "uk": "audio/uk/go_over.mp3"
+    },
+    "go shopping": {
+      "slug": "go_shopping",
+      "us": "audio/us/go_shopping.mp3",
+      "uk": "audio/uk/go_shopping.mp3"
+    },
+    "go to bed": {
+      "slug": "go_to_bed",
+      "us": "audio/us/go_to_bed.mp3",
+      "uk": "audio/uk/go_to_bed.mp3"
+    },
+    "go well with ...": {
+      "slug": "go_well_with",
+      "us": "audio/us/go_well_with.mp3",
+      "uk": "audio/uk/go_well_with.mp3"
+    },
+    "goal": {
+      "slug": "goal",
+      "us": "audio/us/goal.mp3",
+      "uk": "audio/uk/goal.mp3"
+    },
+    "goat": {
+      "slug": "goat",
+      "us": "audio/us/goat.mp3",
+      "uk": "audio/uk/goat.mp3"
+    },
+    "golden": {
+      "slug": "golden",
+      "us": "audio/us/golden.mp3",
+      "uk": "audio/uk/golden.mp3"
+    },
+    "good": {
+      "slug": "good",
+      "us": "audio/us/good.mp3",
+      "uk": "audio/uk/good.mp3"
+    },
+    "goodbye": {
+      "slug": "goodbye",
+      "us": "audio/us/goodbye.mp3",
+      "uk": "audio/uk/goodbye.mp3"
+    },
+    "goods": {
+      "slug": "goods",
+      "us": "audio/us/goods.mp3",
+      "uk": "audio/uk/goods.mp3"
+    },
+    "grandma": {
+      "slug": "grandma",
+      "us": "audio/us/grandma.mp3",
+      "uk": "audio/uk/grandma.mp3"
+    },
+    "grandpa": {
+      "slug": "grandpa",
+      "us": "audio/us/grandpa.mp3",
+      "uk": "audio/uk/grandpa.mp3"
+    },
+    "grape": {
+      "slug": "grape",
+      "us": "audio/us/grape.mp3",
+      "uk": "audio/uk/grape.mp3"
+    },
+    "grapes": {
+      "slug": "grapes",
+      "us": "audio/us/grapes.mp3",
+      "uk": "audio/uk/grapes.mp3"
+    },
+    "grass": {
+      "slug": "grass",
+      "us": "audio/us/grass.mp3",
+      "uk": "audio/uk/grass.mp3"
+    },
+    "great": {
+      "slug": "great",
+      "us": "audio/us/great.mp3",
+      "uk": "audio/uk/great.mp3"
+    },
+    "green": {
+      "slug": "green",
+      "us": "audio/us/green.mp3",
+      "uk": "audio/uk/green.mp3"
+    },
+    "green leaves": {
+      "slug": "green_leaves",
+      "us": "audio/us/green_leaves.mp3",
+      "uk": "audio/uk/green_leaves.mp3"
+    },
+    "grey": {
+      "slug": "grey",
+      "us": "audio/us/grey.mp3",
+      "uk": "audio/uk/grey.mp3"
+    },
+    "ground": {
+      "slug": "ground",
+      "us": "audio/us/ground.mp3",
+      "uk": "audio/uk/ground.mp3"
+    },
+    "grow": {
+      "slug": "grow",
+      "us": "audio/us/grow.mp3",
+      "uk": "audio/uk/grow.mp3"
+    },
+    "growth": {
+      "slug": "growth",
+      "us": "audio/us/growth.mp3",
+      "uk": "audio/uk/growth.mp3"
+    },
+    "guess": {
+      "slug": "guess",
+      "us": "audio/us/guess.mp3",
+      "uk": "audio/uk/guess.mp3"
+    },
+    "hair": {
+      "slug": "hair",
+      "us": "audio/us/hair.mp3",
+      "uk": "audio/uk/hair.mp3"
+    },
+    "half": {
+      "slug": "half",
+      "us": "audio/us/half.mp3",
+      "uk": "audio/uk/half.mp3"
+    },
+    "hand": {
+      "slug": "hand",
+      "us": "audio/us/hand.mp3",
+      "uk": "audio/uk/hand.mp3"
+    },
+    "happen": {
+      "slug": "happen",
+      "us": "audio/us/happen.mp3",
+      "uk": "audio/uk/happen.mp3"
+    },
+    "happy": {
+      "slug": "happy",
+      "us": "audio/us/happy.mp3",
+      "uk": "audio/uk/happy.mp3"
+    },
+    "happy birthday": {
+      "slug": "happy_birthday",
+      "us": "audio/us/happy_birthday.mp3",
+      "uk": "audio/uk/happy_birthday.mp3"
+    },
+    "hard": {
+      "slug": "hard",
+      "us": "audio/us/hard.mp3",
+      "uk": "audio/uk/hard.mp3"
+    },
+    "harmful": {
+      "slug": "harmful",
+      "us": "audio/us/harmful.mp3",
+      "uk": "audio/uk/harmful.mp3"
+    },
+    "harvest": {
+      "slug": "harvest",
+      "us": "audio/us/harvest.mp3",
+      "uk": "audio/uk/harvest.mp3"
+    },
+    "hat": {
+      "slug": "hat",
+      "us": "audio/us/hat.mp3",
+      "uk": "audio/uk/hat.mp3"
+    },
+    "have": {
+      "slug": "have",
+      "us": "audio/us/have.mp3",
+      "uk": "audio/uk/have.mp3"
+    },
+    "he": {
+      "slug": "he",
+      "us": "audio/us/he.mp3",
+      "uk": "audio/uk/he.mp3"
+    },
+    "head": {
+      "slug": "head",
+      "us": "audio/us/head.mp3",
+      "uk": "audio/uk/head.mp3"
+    },
+    "health": {
+      "slug": "health",
+      "us": "audio/us/health.mp3",
+      "uk": "audio/uk/health.mp3"
+    },
+    "healthy": {
+      "slug": "healthy",
+      "us": "audio/us/healthy.mp3",
+      "uk": "audio/uk/healthy.mp3"
+    },
+    "hear": {
+      "slug": "hear",
+      "us": "audio/us/hear.mp3",
+      "uk": "audio/uk/hear.mp3"
+    },
+    "heat": {
+      "slug": "heat",
+      "us": "audio/us/heat.mp3",
+      "uk": "audio/uk/heat.mp3"
+    },
+    "heavy": {
+      "slug": "heavy",
+      "us": "audio/us/heavy.mp3",
+      "uk": "audio/uk/heavy.mp3"
+    },
+    "helmet": {
+      "slug": "helmet",
+      "us": "audio/us/helmet.mp3",
+      "uk": "audio/uk/helmet.mp3"
+    },
+    "help": {
+      "slug": "help",
+      "us": "audio/us/help.mp3",
+      "uk": "audio/uk/help.mp3"
+    },
+    "helper": {
+      "slug": "helper",
+      "us": "audio/us/helper.mp3",
+      "uk": "audio/uk/helper.mp3"
+    },
+    "helpful": {
+      "slug": "helpful",
+      "us": "audio/us/helpful.mp3",
+      "uk": "audio/uk/helpful.mp3"
+    },
+    "hen": {
+      "slug": "hen",
+      "us": "audio/us/hen.mp3",
+      "uk": "audio/uk/hen.mp3"
+    },
+    "her": {
+      "slug": "her",
+      "us": "audio/us/her.mp3",
+      "uk": "audio/uk/her.mp3"
+    },
+    "here": {
+      "slug": "here",
+      "us": "audio/us/here.mp3",
+      "uk": "audio/uk/here.mp3"
+    },
+    "hero": {
+      "slug": "hero",
+      "us": "audio/us/hero.mp3",
+      "uk": "audio/uk/hero.mp3"
+    },
+    "high-speed train": {
+      "slug": "high_speed_train",
+      "us": "audio/us/high_speed_train.mp3",
+      "uk": "audio/uk/high_speed_train.mp3"
+    },
+    "hill": {
+      "slug": "hill",
+      "us": "audio/us/hill.mp3",
+      "uk": "audio/uk/hill.mp3"
+    },
+    "him": {
+      "slug": "him",
+      "us": "audio/us/him.mp3",
+      "uk": "audio/uk/him.mp3"
+    },
+    "his": {
+      "slug": "his",
+      "us": "audio/us/his.mp3",
+      "uk": "audio/uk/his.mp3"
+    },
+    "history": {
+      "slug": "history",
+      "us": "audio/us/history.mp3",
+      "uk": "audio/uk/history.mp3"
+    },
+    "hit": {
+      "slug": "hit",
+      "us": "audio/us/hit.mp3",
+      "uk": "audio/uk/hit.mp3"
+    },
+    "hobby": {
+      "slug": "hobby",
+      "us": "audio/us/hobby.mp3",
+      "uk": "audio/uk/hobby.mp3"
+    },
+    "hold": {
+      "slug": "hold",
+      "us": "audio/us/hold.mp3",
+      "uk": "audio/uk/hold.mp3"
+    },
+    "holiday": {
+      "slug": "holiday",
+      "us": "audio/us/holiday.mp3",
+      "uk": "audio/uk/holiday.mp3"
+    },
+    "home": {
+      "slug": "home",
+      "us": "audio/us/home.mp3",
+      "uk": "audio/uk/home.mp3"
+    },
+    "hometown": {
+      "slug": "hometown",
+      "us": "audio/us/hometown.mp3",
+      "uk": "audio/uk/hometown.mp3"
+    },
+    "honour": {
+      "slug": "honour",
+      "us": "audio/us/honour.mp3",
+      "uk": "audio/uk/honour.mp3"
+    },
+    "horse": {
+      "slug": "horse",
+      "us": "audio/us/horse.mp3",
+      "uk": "audio/uk/horse.mp3"
+    },
+    "hospital": {
+      "slug": "hospital",
+      "us": "audio/us/hospital.mp3",
+      "uk": "audio/uk/hospital.mp3"
+    },
+    "hot": {
+      "slug": "hot",
+      "us": "audio/us/hot.mp3",
+      "uk": "audio/uk/hot.mp3"
+    },
+    "hot dog": {
+      "slug": "hot_dog",
+      "us": "audio/us/hot_dog.mp3",
+      "uk": "audio/uk/hot_dog.mp3"
+    },
+    "hot pot": {
+      "slug": "hot_pot",
+      "us": "audio/us/hot_pot.mp3",
+      "uk": "audio/uk/hot_pot.mp3"
+    },
+    "hour": {
+      "slug": "hour",
+      "us": "audio/us/hour.mp3",
+      "uk": "audio/uk/hour.mp3"
+    },
+    "house": {
+      "slug": "house",
+      "us": "audio/us/house.mp3",
+      "uk": "audio/uk/house.mp3"
+    },
+    "how": {
+      "slug": "how",
+      "us": "audio/us/how.mp3",
+      "uk": "audio/uk/how.mp3"
+    },
+    "how are you today": {
+      "slug": "how_are_you_today",
+      "us": "audio/us/how_are_you_today.mp3",
+      "uk": "audio/uk/how_are_you_today.mp3"
+    },
+    "hundred": {
+      "slug": "hundred",
+      "us": "audio/us/hundred.mp3",
+      "uk": "audio/uk/hundred.mp3"
+    },
+    "hungry": {
+      "slug": "hungry",
+      "us": "audio/us/hungry.mp3",
+      "uk": "audio/uk/hungry.mp3"
+    },
+    "hurry": {
+      "slug": "hurry",
+      "us": "audio/us/hurry.mp3",
+      "uk": "audio/uk/hurry.mp3"
+    },
+    "hurt": {
+      "slug": "hurt",
+      "us": "audio/us/hurt.mp3",
+      "uk": "audio/uk/hurt.mp3"
+    },
+    "hybrid rice": {
+      "slug": "hybrid_rice",
+      "us": "audio/us/hybrid_rice.mp3",
+      "uk": "audio/uk/hybrid_rice.mp3"
+    },
+    "ice": {
+      "slug": "ice",
+      "us": "audio/us/ice.mp3",
+      "uk": "audio/uk/ice.mp3"
+    },
+    "ice cream": {
+      "slug": "ice_cream",
+      "us": "audio/us/ice_cream.mp3",
+      "uk": "audio/uk/ice_cream.mp3"
+    },
+    "ice hockey": {
+      "slug": "ice_hockey",
+      "us": "audio/us/ice_hockey.mp3",
+      "uk": "audio/uk/ice_hockey.mp3"
+    },
+    "ice-skating": {
+      "slug": "ice_skating",
+      "us": "audio/us/ice_skating.mp3",
+      "uk": "audio/uk/ice_skating.mp3"
+    },
+    "idea": {
+      "slug": "idea",
+      "us": "audio/us/idea.mp3",
+      "uk": "audio/uk/idea.mp3"
+    },
+    "ill": {
+      "slug": "ill",
+      "us": "audio/us/ill.mp3",
+      "uk": "audio/uk/ill.mp3"
+    },
+    "important": {
+      "slug": "important",
+      "us": "audio/us/important.mp3",
+      "uk": "audio/uk/important.mp3"
+    },
+    "in": {
+      "slug": "in",
+      "us": "audio/us/in.mp3",
+      "uk": "audio/uk/in.mp3"
+    },
+    "in front of": {
+      "slug": "in_front_of",
+      "us": "audio/us/in_front_of.mp3",
+      "uk": "audio/uk/in_front_of.mp3"
+    },
+    "in need": {
+      "slug": "in_need",
+      "us": "audio/us/in_need.mp3",
+      "uk": "audio/uk/in_need.mp3"
+    },
+    "in order": {
+      "slug": "in_order",
+      "us": "audio/us/in_order.mp3",
+      "uk": "audio/uk/in_order.mp3"
+    },
+    "in short": {
+      "slug": "in_short",
+      "us": "audio/us/in_short.mp3",
+      "uk": "audio/uk/in_short.mp3"
+    },
+    "in the past": {
+      "slug": "in_the_past",
+      "us": "audio/us/in_the_past.mp3",
+      "uk": "audio/uk/in_the_past.mp3"
+    },
+    "in time": {
+      "slug": "in_time",
+      "us": "audio/us/in_time.mp3",
+      "uk": "audio/uk/in_time.mp3"
+    },
+    "indigo": {
+      "slug": "indigo",
+      "us": "audio/us/indigo.mp3",
+      "uk": "audio/uk/indigo.mp3"
+    },
+    "interesting": {
+      "slug": "interesting",
+      "us": "audio/us/interesting.mp3",
+      "uk": "audio/uk/interesting.mp3"
+    },
+    "international": {
+      "slug": "international",
+      "us": "audio/us/international.mp3",
+      "uk": "audio/uk/international.mp3"
+    },
+    "invent": {
+      "slug": "invent",
+      "us": "audio/us/invent.mp3",
+      "uk": "audio/uk/invent.mp3"
+    },
+    "invention": {
+      "slug": "invention",
+      "us": "audio/us/invention.mp3",
+      "uk": "audio/uk/invention.mp3"
+    },
+    "inventor": {
+      "slug": "inventor",
+      "us": "audio/us/inventor.mp3",
+      "uk": "audio/uk/inventor.mp3"
+    },
+    "its": {
+      "slug": "its",
+      "us": "audio/us/its.mp3",
+      "uk": "audio/uk/its.mp3"
+    },
+    "jiaozi": {
+      "slug": "jiaozi",
+      "us": "audio/us/jiaozi.mp3",
+      "uk": "audio/uk/jiaozi.mp3"
+    },
+    "job": {
+      "slug": "job",
+      "us": "audio/us/job.mp3",
+      "uk": "audio/uk/job.mp3"
+    },
+    "join": {
+      "slug": "join",
+      "us": "audio/us/join.mp3",
+      "uk": "audio/uk/join.mp3"
+    },
+    "journey": {
+      "slug": "journey",
+      "us": "audio/us/journey.mp3",
+      "uk": "audio/uk/journey.mp3"
+    },
+    "juice": {
+      "slug": "juice",
+      "us": "audio/us/juice.mp3",
+      "uk": "audio/uk/juice.mp3"
+    },
+    "jump": {
+      "slug": "jump",
+      "us": "audio/us/jump.mp3",
+      "uk": "audio/uk/jump.mp3"
+    },
+    "jump high": {
+      "slug": "jump_high",
+      "us": "audio/us/jump_high.mp3",
+      "uk": "audio/uk/jump_high.mp3"
+    },
+    "jump rope": {
+      "slug": "jump_rope",
+      "us": "audio/us/jump_rope.mp3",
+      "uk": "audio/uk/jump_rope.mp3"
+    },
+    "just": {
+      "slug": "just",
+      "us": "audio/us/just.mp3",
+      "uk": "audio/uk/just.mp3"
+    },
+    "keep": {
+      "slug": "keep",
+      "us": "audio/us/keep.mp3",
+      "uk": "audio/uk/keep.mp3"
+    },
+    "keep ... away": {
+      "slug": "keep_away",
+      "us": "audio/us/keep_away.mp3",
+      "uk": "audio/uk/keep_away.mp3"
+    },
+    "keep in touch": {
+      "slug": "keep_in_touch",
+      "us": "audio/us/keep_in_touch.mp3",
+      "uk": "audio/uk/keep_in_touch.mp3"
+    },
+    "kid": {
+      "slug": "kid",
+      "us": "audio/us/kid.mp3",
+      "uk": "audio/uk/kid.mp3"
+    },
+    "kind": {
+      "slug": "kind",
+      "us": "audio/us/kind.mp3",
+      "uk": "audio/uk/kind.mp3"
+    },
+    "king": {
+      "slug": "king",
+      "us": "audio/us/king.mp3",
+      "uk": "audio/uk/king.mp3"
+    },
+    "kitchen": {
+      "slug": "kitchen",
+      "us": "audio/us/kitchen.mp3",
+      "uk": "audio/uk/kitchen.mp3"
+    },
+    "kite": {
+      "slug": "kite",
+      "us": "audio/us/kite.mp3",
+      "uk": "audio/uk/kite.mp3"
+    },
+    "knife": {
+      "slug": "knife",
+      "us": "audio/us/knife.mp3",
+      "uk": "audio/uk/knife.mp3"
+    },
+    "know": {
+      "slug": "know",
+      "us": "audio/us/know.mp3",
+      "uk": "audio/uk/know.mp3"
+    },
+    "knowledge": {
+      "slug": "knowledge",
+      "us": "audio/us/knowledge.mp3",
+      "uk": "audio/uk/knowledge.mp3"
+    },
+    "kung fu": {
+      "slug": "kung_fu",
+      "us": "audio/us/kung_fu.mp3",
+      "uk": "audio/uk/kung_fu.mp3"
+    },
+    "lake": {
+      "slug": "lake",
+      "us": "audio/us/lake.mp3",
+      "uk": "audio/uk/lake.mp3"
+    },
+    "last": {
+      "slug": "last",
+      "us": "audio/us/last.mp3",
+      "uk": "audio/uk/last.mp3"
+    },
+    "late": {
+      "slug": "late",
+      "us": "audio/us/late.mp3",
+      "uk": "audio/uk/late.mp3"
+    },
+    "launch": {
+      "slug": "launch",
+      "us": "audio/us/launch.mp3",
+      "uk": "audio/uk/launch.mp3"
+    },
+    "leaf": {
+      "slug": "leaf",
+      "us": "audio/us/leaf.mp3",
+      "uk": "audio/uk/leaf.mp3"
+    },
+    "leave": {
+      "slug": "leave",
+      "us": "audio/us/leave.mp3",
+      "uk": "audio/uk/leave.mp3"
+    },
+    "left": {
+      "slug": "left",
+      "us": "audio/us/left.mp3",
+      "uk": "audio/uk/left.mp3"
+    },
+    "leg": {
+      "slug": "leg",
+      "us": "audio/us/leg.mp3",
+      "uk": "audio/uk/leg.mp3"
+    },
+    "lesson": {
+      "slug": "lesson",
+      "us": "audio/us/lesson.mp3",
+      "uk": "audio/uk/lesson.mp3"
+    },
+    "let": {
+      "slug": "let",
+      "us": "audio/us/let.mp3",
+      "uk": "audio/uk/let.mp3"
+    },
+    "letter": {
+      "slug": "letter",
+      "us": "audio/us/letter.mp3",
+      "uk": "audio/uk/letter.mp3"
+    },
+    "library": {
+      "slug": "library",
+      "us": "audio/us/library.mp3",
+      "uk": "audio/uk/library.mp3"
+    },
+    "life": {
+      "slug": "life",
+      "us": "audio/us/life.mp3",
+      "uk": "audio/uk/life.mp3"
+    },
+    "lift": {
+      "slug": "lift",
+      "us": "audio/us/lift.mp3",
+      "uk": "audio/uk/lift.mp3"
+    },
+    "light": {
+      "slug": "light",
+      "us": "audio/us/light.mp3",
+      "uk": "audio/uk/light.mp3"
+    },
+    "light bulb": {
+      "slug": "light_bulb",
+      "us": "audio/us/light_bulb.mp3",
+      "uk": "audio/uk/light_bulb.mp3"
+    },
+    "like": {
+      "slug": "like",
+      "us": "audio/us/like.mp3",
+      "uk": "audio/uk/like.mp3"
+    },
+    "line": {
+      "slug": "line",
+      "us": "audio/us/line.mp3",
+      "uk": "audio/uk/line.mp3"
+    },
+    "lion": {
+      "slug": "lion",
+      "us": "audio/us/lion.mp3",
+      "uk": "audio/uk/lion.mp3"
+    },
+    "list": {
+      "slug": "list",
+      "us": "audio/us/list.mp3",
+      "uk": "audio/uk/list.mp3"
+    },
+    "listen": {
+      "slug": "listen",
+      "us": "audio/us/listen.mp3",
+      "uk": "audio/uk/listen.mp3"
+    },
+    "little": {
+      "slug": "little",
+      "us": "audio/us/little.mp3",
+      "uk": "audio/uk/little.mp3"
+    },
+    "little by little": {
+      "slug": "little_by_little",
+      "us": "audio/us/little_by_little.mp3",
+      "uk": "audio/uk/little_by_little.mp3"
+    },
+    "live": {
+      "slug": "live",
+      "us": "audio/us/live.mp3",
+      "uk": "audio/uk/live.mp3"
+    },
+    "living room": {
+      "slug": "living_room",
+      "us": "audio/us/living_room.mp3",
+      "uk": "audio/uk/living_room.mp3"
+    },
+    "long": {
+      "slug": "long",
+      "us": "audio/us/long.mp3",
+      "uk": "audio/uk/long.mp3"
+    },
+    "look": {
+      "slug": "look",
+      "us": "audio/us/look.mp3",
+      "uk": "audio/uk/look.mp3"
+    },
+    "lose": {
+      "slug": "lose",
+      "us": "audio/us/lose.mp3",
+      "uk": "audio/uk/lose.mp3"
+    },
+    "lot": {
+      "slug": "lot",
+      "us": "audio/us/lot.mp3",
+      "uk": "audio/uk/lot.mp3"
+    },
+    "loud": {
+      "slug": "loud",
+      "us": "audio/us/loud.mp3",
+      "uk": "audio/uk/loud.mp3"
+    },
+    "love": {
+      "slug": "love",
+      "us": "audio/us/love.mp3",
+      "uk": "audio/uk/love.mp3"
+    },
+    "lovely": {
+      "slug": "lovely",
+      "us": "audio/us/lovely.mp3",
+      "uk": "audio/uk/lovely.mp3"
+    },
+    "lucky": {
+      "slug": "lucky",
+      "us": "audio/us/lucky.mp3",
+      "uk": "audio/uk/lucky.mp3"
+    },
+    "lunch": {
+      "slug": "lunch",
+      "us": "audio/us/lunch.mp3",
+      "uk": "audio/uk/lunch.mp3"
+    },
+    "machine": {
+      "slug": "machine",
+      "us": "audio/us/machine.mp3",
+      "uk": "audio/uk/machine.mp3"
+    },
+    "magic": {
+      "slug": "magic",
+      "us": "audio/us/magic.mp3",
+      "uk": "audio/uk/magic.mp3"
+    },
+    "make": {
+      "slug": "make",
+      "us": "audio/us/make.mp3",
+      "uk": "audio/uk/make.mp3"
+    },
+    "make use of": {
+      "slug": "make_use_of",
+      "us": "audio/us/make_use_of.mp3",
+      "uk": "audio/uk/make_use_of.mp3"
+    },
+    "man": {
+      "slug": "man",
+      "us": "audio/us/man.mp3",
+      "uk": "audio/uk/man.mp3"
+    },
+    "many": {
+      "slug": "many",
+      "us": "audio/us/many.mp3",
+      "uk": "audio/uk/many.mp3"
+    },
+    "map": {
+      "slug": "map",
+      "us": "audio/us/map.mp3",
+      "uk": "audio/uk/map.mp3"
+    },
+    "mask": {
+      "slug": "mask",
+      "us": "audio/us/mask.mp3",
+      "uk": "audio/uk/mask.mp3"
+    },
+    "maths": {
+      "slug": "maths",
+      "us": "audio/us/maths.mp3",
+      "uk": "audio/uk/maths.mp3"
+    },
+    "matter": {
+      "slug": "matter",
+      "us": "audio/us/matter.mp3",
+      "uk": "audio/uk/matter.mp3"
+    },
+    "may": {
+      "slug": "may",
+      "us": "audio/us/may.mp3",
+      "uk": "audio/uk/may.mp3"
+    },
+    "me": {
+      "slug": "me",
+      "us": "audio/us/me.mp3",
+      "uk": "audio/uk/me.mp3"
+    },
+    "mean": {
+      "slug": "mean",
+      "us": "audio/us/mean.mp3",
+      "uk": "audio/uk/mean.mp3"
+    },
+    "meaning": {
+      "slug": "meaning",
+      "us": "audio/us/meaning.mp3",
+      "uk": "audio/uk/meaning.mp3"
+    },
+    "meaningful": {
+      "slug": "meaningful",
+      "us": "audio/us/meaningful.mp3",
+      "uk": "audio/uk/meaningful.mp3"
+    },
+    "meat": {
+      "slug": "meat",
+      "us": "audio/us/meat.mp3",
+      "uk": "audio/uk/meat.mp3"
+    },
+    "meatball": {
+      "slug": "meatball",
+      "us": "audio/us/meatball.mp3",
+      "uk": "audio/uk/meatball.mp3"
+    },
+    "medal": {
+      "slug": "medal",
+      "us": "audio/us/medal.mp3",
+      "uk": "audio/uk/medal.mp3"
+    },
+    "medicine": {
+      "slug": "medicine",
+      "us": "audio/us/medicine.mp3",
+      "uk": "audio/uk/medicine.mp3"
+    },
+    "meet": {
+      "slug": "meet",
+      "us": "audio/us/meet.mp3",
+      "uk": "audio/uk/meet.mp3"
+    },
+    "mess": {
+      "slug": "mess",
+      "us": "audio/us/mess.mp3",
+      "uk": "audio/uk/mess.mp3"
+    },
+    "method": {
+      "slug": "method",
+      "us": "audio/us/method.mp3",
+      "uk": "audio/uk/method.mp3"
+    },
+    "middle": {
+      "slug": "middle",
+      "us": "audio/us/middle.mp3",
+      "uk": "audio/uk/middle.mp3"
+    },
+    "milk": {
+      "slug": "milk",
+      "us": "audio/us/milk.mp3",
+      "uk": "audio/uk/milk.mp3"
+    },
+    "million": {
+      "slug": "million",
+      "us": "audio/us/million.mp3",
+      "uk": "audio/uk/million.mp3"
+    },
+    "minute": {
+      "slug": "minute",
+      "us": "audio/us/minute.mp3",
+      "uk": "audio/uk/minute.mp3"
+    },
+    "miss": {
+      "slug": "miss",
+      "us": "audio/us/miss.mp3",
+      "uk": "audio/uk/miss.mp3"
+    },
+    "mix": {
+      "slug": "mix",
+      "us": "audio/us/mix.mp3",
+      "uk": "audio/uk/mix.mp3"
+    },
+    "model": {
+      "slug": "model",
+      "us": "audio/us/model.mp3",
+      "uk": "audio/uk/model.mp3"
+    },
+    "modern": {
+      "slug": "modern",
+      "us": "audio/us/modern.mp3",
+      "uk": "audio/uk/modern.mp3"
+    },
+    "money": {
+      "slug": "money",
+      "us": "audio/us/money.mp3",
+      "uk": "audio/uk/money.mp3"
+    },
+    "monkey": {
+      "slug": "monkey",
+      "us": "audio/us/monkey.mp3",
+      "uk": "audio/uk/monkey.mp3"
+    },
+    "month": {
+      "slug": "month",
+      "us": "audio/us/month.mp3",
+      "uk": "audio/uk/month.mp3"
+    },
+    "moon": {
+      "slug": "moon",
+      "us": "audio/us/moon.mp3",
+      "uk": "audio/uk/moon.mp3"
+    },
+    "more than": {
+      "slug": "more_than",
+      "us": "audio/us/more_than.mp3",
+      "uk": "audio/uk/more_than.mp3"
+    },
+    "morning": {
+      "slug": "morning",
+      "us": "audio/us/morning.mp3",
+      "uk": "audio/uk/morning.mp3"
+    },
+    "mostly": {
+      "slug": "mostly",
+      "us": "audio/us/mostly.mp3",
+      "uk": "audio/uk/mostly.mp3"
+    },
+    "mother": {
+      "slug": "mother",
+      "us": "audio/us/mother.mp3",
+      "uk": "audio/uk/mother.mp3"
+    },
+    "mountain": {
+      "slug": "mountain",
+      "us": "audio/us/mountain.mp3",
+      "uk": "audio/uk/mountain.mp3"
+    },
+    "mouse": {
+      "slug": "mouse",
+      "us": "audio/us/mouse.mp3",
+      "uk": "audio/uk/mouse.mp3"
+    },
+    "mouth": {
+      "slug": "mouth",
+      "us": "audio/us/mouth.mp3",
+      "uk": "audio/uk/mouth.mp3"
+    },
+    "movable-type printing": {
+      "slug": "movable_type_printing",
+      "us": "audio/us/movable_type_printing.mp3",
+      "uk": "audio/uk/movable_type_printing.mp3"
+    },
+    "move": {
+      "slug": "move",
+      "us": "audio/us/move.mp3",
+      "uk": "audio/uk/move.mp3"
+    },
+    "much": {
+      "slug": "much",
+      "us": "audio/us/much.mp3",
+      "uk": "audio/uk/much.mp3"
+    },
+    "mum": {
+      "slug": "mum",
+      "us": "audio/us/mum.mp3",
+      "uk": "audio/uk/mum.mp3"
+    },
+    "museum": {
+      "slug": "museum",
+      "us": "audio/us/museum.mp3",
+      "uk": "audio/uk/museum.mp3"
+    },
+    "music": {
+      "slug": "music",
+      "us": "audio/us/music.mp3",
+      "uk": "audio/uk/music.mp3"
+    },
+    "musician": {
+      "slug": "musician",
+      "us": "audio/us/musician.mp3",
+      "uk": "audio/uk/musician.mp3"
+    },
+    "must": {
+      "slug": "must",
+      "us": "audio/us/must.mp3",
+      "uk": "audio/uk/must.mp3"
+    },
+    "my": {
+      "slug": "my",
+      "us": "audio/us/my.mp3",
+      "uk": "audio/uk/my.mp3"
+    },
+    "myself": {
+      "slug": "myself",
+      "us": "audio/us/myself.mp3",
+      "uk": "audio/uk/myself.mp3"
+    },
+    "name": {
+      "slug": "name",
+      "us": "audio/us/name.mp3",
+      "uk": "audio/uk/name.mp3"
+    },
+    "national": {
+      "slug": "national",
+      "us": "audio/us/national.mp3",
+      "uk": "audio/uk/national.mp3"
+    },
+    "national anthem": {
+      "slug": "national_anthem",
+      "us": "audio/us/national_anthem.mp3",
+      "uk": "audio/uk/national_anthem.mp3"
+    },
+    "nature": {
+      "slug": "nature",
+      "us": "audio/us/nature.mp3",
+      "uk": "audio/uk/nature.mp3"
+    },
+    "near": {
+      "slug": "near",
+      "us": "audio/us/near.mp3",
+      "uk": "audio/uk/near.mp3"
+    },
+    "neck": {
+      "slug": "neck",
+      "us": "audio/us/neck.mp3",
+      "uk": "audio/uk/neck.mp3"
+    },
+    "need": {
+      "slug": "need",
+      "us": "audio/us/need.mp3",
+      "uk": "audio/uk/need.mp3"
+    },
+    "never": {
+      "slug": "never",
+      "us": "audio/us/never.mp3",
+      "uk": "audio/uk/never.mp3"
+    },
+    "new": {
+      "slug": "new",
+      "us": "audio/us/new.mp3",
+      "uk": "audio/uk/new.mp3"
+    },
+    "news": {
+      "slug": "news",
+      "us": "audio/us/news.mp3",
+      "uk": "audio/uk/news.mp3"
+    },
+    "next": {
+      "slug": "next",
+      "us": "audio/us/next.mp3",
+      "uk": "audio/uk/next.mp3"
+    },
+    "next to": {
+      "slug": "next_to",
+      "us": "audio/us/next_to.mp3",
+      "uk": "audio/uk/next_to.mp3"
+    },
+    "nice": {
+      "slug": "nice",
+      "us": "audio/us/nice.mp3",
+      "uk": "audio/uk/nice.mp3"
+    },
+    "night": {
+      "slug": "night",
+      "us": "audio/us/night.mp3",
+      "uk": "audio/uk/night.mp3"
+    },
+    "nine": {
+      "slug": "nine",
+      "us": "audio/us/nine.mp3",
+      "uk": "audio/uk/nine.mp3"
+    },
+    "ninety": {
+      "slug": "ninety",
+      "us": "audio/us/ninety.mp3",
+      "uk": "audio/uk/ninety.mp3"
+    },
+    "ninth": {
+      "slug": "ninth",
+      "us": "audio/us/ninth.mp3",
+      "uk": "audio/uk/ninth.mp3"
+    },
+    "no": {
+      "slug": "no",
+      "us": "audio/us/no.mp3",
+      "uk": "audio/uk/no.mp3"
+    },
+    "noodles": {
+      "slug": "noodles",
+      "us": "audio/us/noodles.mp3",
+      "uk": "audio/uk/noodles.mp3"
+    },
+    "north": {
+      "slug": "north",
+      "us": "audio/us/north.mp3",
+      "uk": "audio/uk/north.mp3"
+    },
+    "northeast": {
+      "slug": "northeast",
+      "us": "audio/us/northeast.mp3",
+      "uk": "audio/uk/northeast.mp3"
+    },
+    "northern": {
+      "slug": "northern",
+      "us": "audio/us/northern.mp3",
+      "uk": "audio/uk/northern.mp3"
+    },
+    "nose": {
+      "slug": "nose",
+      "us": "audio/us/nose.mp3",
+      "uk": "audio/uk/nose.mp3"
+    },
+    "not": {
+      "slug": "not",
+      "us": "audio/us/not.mp3",
+      "uk": "audio/uk/not.mp3"
+    },
+    "notice": {
+      "slug": "notice",
+      "us": "audio/us/notice.mp3",
+      "uk": "audio/uk/notice.mp3"
+    },
+    "now": {
+      "slug": "now",
+      "us": "audio/us/now.mp3",
+      "uk": "audio/uk/now.mp3"
+    },
+    "nurse": {
+      "slug": "nurse",
+      "us": "audio/us/nurse.mp3",
+      "uk": "audio/uk/nurse.mp3"
+    },
+    "of": {
+      "slug": "of",
+      "us": "audio/us/of.mp3",
+      "uk": "audio/uk/of.mp3"
+    },
+    "off": {
+      "slug": "off",
+      "us": "audio/us/off.mp3",
+      "uk": "audio/uk/off.mp3"
+    },
+    "often": {
+      "slug": "often",
+      "us": "audio/us/often.mp3",
+      "uk": "audio/uk/often.mp3"
+    },
+    "old": {
+      "slug": "old",
+      "us": "audio/us/old.mp3",
+      "uk": "audio/uk/old.mp3"
+    },
+    "on": {
+      "slug": "on",
+      "us": "audio/us/on.mp3",
+      "uk": "audio/uk/on.mp3"
+    },
+    "on foot": {
+      "slug": "on_foot",
+      "us": "audio/us/on_foot.mp3",
+      "uk": "audio/uk/on_foot.mp3"
+    },
+    "once": {
+      "slug": "once",
+      "us": "audio/us/once.mp3",
+      "uk": "audio/uk/once.mp3"
+    },
+    "one": {
+      "slug": "one",
+      "us": "audio/us/one.mp3",
+      "uk": "audio/uk/one.mp3"
+    },
+    "online": {
+      "slug": "online",
+      "us": "audio/us/online.mp3",
+      "uk": "audio/uk/online.mp3"
+    },
+    "only": {
+      "slug": "only",
+      "us": "audio/us/only.mp3",
+      "uk": "audio/uk/only.mp3"
+    },
+    "open": {
+      "slug": "open",
+      "us": "audio/us/open.mp3",
+      "uk": "audio/uk/open.mp3"
+    },
+    "opera": {
+      "slug": "opera",
+      "us": "audio/us/opera.mp3",
+      "uk": "audio/uk/opera.mp3"
+    },
+    "or": {
+      "slug": "or",
+      "us": "audio/us/or.mp3",
+      "uk": "audio/uk/or.mp3"
+    },
+    "orange": {
+      "slug": "orange",
+      "us": "audio/us/orange.mp3",
+      "uk": "audio/uk/orange.mp3"
+    },
+    "oranges": {
+      "slug": "oranges",
+      "us": "audio/us/oranges.mp3",
+      "uk": "audio/uk/oranges.mp3"
+    },
+    "other": {
+      "slug": "other",
+      "us": "audio/us/other.mp3",
+      "uk": "audio/uk/other.mp3"
+    },
+    "our": {
+      "slug": "our",
+      "us": "audio/us/our.mp3",
+      "uk": "audio/uk/our.mp3"
+    },
+    "ourselves": {
+      "slug": "ourselves",
+      "us": "audio/us/ourselves.mp3",
+      "uk": "audio/uk/ourselves.mp3"
+    },
+    "out": {
+      "slug": "out",
+      "us": "audio/us/out.mp3",
+      "uk": "audio/uk/out.mp3"
+    },
+    "outdoors": {
+      "slug": "outdoors",
+      "us": "audio/us/outdoors.mp3",
+      "uk": "audio/uk/outdoors.mp3"
+    },
+    "output": {
+      "slug": "output",
+      "us": "audio/us/output.mp3",
+      "uk": "audio/uk/output.mp3"
+    },
+    "over": {
+      "slug": "over",
+      "us": "audio/us/over.mp3",
+      "uk": "audio/uk/over.mp3"
+    },
+    "own": {
+      "slug": "own",
+      "us": "audio/us/own.mp3",
+      "uk": "audio/uk/own.mp3"
+    },
+    "ox": {
+      "slug": "ox",
+      "us": "audio/us/ox.mp3",
+      "uk": "audio/uk/ox.mp3"
+    },
+    "p.m.": {
+      "slug": "p_m",
+      "us": "audio/us/p_m.mp3",
+      "uk": "audio/uk/p_m.mp3"
+    },
+    "paint": {
+      "slug": "paint",
+      "us": "audio/us/paint.mp3",
+      "uk": "audio/uk/paint.mp3"
+    },
+    "pair": {
+      "slug": "pair",
+      "us": "audio/us/pair.mp3",
+      "uk": "audio/uk/pair.mp3"
+    },
+    "palace": {
+      "slug": "palace",
+      "us": "audio/us/palace.mp3",
+      "uk": "audio/uk/palace.mp3"
+    },
+    "panda": {
+      "slug": "panda",
+      "us": "audio/us/panda.mp3",
+      "uk": "audio/uk/panda.mp3"
+    },
+    "paper": {
+      "slug": "paper",
+      "us": "audio/us/paper.mp3",
+      "uk": "audio/uk/paper.mp3"
+    },
+    "paper-cutting": {
+      "slug": "paper_cutting",
+      "us": "audio/us/paper_cutting.mp3",
+      "uk": "audio/uk/paper_cutting.mp3"
+    },
+    "parent": {
+      "slug": "parent",
+      "us": "audio/us/parent.mp3",
+      "uk": "audio/uk/parent.mp3"
+    },
+    "parents": {
+      "slug": "parents",
+      "us": "audio/us/parents.mp3",
+      "uk": "audio/uk/parents.mp3"
+    },
+    "park": {
+      "slug": "park",
+      "us": "audio/us/park.mp3",
+      "uk": "audio/uk/park.mp3"
+    },
+    "part": {
+      "slug": "part",
+      "us": "audio/us/part.mp3",
+      "uk": "audio/uk/part.mp3"
+    },
+    "party": {
+      "slug": "party",
+      "us": "audio/us/party.mp3",
+      "uk": "audio/uk/party.mp3"
+    },
+    "past": {
+      "slug": "past",
+      "us": "audio/us/past.mp3",
+      "uk": "audio/uk/past.mp3"
+    },
+    "pay": {
+      "slug": "pay",
+      "us": "audio/us/pay.mp3",
+      "uk": "audio/uk/pay.mp3"
+    },
+    "peach": {
+      "slug": "peach",
+      "us": "audio/us/peach.mp3",
+      "uk": "audio/uk/peach.mp3"
+    },
+    "pear": {
+      "slug": "pear",
+      "us": "audio/us/pear.mp3",
+      "uk": "audio/uk/pear.mp3"
+    },
+    "pears": {
+      "slug": "pears",
+      "us": "audio/us/pears.mp3",
+      "uk": "audio/uk/pears.mp3"
+    },
+    "pen": {
+      "slug": "pen",
+      "us": "audio/us/pen.mp3",
+      "uk": "audio/uk/pen.mp3"
+    },
+    "pencil": {
+      "slug": "pencil",
+      "us": "audio/us/pencil.mp3",
+      "uk": "audio/uk/pencil.mp3"
+    },
+    "pencil box": {
+      "slug": "pencil_box",
+      "us": "audio/us/pencil_box.mp3",
+      "uk": "audio/uk/pencil_box.mp3"
+    },
+    "people": {
+      "slug": "people",
+      "us": "audio/us/people.mp3",
+      "uk": "audio/uk/people.mp3"
+    },
+    "person": {
+      "slug": "person",
+      "us": "audio/us/person.mp3",
+      "uk": "audio/uk/person.mp3"
+    },
+    "pet": {
+      "slug": "pet",
+      "us": "audio/us/pet.mp3",
+      "uk": "audio/uk/pet.mp3"
+    },
+    "phone": {
+      "slug": "phone",
+      "us": "audio/us/phone.mp3",
+      "uk": "audio/uk/phone.mp3"
+    },
+    "photo": {
+      "slug": "photo",
+      "us": "audio/us/photo.mp3",
+      "uk": "audio/uk/photo.mp3"
+    },
+    "piano": {
+      "slug": "piano",
+      "us": "audio/us/piano.mp3",
+      "uk": "audio/uk/piano.mp3"
+    },
+    "pick": {
+      "slug": "pick",
+      "us": "audio/us/pick.mp3",
+      "uk": "audio/uk/pick.mp3"
+    },
+    "picnic": {
+      "slug": "picnic",
+      "us": "audio/us/picnic.mp3",
+      "uk": "audio/uk/picnic.mp3"
+    },
+    "picture": {
+      "slug": "picture",
+      "us": "audio/us/picture.mp3",
+      "uk": "audio/uk/picture.mp3"
+    },
+    "piece": {
+      "slug": "piece",
+      "us": "audio/us/piece.mp3",
+      "uk": "audio/uk/piece.mp3"
+    },
+    "pig": {
+      "slug": "pig",
+      "us": "audio/us/pig.mp3",
+      "uk": "audio/uk/pig.mp3"
+    },
+    "pilot": {
+      "slug": "pilot",
+      "us": "audio/us/pilot.mp3",
+      "uk": "audio/uk/pilot.mp3"
+    },
+    "ping-pong": {
+      "slug": "ping_pong",
+      "us": "audio/us/ping_pong.mp3",
+      "uk": "audio/uk/ping_pong.mp3"
+    },
+    "pink": {
+      "slug": "pink",
+      "us": "audio/us/pink.mp3",
+      "uk": "audio/uk/pink.mp3"
+    },
+    "place": {
+      "slug": "place",
+      "us": "audio/us/place.mp3",
+      "uk": "audio/uk/place.mp3"
+    },
+    "plan": {
+      "slug": "plan",
+      "us": "audio/us/plan.mp3",
+      "uk": "audio/uk/plan.mp3"
+    },
+    "plane": {
+      "slug": "plane",
+      "us": "audio/us/plane.mp3",
+      "uk": "audio/uk/plane.mp3"
+    },
+    "plant": {
+      "slug": "plant",
+      "us": "audio/us/plant.mp3",
+      "uk": "audio/uk/plant.mp3"
+    },
+    "plate": {
+      "slug": "plate",
+      "us": "audio/us/plate.mp3",
+      "uk": "audio/uk/plate.mp3"
+    },
+    "platform": {
+      "slug": "platform",
+      "us": "audio/us/platform.mp3",
+      "uk": "audio/uk/platform.mp3"
+    },
+    "play": {
+      "slug": "play",
+      "us": "audio/us/play.mp3",
+      "uk": "audio/uk/play.mp3"
+    },
+    "play basketball": {
+      "slug": "play_basketball",
+      "us": "audio/us/play_basketball.mp3",
+      "uk": "audio/uk/play_basketball.mp3"
+    },
+    "play football": {
+      "slug": "play_football",
+      "us": "audio/us/play_football.mp3",
+      "uk": "audio/uk/play_football.mp3"
+    },
+    "play ping-pong": {
+      "slug": "play_ping_pong",
+      "us": "audio/us/play_ping_pong.mp3",
+      "uk": "audio/uk/play_ping_pong.mp3"
+    },
+    "playground": {
+      "slug": "playground",
+      "us": "audio/us/playground.mp3",
+      "uk": "audio/uk/playground.mp3"
+    },
+    "please": {
+      "slug": "please",
+      "us": "audio/us/please.mp3",
+      "uk": "audio/uk/please.mp3"
+    },
+    "pod": {
+      "slug": "pod",
+      "us": "audio/us/pod.mp3",
+      "uk": "audio/uk/pod.mp3"
+    },
+    "poem": {
+      "slug": "poem",
+      "us": "audio/us/poem.mp3",
+      "uk": "audio/uk/poem.mp3"
+    },
+    "poet": {
+      "slug": "poet",
+      "us": "audio/us/poet.mp3",
+      "uk": "audio/uk/poet.mp3"
+    },
+    "police": {
+      "slug": "police",
+      "us": "audio/us/police.mp3",
+      "uk": "audio/uk/police.mp3"
+    },
+    "polio": {
+      "slug": "polio",
+      "us": "audio/us/polio.mp3",
+      "uk": "audio/uk/polio.mp3"
+    },
+    "polite": {
+      "slug": "polite",
+      "us": "audio/us/polite.mp3",
+      "uk": "audio/uk/polite.mp3"
+    },
+    "pool": {
+      "slug": "pool",
+      "us": "audio/us/pool.mp3",
+      "uk": "audio/uk/pool.mp3"
+    },
+    "popular": {
+      "slug": "popular",
+      "us": "audio/us/popular.mp3",
+      "uk": "audio/uk/popular.mp3"
+    },
+    "poster": {
+      "slug": "poster",
+      "us": "audio/us/poster.mp3",
+      "uk": "audio/uk/poster.mp3"
+    },
+    "potato": {
+      "slug": "potato",
+      "us": "audio/us/potato.mp3",
+      "uk": "audio/uk/potato.mp3"
+    },
+    "practice": {
+      "slug": "practice",
+      "us": "audio/us/practice.mp3",
+      "uk": "audio/uk/practice.mp3"
+    },
+    "print": {
+      "slug": "print",
+      "us": "audio/us/print.mp3",
+      "uk": "audio/uk/print.mp3"
+    },
+    "problem": {
+      "slug": "problem",
+      "us": "audio/us/problem.mp3",
+      "uk": "audio/uk/problem.mp3"
+    },
+    "protect": {
+      "slug": "protect",
+      "us": "audio/us/protect.mp3",
+      "uk": "audio/uk/protect.mp3"
+    },
+    "public": {
+      "slug": "public",
+      "us": "audio/us/public.mp3",
+      "uk": "audio/uk/public.mp3"
+    },
+    "purple": {
+      "slug": "purple",
+      "us": "audio/us/purple.mp3",
+      "uk": "audio/uk/purple.mp3"
+    },
+    "push": {
+      "slug": "push",
+      "us": "audio/us/push.mp3",
+      "uk": "audio/uk/push.mp3"
+    },
+    "put": {
+      "slug": "put",
+      "us": "audio/us/put.mp3",
+      "uk": "audio/uk/put.mp3"
+    },
+    "put out": {
+      "slug": "put_out",
+      "us": "audio/us/put_out.mp3",
+      "uk": "audio/uk/put_out.mp3"
+    },
+    "put up": {
+      "slug": "put_up",
+      "us": "audio/us/put_up.mp3",
+      "uk": "audio/uk/put_up.mp3"
+    },
+    "quickly": {
+      "slug": "quickly",
+      "us": "audio/us/quickly.mp3",
+      "uk": "audio/uk/quickly.mp3"
+    },
+    "quiet": {
+      "slug": "quiet",
+      "us": "audio/us/quiet.mp3",
+      "uk": "audio/uk/quiet.mp3"
+    },
+    "quite a few": {
+      "slug": "quite_a_few",
+      "us": "audio/us/quite_a_few.mp3",
+      "uk": "audio/uk/quite_a_few.mp3"
+    },
+    "rabbit": {
+      "slug": "rabbit",
+      "us": "audio/us/rabbit.mp3",
+      "uk": "audio/uk/rabbit.mp3"
+    },
+    "race": {
+      "slug": "race",
+      "us": "audio/us/race.mp3",
+      "uk": "audio/uk/race.mp3"
+    },
+    "railway": {
+      "slug": "railway",
+      "us": "audio/us/railway.mp3",
+      "uk": "audio/uk/railway.mp3"
+    },
+    "rain": {
+      "slug": "rain",
+      "us": "audio/us/rain.mp3",
+      "uk": "audio/uk/rain.mp3"
+    },
+    "rainbow": {
+      "slug": "rainbow",
+      "us": "audio/us/rainbow.mp3",
+      "uk": "audio/uk/rainbow.mp3"
+    },
+    "raincoat": {
+      "slug": "raincoat",
+      "us": "audio/us/raincoat.mp3",
+      "uk": "audio/uk/raincoat.mp3"
+    },
+    "rainy": {
+      "slug": "rainy",
+      "us": "audio/us/rainy.mp3",
+      "uk": "audio/uk/rainy.mp3"
+    },
+    "rat": {
+      "slug": "rat",
+      "us": "audio/us/rat.mp3",
+      "uk": "audio/uk/rat.mp3"
+    },
+    "reach": {
+      "slug": "reach",
+      "us": "audio/us/reach.mp3",
+      "uk": "audio/uk/reach.mp3"
+    },
+    "read": {
+      "slug": "read",
+      "us": "audio/us/read.mp3",
+      "uk": "audio/uk/read.mp3"
+    },
+    "reader": {
+      "slug": "reader",
+      "us": "audio/us/reader.mp3",
+      "uk": "audio/uk/reader.mp3"
+    },
+    "really": {
+      "slug": "really",
+      "us": "audio/us/really.mp3",
+      "uk": "audio/uk/really.mp3"
+    },
+    "reason": {
+      "slug": "reason",
+      "us": "audio/us/reason.mp3",
+      "uk": "audio/uk/reason.mp3"
+    },
+    "recite": {
+      "slug": "recite",
+      "us": "audio/us/recite.mp3",
+      "uk": "audio/uk/recite.mp3"
+    },
+    "recyclable": {
+      "slug": "recyclable",
+      "us": "audio/us/recyclable.mp3",
+      "uk": "audio/uk/recyclable.mp3"
+    },
+    "recycle": {
+      "slug": "recycle",
+      "us": "audio/us/recycle.mp3",
+      "uk": "audio/uk/recycle.mp3"
+    },
+    "red": {
+      "slug": "red",
+      "us": "audio/us/red.mp3",
+      "uk": "audio/uk/red.mp3"
+    },
+    "red leaves": {
+      "slug": "red_leaves",
+      "us": "audio/us/red_leaves.mp3",
+      "uk": "audio/uk/red_leaves.mp3"
+    },
+    "red scarf": {
+      "slug": "red_scarf",
+      "us": "audio/us/red_scarf.mp3",
+      "uk": "audio/uk/red_scarf.mp3"
+    },
+    "remember": {
+      "slug": "remember",
+      "us": "audio/us/remember.mp3",
+      "uk": "audio/uk/remember.mp3"
+    },
+    "report": {
+      "slug": "report",
+      "us": "audio/us/report.mp3",
+      "uk": "audio/uk/report.mp3"
+    },
+    "research": {
+      "slug": "research",
+      "us": "audio/us/research.mp3",
+      "uk": "audio/uk/research.mp3"
+    },
+    "rest": {
+      "slug": "rest",
+      "us": "audio/us/rest.mp3",
+      "uk": "audio/uk/rest.mp3"
+    },
+    "reuse": {
+      "slug": "reuse",
+      "us": "audio/us/reuse.mp3",
+      "uk": "audio/uk/reuse.mp3"
+    },
+    "rice": {
+      "slug": "rice",
+      "us": "audio/us/rice.mp3",
+      "uk": "audio/uk/rice.mp3"
+    },
+    "riddle": {
+      "slug": "riddle",
+      "us": "audio/us/riddle.mp3",
+      "uk": "audio/uk/riddle.mp3"
+    },
+    "ride": {
+      "slug": "ride",
+      "us": "audio/us/ride.mp3",
+      "uk": "audio/uk/ride.mp3"
+    },
+    "right": {
+      "slug": "right",
+      "us": "audio/us/right.mp3",
+      "uk": "audio/uk/right.mp3"
+    },
+    "right after": {
+      "slug": "right_after",
+      "us": "audio/us/right_after.mp3",
+      "uk": "audio/uk/right_after.mp3"
+    },
+    "right away": {
+      "slug": "right_away",
+      "us": "audio/us/right_away.mp3",
+      "uk": "audio/uk/right_away.mp3"
+    },
+    "river": {
+      "slug": "river",
+      "us": "audio/us/river.mp3",
+      "uk": "audio/uk/river.mp3"
+    },
+    "robot": {
+      "slug": "robot",
+      "us": "audio/us/robot.mp3",
+      "uk": "audio/uk/robot.mp3"
+    },
+    "rocket": {
+      "slug": "rocket",
+      "us": "audio/us/rocket.mp3",
+      "uk": "audio/uk/rocket.mp3"
+    },
+    "role": {
+      "slug": "role",
+      "us": "audio/us/role.mp3",
+      "uk": "audio/uk/role.mp3"
+    },
+    "role model": {
+      "slug": "role_model",
+      "us": "audio/us/role_model.mp3",
+      "uk": "audio/uk/role_model.mp3"
+    },
+    "room": {
+      "slug": "room",
+      "us": "audio/us/room.mp3",
+      "uk": "audio/uk/room.mp3"
+    },
+    "rooster": {
+      "slug": "rooster",
+      "us": "audio/us/rooster.mp3",
+      "uk": "audio/uk/rooster.mp3"
+    },
+    "root": {
+      "slug": "root",
+      "us": "audio/us/root.mp3",
+      "uk": "audio/uk/root.mp3"
+    },
+    "rope": {
+      "slug": "rope",
+      "us": "audio/us/rope.mp3",
+      "uk": "audio/uk/rope.mp3"
+    },
+    "row": {
+      "slug": "row",
+      "us": "audio/us/row.mp3",
+      "uk": "audio/uk/row.mp3"
+    },
+    "rubbish": {
+      "slug": "rubbish",
+      "us": "audio/us/rubbish.mp3",
+      "uk": "audio/uk/rubbish.mp3"
+    },
+    "rugby": {
+      "slug": "rugby",
+      "us": "audio/us/rugby.mp3",
+      "uk": "audio/uk/rugby.mp3"
+    },
+    "rule": {
+      "slug": "rule",
+      "us": "audio/us/rule.mp3",
+      "uk": "audio/uk/rule.mp3"
+    },
+    "ruler": {
+      "slug": "ruler",
+      "us": "audio/us/ruler.mp3",
+      "uk": "audio/uk/ruler.mp3"
+    },
+    "run": {
+      "slug": "run",
+      "us": "audio/us/run.mp3",
+      "uk": "audio/uk/run.mp3"
+    },
+    "run fast": {
+      "slug": "run_fast",
+      "us": "audio/us/run_fast.mp3",
+      "uk": "audio/uk/run_fast.mp3"
+    },
+    "sad": {
+      "slug": "sad",
+      "us": "audio/us/sad.mp3",
+      "uk": "audio/uk/sad.mp3"
+    },
+    "safe": {
+      "slug": "safe",
+      "us": "audio/us/safe.mp3",
+      "uk": "audio/uk/safe.mp3"
+    },
+    "safety": {
+      "slug": "safety",
+      "us": "audio/us/safety.mp3",
+      "uk": "audio/uk/safety.mp3"
+    },
+    "salad": {
+      "slug": "salad",
+      "us": "audio/us/salad.mp3",
+      "uk": "audio/uk/salad.mp3"
+    },
+    "sandwich": {
+      "slug": "sandwich",
+      "us": "audio/us/sandwich.mp3",
+      "uk": "audio/uk/sandwich.mp3"
+    },
+    "satellite": {
+      "slug": "satellite",
+      "us": "audio/us/satellite.mp3",
+      "uk": "audio/uk/satellite.mp3"
+    },
+    "save ... from": {
+      "slug": "save_from",
+      "us": "audio/us/save_from.mp3",
+      "uk": "audio/uk/save_from.mp3"
+    },
+    "say": {
+      "slug": "say",
+      "us": "audio/us/say.mp3",
+      "uk": "audio/uk/say.mp3"
+    },
+    "school": {
+      "slug": "school",
+      "us": "audio/us/school.mp3",
+      "uk": "audio/uk/school.mp3"
+    },
+    "schoolbag": {
+      "slug": "schoolbag",
+      "us": "audio/us/schoolbag.mp3",
+      "uk": "audio/uk/schoolbag.mp3"
+    },
+    "science": {
+      "slug": "science",
+      "us": "audio/us/science.mp3",
+      "uk": "audio/uk/science.mp3"
+    },
+    "scientist": {
+      "slug": "scientist",
+      "us": "audio/us/scientist.mp3",
+      "uk": "audio/uk/scientist.mp3"
+    },
+    "sea": {
+      "slug": "sea",
+      "us": "audio/us/sea.mp3",
+      "uk": "audio/uk/sea.mp3"
+    },
+    "season": {
+      "slug": "season",
+      "us": "audio/us/season.mp3",
+      "uk": "audio/uk/season.mp3"
+    },
+    "second": {
+      "slug": "second",
+      "us": "audio/us/second.mp3",
+      "uk": "audio/uk/second.mp3"
+    },
+    "secret": {
+      "slug": "secret",
+      "us": "audio/us/secret.mp3",
+      "uk": "audio/uk/secret.mp3"
+    },
+    "see": {
+      "slug": "see",
+      "us": "audio/us/see.mp3",
+      "uk": "audio/uk/see.mp3"
+    },
+    "seed": {
+      "slug": "seed",
+      "us": "audio/us/seed.mp3",
+      "uk": "audio/uk/seed.mp3"
+    },
+    "sell": {
+      "slug": "sell",
+      "us": "audio/us/sell.mp3",
+      "uk": "audio/uk/sell.mp3"
+    },
+    "service": {
+      "slug": "service",
+      "us": "audio/us/service.mp3",
+      "uk": "audio/uk/service.mp3"
+    },
+    "set": {
+      "slug": "set",
+      "us": "audio/us/set.mp3",
+      "uk": "audio/uk/set.mp3"
+    },
+    "seven": {
+      "slug": "seven",
+      "us": "audio/us/seven.mp3",
+      "uk": "audio/uk/seven.mp3"
+    },
+    "seventy": {
+      "slug": "seventy",
+      "us": "audio/us/seventy.mp3",
+      "uk": "audio/uk/seventy.mp3"
+    },
+    "shape": {
+      "slug": "shape",
+      "us": "audio/us/shape.mp3",
+      "uk": "audio/uk/shape.mp3"
+    },
+    "share": {
+      "slug": "share",
+      "us": "audio/us/share.mp3",
+      "uk": "audio/uk/share.mp3"
+    },
+    "she": {
+      "slug": "she",
+      "us": "audio/us/she.mp3",
+      "uk": "audio/uk/she.mp3"
+    },
+    "sheep": {
+      "slug": "sheep",
+      "us": "audio/us/sheep.mp3",
+      "uk": "audio/uk/sheep.mp3"
+    },
+    "shelf": {
+      "slug": "shelf",
+      "us": "audio/us/shelf.mp3",
+      "uk": "audio/uk/shelf.mp3"
+    },
+    "ship": {
+      "slug": "ship",
+      "us": "audio/us/ship.mp3",
+      "uk": "audio/uk/ship.mp3"
+    },
+    "shirt": {
+      "slug": "shirt",
+      "us": "audio/us/shirt.mp3",
+      "uk": "audio/uk/shirt.mp3"
+    },
+    "shoe": {
+      "slug": "shoe",
+      "us": "audio/us/shoe.mp3",
+      "uk": "audio/uk/shoe.mp3"
+    },
+    "shop": {
+      "slug": "shop",
+      "us": "audio/us/shop.mp3",
+      "uk": "audio/uk/shop.mp3"
+    },
+    "short": {
+      "slug": "short",
+      "us": "audio/us/short.mp3",
+      "uk": "audio/uk/short.mp3"
+    },
+    "shorts": {
+      "slug": "shorts",
+      "us": "audio/us/shorts.mp3",
+      "uk": "audio/uk/shorts.mp3"
+    },
+    "should": {
+      "slug": "should",
+      "us": "audio/us/should.mp3",
+      "uk": "audio/uk/should.mp3"
+    },
+    "show": {
+      "slug": "show",
+      "us": "audio/us/show.mp3",
+      "uk": "audio/uk/show.mp3"
+    },
+    "sick": {
+      "slug": "sick",
+      "us": "audio/us/sick.mp3",
+      "uk": "audio/uk/sick.mp3"
+    },
+    "sing": {
+      "slug": "sing",
+      "us": "audio/us/sing.mp3",
+      "uk": "audio/uk/sing.mp3"
+    },
+    "sing and dance": {
+      "slug": "sing_and_dance",
+      "us": "audio/us/sing_and_dance.mp3",
+      "uk": "audio/uk/sing_and_dance.mp3"
+    },
+    "singer": {
+      "slug": "singer",
+      "us": "audio/us/singer.mp3",
+      "uk": "audio/uk/singer.mp3"
+    },
+    "single": {
+      "slug": "single",
+      "us": "audio/us/single.mp3",
+      "uk": "audio/uk/single.mp3"
+    },
+    "sister": {
+      "slug": "sister",
+      "us": "audio/us/sister.mp3",
+      "uk": "audio/uk/sister.mp3"
+    },
+    "sit": {
+      "slug": "sit",
+      "us": "audio/us/sit.mp3",
+      "uk": "audio/uk/sit.mp3"
+    },
+    "six": {
+      "slug": "six",
+      "us": "audio/us/six.mp3",
+      "uk": "audio/uk/six.mp3"
+    },
+    "sixty": {
+      "slug": "sixty",
+      "us": "audio/us/sixty.mp3",
+      "uk": "audio/uk/sixty.mp3"
+    },
+    "size": {
+      "slug": "size",
+      "us": "audio/us/size.mp3",
+      "uk": "audio/uk/size.mp3"
+    },
+    "skate": {
+      "slug": "skate",
+      "us": "audio/us/skate.mp3",
+      "uk": "audio/uk/skate.mp3"
+    },
+    "skiing": {
+      "slug": "skiing",
+      "us": "audio/us/skiing.mp3",
+      "uk": "audio/uk/skiing.mp3"
+    },
+    "skirt": {
+      "slug": "skirt",
+      "us": "audio/us/skirt.mp3",
+      "uk": "audio/uk/skirt.mp3"
+    },
+    "sky": {
+      "slug": "sky",
+      "us": "audio/us/sky.mp3",
+      "uk": "audio/uk/sky.mp3"
+    },
+    "sky wheel": {
+      "slug": "sky_wheel",
+      "us": "audio/us/sky_wheel.mp3",
+      "uk": "audio/uk/sky_wheel.mp3"
+    },
+    "sleep": {
+      "slug": "sleep",
+      "us": "audio/us/sleep.mp3",
+      "uk": "audio/uk/sleep.mp3"
+    },
+    "slow": {
+      "slug": "slow",
+      "us": "audio/us/slow.mp3",
+      "uk": "audio/uk/slow.mp3"
+    },
+    "slowly": {
+      "slug": "slowly",
+      "us": "audio/us/slowly.mp3",
+      "uk": "audio/uk/slowly.mp3"
+    },
+    "small": {
+      "slug": "small",
+      "us": "audio/us/small.mp3",
+      "uk": "audio/uk/small.mp3"
+    },
+    "smart": {
+      "slug": "smart",
+      "us": "audio/us/smart.mp3",
+      "uk": "audio/uk/smart.mp3"
+    },
+    "smell": {
+      "slug": "smell",
+      "us": "audio/us/smell.mp3",
+      "uk": "audio/uk/smell.mp3"
+    },
+    "snake": {
+      "slug": "snake",
+      "us": "audio/us/snake.mp3",
+      "uk": "audio/uk/snake.mp3"
+    },
+    "snow": {
+      "slug": "snow",
+      "us": "audio/us/snow.mp3",
+      "uk": "audio/uk/snow.mp3"
+    },
+    "snowy": {
+      "slug": "snowy",
+      "us": "audio/us/snowy.mp3",
+      "uk": "audio/uk/snowy.mp3"
+    },
+    "so": {
+      "slug": "so",
+      "us": "audio/us/so.mp3",
+      "uk": "audio/uk/so.mp3"
+    },
+    "sock": {
+      "slug": "sock",
+      "us": "audio/us/sock.mp3",
+      "uk": "audio/uk/sock.mp3"
+    },
+    "soil": {
+      "slug": "soil",
+      "us": "audio/us/soil.mp3",
+      "uk": "audio/uk/soil.mp3"
+    },
+    "solar term": {
+      "slug": "solar_term",
+      "us": "audio/us/solar_term.mp3",
+      "uk": "audio/uk/solar_term.mp3"
+    },
+    "solve": {
+      "slug": "solve",
+      "us": "audio/us/solve.mp3",
+      "uk": "audio/uk/solve.mp3"
+    },
+    "some": {
+      "slug": "some",
+      "us": "audio/us/some.mp3",
+      "uk": "audio/uk/some.mp3"
+    },
+    "someone": {
+      "slug": "someone",
+      "us": "audio/us/someone.mp3",
+      "uk": "audio/uk/someone.mp3"
+    },
+    "something": {
+      "slug": "something",
+      "us": "audio/us/something.mp3",
+      "uk": "audio/uk/something.mp3"
+    },
+    "sometimes": {
+      "slug": "sometimes",
+      "us": "audio/us/sometimes.mp3",
+      "uk": "audio/uk/sometimes.mp3"
+    },
+    "song": {
+      "slug": "song",
+      "us": "audio/us/song.mp3",
+      "uk": "audio/uk/song.mp3"
+    },
+    "sorry": {
+      "slug": "sorry",
+      "us": "audio/us/sorry.mp3",
+      "uk": "audio/uk/sorry.mp3"
+    },
+    "sort": {
+      "slug": "sort",
+      "us": "audio/us/sort.mp3",
+      "uk": "audio/uk/sort.mp3"
+    },
+    "sound": {
+      "slug": "sound",
+      "us": "audio/us/sound.mp3",
+      "uk": "audio/uk/sound.mp3"
+    },
+    "soup": {
+      "slug": "soup",
+      "us": "audio/us/soup.mp3",
+      "uk": "audio/uk/soup.mp3"
+    },
+    "south": {
+      "slug": "south",
+      "us": "audio/us/south.mp3",
+      "uk": "audio/uk/south.mp3"
+    },
+    "southern": {
+      "slug": "southern",
+      "us": "audio/us/southern.mp3",
+      "uk": "audio/uk/southern.mp3"
+    },
+    "space": {
+      "slug": "space",
+      "us": "audio/us/space.mp3",
+      "uk": "audio/uk/space.mp3"
+    },
+    "spaceship": {
+      "slug": "spaceship",
+      "us": "audio/us/spaceship.mp3",
+      "uk": "audio/uk/spaceship.mp3"
+    },
+    "spacesuit": {
+      "slug": "spacesuit",
+      "us": "audio/us/spacesuit.mp3",
+      "uk": "audio/uk/spacesuit.mp3"
+    },
+    "spacewoman": {
+      "slug": "spacewoman",
+      "us": "audio/us/spacewoman.mp3",
+      "uk": "audio/uk/spacewoman.mp3"
+    },
+    "speak": {
+      "slug": "speak",
+      "us": "audio/us/speak.mp3",
+      "uk": "audio/uk/speak.mp3"
+    },
+    "special": {
+      "slug": "special",
+      "us": "audio/us/special.mp3",
+      "uk": "audio/uk/special.mp3"
+    },
+    "speech": {
+      "slug": "speech",
+      "us": "audio/us/speech.mp3",
+      "uk": "audio/uk/speech.mp3"
+    },
+    "sport": {
+      "slug": "sport",
+      "us": "audio/us/sport.mp3",
+      "uk": "audio/uk/sport.mp3"
+    },
+    "spread": {
+      "slug": "spread",
+      "us": "audio/us/spread.mp3",
+      "uk": "audio/uk/spread.mp3"
+    },
+    "spring": {
+      "slug": "spring",
+      "us": "audio/us/spring.mp3",
+      "uk": "audio/uk/spring.mp3"
+    },
+    "square": {
+      "slug": "square",
+      "us": "audio/us/square.mp3",
+      "uk": "audio/uk/square.mp3"
+    },
+    "stair": {
+      "slug": "stair",
+      "us": "audio/us/stair.mp3",
+      "uk": "audio/uk/stair.mp3"
+    },
+    "stamp": {
+      "slug": "stamp",
+      "us": "audio/us/stamp.mp3",
+      "uk": "audio/uk/stamp.mp3"
+    },
+    "stand": {
+      "slug": "stand",
+      "us": "audio/us/stand.mp3",
+      "uk": "audio/uk/stand.mp3"
+    },
+    "star": {
+      "slug": "star",
+      "us": "audio/us/star.mp3",
+      "uk": "audio/uk/star.mp3"
+    },
+    "start": {
+      "slug": "start",
+      "us": "audio/us/start.mp3",
+      "uk": "audio/uk/start.mp3"
+    },
+    "station": {
+      "slug": "station",
+      "us": "audio/us/station.mp3",
+      "uk": "audio/uk/station.mp3"
+    },
+    "stay": {
+      "slug": "stay",
+      "us": "audio/us/stay.mp3",
+      "uk": "audio/uk/stay.mp3"
+    },
+    "steak": {
+      "slug": "steak",
+      "us": "audio/us/steak.mp3",
+      "uk": "audio/uk/steak.mp3"
+    },
+    "stem": {
+      "slug": "stem",
+      "us": "audio/us/stem.mp3",
+      "uk": "audio/uk/stem.mp3"
+    },
+    "step on": {
+      "slug": "step_on",
+      "us": "audio/us/step_on.mp3",
+      "uk": "audio/uk/step_on.mp3"
+    },
+    "stick": {
+      "slug": "stick",
+      "us": "audio/us/stick.mp3",
+      "uk": "audio/uk/stick.mp3"
+    },
+    "stomachache": {
+      "slug": "stomachache",
+      "us": "audio/us/stomachache.mp3",
+      "uk": "audio/uk/stomachache.mp3"
+    },
+    "stone": {
+      "slug": "stone",
+      "us": "audio/us/stone.mp3",
+      "uk": "audio/uk/stone.mp3"
+    },
+    "stop": {
+      "slug": "stop",
+      "us": "audio/us/stop.mp3",
+      "uk": "audio/uk/stop.mp3"
+    },
+    "store up": {
+      "slug": "store_up",
+      "us": "audio/us/store_up.mp3",
+      "uk": "audio/uk/store_up.mp3"
+    },
+    "story": {
+      "slug": "story",
+      "us": "audio/us/story.mp3",
+      "uk": "audio/uk/story.mp3"
+    },
+    "stranger": {
+      "slug": "stranger",
+      "us": "audio/us/stranger.mp3",
+      "uk": "audio/uk/stranger.mp3"
+    },
+    "street": {
+      "slug": "street",
+      "us": "audio/us/street.mp3",
+      "uk": "audio/uk/street.mp3"
+    },
+    "strong": {
+      "slug": "strong",
+      "us": "audio/us/strong.mp3",
+      "uk": "audio/uk/strong.mp3"
+    },
+    "student": {
+      "slug": "student",
+      "us": "audio/us/student.mp3",
+      "uk": "audio/uk/student.mp3"
+    },
+    "study": {
+      "slug": "study",
+      "us": "audio/us/study.mp3",
+      "uk": "audio/uk/study.mp3"
+    },
+    "subject": {
+      "slug": "subject",
+      "us": "audio/us/subject.mp3",
+      "uk": "audio/uk/subject.mp3"
+    },
+    "subway": {
+      "slug": "subway",
+      "us": "audio/us/subway.mp3",
+      "uk": "audio/uk/subway.mp3"
+    },
+    "sugar pill": {
+      "slug": "sugar_pill",
+      "us": "audio/us/sugar_pill.mp3",
+      "uk": "audio/uk/sugar_pill.mp3"
+    },
+    "summer": {
+      "slug": "summer",
+      "us": "audio/us/summer.mp3",
+      "uk": "audio/uk/summer.mp3"
+    },
+    "sun": {
+      "slug": "sun",
+      "us": "audio/us/sun.mp3",
+      "uk": "audio/uk/sun.mp3"
+    },
+    "sunlight": {
+      "slug": "sunlight",
+      "us": "audio/us/sunlight.mp3",
+      "uk": "audio/uk/sunlight.mp3"
+    },
+    "sunny": {
+      "slug": "sunny",
+      "us": "audio/us/sunny.mp3",
+      "uk": "audio/uk/sunny.mp3"
+    },
+    "super": {
+      "slug": "super",
+      "us": "audio/us/super.mp3",
+      "uk": "audio/uk/super.mp3"
+    },
+    "supermarket": {
+      "slug": "supermarket",
+      "us": "audio/us/supermarket.mp3",
+      "uk": "audio/uk/supermarket.mp3"
+    },
+    "sure": {
+      "slug": "sure",
+      "us": "audio/us/sure.mp3",
+      "uk": "audio/uk/sure.mp3"
+    },
+    "sweater": {
+      "slug": "sweater",
+      "us": "audio/us/sweater.mp3",
+      "uk": "audio/uk/sweater.mp3"
+    },
+    "sweep": {
+      "slug": "sweep",
+      "us": "audio/us/sweep.mp3",
+      "uk": "audio/uk/sweep.mp3"
+    },
+    "swim": {
+      "slug": "swim",
+      "us": "audio/us/swim.mp3",
+      "uk": "audio/uk/swim.mp3"
+    },
+    "table": {
+      "slug": "table",
+      "us": "audio/us/table.mp3",
+      "uk": "audio/uk/table.mp3"
+    },
+    "tail": {
+      "slug": "tail",
+      "us": "audio/us/tail.mp3",
+      "uk": "audio/uk/tail.mp3"
+    },
+    "take": {
+      "slug": "take",
+      "us": "audio/us/take.mp3",
+      "uk": "audio/uk/take.mp3"
+    },
+    "take ... away": {
+      "slug": "take_away",
+      "us": "audio/us/take_away.mp3",
+      "uk": "audio/uk/take_away.mp3"
+    },
+    "take ... lesson": {
+      "slug": "take_lesson",
+      "us": "audio/us/take_lesson.mp3",
+      "uk": "audio/uk/take_lesson.mp3"
+    },
+    "take care of": {
+      "slug": "take_care_of",
+      "us": "audio/us/take_care_of.mp3",
+      "uk": "audio/uk/take_care_of.mp3"
+    },
+    "take in": {
+      "slug": "take_in",
+      "us": "audio/us/take_in.mp3",
+      "uk": "audio/uk/take_in.mp3"
+    },
+    "take out": {
+      "slug": "take_out",
+      "us": "audio/us/take_out.mp3",
+      "uk": "audio/uk/take_out.mp3"
+    },
+    "talk": {
+      "slug": "talk",
+      "us": "audio/us/talk.mp3",
+      "uk": "audio/uk/talk.mp3"
+    },
+    "tall": {
+      "slug": "tall",
+      "us": "audio/us/tall.mp3",
+      "uk": "audio/uk/tall.mp3"
+    },
+    "taxi": {
+      "slug": "taxi",
+      "us": "audio/us/taxi.mp3",
+      "uk": "audio/uk/taxi.mp3"
+    },
+    "tea": {
+      "slug": "tea",
+      "us": "audio/us/tea.mp3",
+      "uk": "audio/uk/tea.mp3"
+    },
+    "teacher": {
+      "slug": "teacher",
+      "us": "audio/us/teacher.mp3",
+      "uk": "audio/uk/teacher.mp3"
+    },
+    "team": {
+      "slug": "team",
+      "us": "audio/us/team.mp3",
+      "uk": "audio/uk/team.mp3"
+    },
+    "technology": {
+      "slug": "technology",
+      "us": "audio/us/technology.mp3",
+      "uk": "audio/uk/technology.mp3"
+    },
+    "tell": {
+      "slug": "tell",
+      "us": "audio/us/tell.mp3",
+      "uk": "audio/uk/tell.mp3"
+    },
+    "ten": {
+      "slug": "ten",
+      "us": "audio/us/ten.mp3",
+      "uk": "audio/uk/ten.mp3"
+    },
+    "tennis": {
+      "slug": "tennis",
+      "us": "audio/us/tennis.mp3",
+      "uk": "audio/uk/tennis.mp3"
+    },
+    "thank you": {
+      "slug": "thank_you",
+      "us": "audio/us/thank_you.mp3",
+      "uk": "audio/uk/thank_you.mp3"
+    },
+    "that": {
+      "slug": "that",
+      "us": "audio/us/that.mp3",
+      "uk": "audio/uk/that.mp3"
+    },
+    "the": {
+      "slug": "the",
+      "us": "audio/us/the.mp3",
+      "uk": "audio/uk/the.mp3"
+    },
+    "the Great Wall": {
+      "slug": "the_great_wall",
+      "us": "audio/us/the_great_wall.mp3",
+      "uk": "audio/uk/the_great_wall.mp3"
+    },
+    "the Medal of the Republic": {
+      "slug": "the_medal_of_the_republic",
+      "us": "audio/us/the_medal_of_the_republic.mp3",
+      "uk": "audio/uk/the_medal_of_the_republic.mp3"
+    },
+    "the Palace Museum": {
+      "slug": "the_palace_museum",
+      "us": "audio/us/the_palace_museum.mp3",
+      "uk": "audio/uk/the_palace_museum.mp3"
+    },
+    "the Summer Palace": {
+      "slug": "the_summer_palace",
+      "us": "audio/us/the_summer_palace.mp3",
+      "uk": "audio/uk/the_summer_palace.mp3"
+    },
+    "the USA": {
+      "slug": "the_usa",
+      "us": "audio/us/the_usa.mp3",
+      "uk": "audio/uk/the_usa.mp3"
+    },
+    "their": {
+      "slug": "their",
+      "us": "audio/us/their.mp3",
+      "uk": "audio/uk/their.mp3"
+    },
+    "them": {
+      "slug": "them",
+      "us": "audio/us/them.mp3",
+      "uk": "audio/uk/them.mp3"
+    },
+    "themselves": {
+      "slug": "themselves",
+      "us": "audio/us/themselves.mp3",
+      "uk": "audio/uk/themselves.mp3"
+    },
+    "then": {
+      "slug": "then",
+      "us": "audio/us/then.mp3",
+      "uk": "audio/uk/then.mp3"
+    },
+    "there": {
+      "slug": "there",
+      "us": "audio/us/there.mp3",
+      "uk": "audio/uk/there.mp3"
+    },
+    "these": {
+      "slug": "these",
+      "us": "audio/us/these.mp3",
+      "uk": "audio/uk/these.mp3"
+    },
+    "they": {
+      "slug": "they",
+      "us": "audio/us/they.mp3",
+      "uk": "audio/uk/they.mp3"
+    },
+    "thick": {
+      "slug": "thick",
+      "us": "audio/us/thick.mp3",
+      "uk": "audio/uk/thick.mp3"
+    },
+    "thin": {
+      "slug": "thin",
+      "us": "audio/us/thin.mp3",
+      "uk": "audio/uk/thin.mp3"
+    },
+    "thing": {
+      "slug": "thing",
+      "us": "audio/us/thing.mp3",
+      "uk": "audio/uk/thing.mp3"
+    },
+    "think": {
+      "slug": "think",
+      "us": "audio/us/think.mp3",
+      "uk": "audio/uk/think.mp3"
+    },
+    "third": {
+      "slug": "third",
+      "us": "audio/us/third.mp3",
+      "uk": "audio/uk/third.mp3"
+    },
+    "thirsty": {
+      "slug": "thirsty",
+      "us": "audio/us/thirsty.mp3",
+      "uk": "audio/uk/thirsty.mp3"
+    },
+    "thirteen": {
+      "slug": "thirteen",
+      "us": "audio/us/thirteen.mp3",
+      "uk": "audio/uk/thirteen.mp3"
+    },
+    "thirty": {
+      "slug": "thirty",
+      "us": "audio/us/thirty.mp3",
+      "uk": "audio/uk/thirty.mp3"
+    },
+    "this": {
+      "slug": "this",
+      "us": "audio/us/this.mp3",
+      "uk": "audio/uk/this.mp3"
+    },
+    "those": {
+      "slug": "those",
+      "us": "audio/us/those.mp3",
+      "uk": "audio/uk/those.mp3"
+    },
+    "three": {
+      "slug": "three",
+      "us": "audio/us/three.mp3",
+      "uk": "audio/uk/three.mp3"
+    },
+    "throw": {
+      "slug": "throw",
+      "us": "audio/us/throw.mp3",
+      "uk": "audio/uk/throw.mp3"
+    },
+    "tidy": {
+      "slug": "tidy",
+      "us": "audio/us/tidy.mp3",
+      "uk": "audio/uk/tidy.mp3"
+    },
+    "tiger": {
+      "slug": "tiger",
+      "us": "audio/us/tiger.mp3",
+      "uk": "audio/uk/tiger.mp3"
+    },
+    "time": {
+      "slug": "time",
+      "us": "audio/us/time.mp3",
+      "uk": "audio/uk/time.mp3"
+    },
+    "tired": {
+      "slug": "tired",
+      "us": "audio/us/tired.mp3",
+      "uk": "audio/uk/tired.mp3"
+    },
+    "to": {
+      "slug": "to",
+      "us": "audio/us/to.mp3",
+      "uk": "audio/uk/to.mp3"
+    },
+    "today": {
+      "slug": "today",
+      "us": "audio/us/today.mp3",
+      "uk": "audio/uk/today.mp3"
+    },
+    "together": {
+      "slug": "together",
+      "us": "audio/us/together.mp3",
+      "uk": "audio/uk/together.mp3"
+    },
+    "toilet": {
+      "slug": "toilet",
+      "us": "audio/us/toilet.mp3",
+      "uk": "audio/uk/toilet.mp3"
+    },
+    "tomato": {
+      "slug": "tomato",
+      "us": "audio/us/tomato.mp3",
+      "uk": "audio/uk/tomato.mp3"
+    },
+    "tomb": {
+      "slug": "tomb",
+      "us": "audio/us/tomb.mp3",
+      "uk": "audio/uk/tomb.mp3"
+    },
+    "tomorrow": {
+      "slug": "tomorrow",
+      "us": "audio/us/tomorrow.mp3",
+      "uk": "audio/uk/tomorrow.mp3"
+    },
+    "too": {
+      "slug": "too",
+      "us": "audio/us/too.mp3",
+      "uk": "audio/uk/too.mp3"
+    },
+    "too much": {
+      "slug": "too_much",
+      "us": "audio/us/too_much.mp3",
+      "uk": "audio/uk/too_much.mp3"
+    },
+    "tooth": {
+      "slug": "tooth",
+      "us": "audio/us/tooth.mp3",
+      "uk": "audio/uk/tooth.mp3"
+    },
+    "top": {
+      "slug": "top",
+      "us": "audio/us/top.mp3",
+      "uk": "audio/uk/top.mp3"
+    },
+    "touch": {
+      "slug": "touch",
+      "us": "audio/us/touch.mp3",
+      "uk": "audio/uk/touch.mp3"
+    },
+    "tower": {
+      "slug": "tower",
+      "us": "audio/us/tower.mp3",
+      "uk": "audio/uk/tower.mp3"
+    },
+    "toy": {
+      "slug": "toy",
+      "us": "audio/us/toy.mp3",
+      "uk": "audio/uk/toy.mp3"
+    },
+    "tradition": {
+      "slug": "tradition",
+      "us": "audio/us/tradition.mp3",
+      "uk": "audio/uk/tradition.mp3"
+    },
+    "traditional": {
+      "slug": "traditional",
+      "us": "audio/us/traditional.mp3",
+      "uk": "audio/uk/traditional.mp3"
+    },
+    "train": {
+      "slug": "train",
+      "us": "audio/us/train.mp3",
+      "uk": "audio/uk/train.mp3"
+    },
+    "travel": {
+      "slug": "travel",
+      "us": "audio/us/travel.mp3",
+      "uk": "audio/uk/travel.mp3"
+    },
+    "treasure": {
+      "slug": "treasure",
+      "us": "audio/us/treasure.mp3",
+      "uk": "audio/uk/treasure.mp3"
+    },
+    "tree": {
+      "slug": "tree",
+      "us": "audio/us/tree.mp3",
+      "uk": "audio/uk/tree.mp3"
+    },
+    "trees": {
+      "slug": "trees",
+      "us": "audio/us/trees.mp3",
+      "uk": "audio/uk/trees.mp3"
+    },
+    "trip": {
+      "slug": "trip",
+      "us": "audio/us/trip.mp3",
+      "uk": "audio/uk/trip.mp3"
+    },
+    "trousers": {
+      "slug": "trousers",
+      "us": "audio/us/trousers.mp3",
+      "uk": "audio/uk/trousers.mp3"
+    },
+    "try": {
+      "slug": "try",
+      "us": "audio/us/try.mp3",
+      "uk": "audio/uk/try.mp3"
+    },
+    "try ... on": {
+      "slug": "try_on",
+      "us": "audio/us/try_on.mp3",
+      "uk": "audio/uk/try_on.mp3"
+    },
+    "turn": {
+      "slug": "turn",
+      "us": "audio/us/turn.mp3",
+      "uk": "audio/uk/turn.mp3"
+    },
+    "turn into": {
+      "slug": "turn_into",
+      "us": "audio/us/turn_into.mp3",
+      "uk": "audio/uk/turn_into.mp3"
+    },
+    "twelve": {
+      "slug": "twelve",
+      "us": "audio/us/twelve.mp3",
+      "uk": "audio/uk/twelve.mp3"
+    },
+    "twenty": {
+      "slug": "twenty",
+      "us": "audio/us/twenty.mp3",
+      "uk": "audio/uk/twenty.mp3"
+    },
+    "two": {
+      "slug": "two",
+      "us": "audio/us/two.mp3",
+      "uk": "audio/uk/two.mp3"
+    },
+    "umbrella": {
+      "slug": "umbrella",
+      "us": "audio/us/umbrella.mp3",
+      "uk": "audio/uk/umbrella.mp3"
+    },
+    "uncle": {
+      "slug": "uncle",
+      "us": "audio/us/uncle.mp3",
+      "uk": "audio/uk/uncle.mp3"
+    },
+    "uncomfortable": {
+      "slug": "uncomfortable",
+      "us": "audio/us/uncomfortable.mp3",
+      "uk": "audio/uk/uncomfortable.mp3"
+    },
+    "under": {
+      "slug": "under",
+      "us": "audio/us/under.mp3",
+      "uk": "audio/uk/under.mp3"
+    },
+    "uniform": {
+      "slug": "uniform",
+      "us": "audio/us/uniform.mp3",
+      "uk": "audio/uk/uniform.mp3"
+    },
+    "university": {
+      "slug": "university",
+      "us": "audio/us/university.mp3",
+      "uk": "audio/uk/university.mp3"
+    },
+    "up": {
+      "slug": "up",
+      "us": "audio/us/up.mp3",
+      "uk": "audio/uk/up.mp3"
+    },
+    "up to": {
+      "slug": "up_to",
+      "us": "audio/us/up_to.mp3",
+      "uk": "audio/uk/up_to.mp3"
+    },
+    "us": {
+      "slug": "us",
+      "us": "audio/us/us.mp3",
+      "uk": "audio/uk/us.mp3"
+    },
+    "use": {
+      "slug": "use",
+      "us": "audio/us/use.mp3",
+      "uk": "audio/uk/use.mp3"
+    },
+    "useless": {
+      "slug": "useless",
+      "us": "audio/us/useless.mp3",
+      "uk": "audio/uk/useless.mp3"
+    },
+    "usually": {
+      "slug": "usually",
+      "us": "audio/us/usually.mp3",
+      "uk": "audio/uk/usually.mp3"
+    },
+    "vaccine": {
+      "slug": "vaccine",
+      "us": "audio/us/vaccine.mp3",
+      "uk": "audio/uk/vaccine.mp3"
+    },
+    "vegetable": {
+      "slug": "vegetable",
+      "us": "audio/us/vegetable.mp3",
+      "uk": "audio/uk/vegetable.mp3"
+    },
+    "very": {
+      "slug": "very",
+      "us": "audio/us/very.mp3",
+      "uk": "audio/uk/very.mp3"
+    },
+    "view": {
+      "slug": "view",
+      "us": "audio/us/view.mp3",
+      "uk": "audio/uk/view.mp3"
+    },
+    "visit": {
+      "slug": "visit",
+      "us": "audio/us/visit.mp3",
+      "uk": "audio/uk/visit.mp3"
+    },
+    "wait": {
+      "slug": "wait",
+      "us": "audio/us/wait.mp3",
+      "uk": "audio/uk/wait.mp3"
+    },
+    "wake": {
+      "slug": "wake",
+      "us": "audio/us/wake.mp3",
+      "uk": "audio/uk/wake.mp3"
+    },
+    "walk": {
+      "slug": "walk",
+      "us": "audio/us/walk.mp3",
+      "uk": "audio/uk/walk.mp3"
+    },
+    "wall": {
+      "slug": "wall",
+      "us": "audio/us/wall.mp3",
+      "uk": "audio/uk/wall.mp3"
+    },
+    "want": {
+      "slug": "want",
+      "us": "audio/us/want.mp3",
+      "uk": "audio/uk/want.mp3"
+    },
+    "warm": {
+      "slug": "warm",
+      "us": "audio/us/warm.mp3",
+      "uk": "audio/uk/warm.mp3"
+    },
+    "wash": {
+      "slug": "wash",
+      "us": "audio/us/wash.mp3",
+      "uk": "audio/uk/wash.mp3"
+    },
+    "wash away": {
+      "slug": "wash_away",
+      "us": "audio/us/wash_away.mp3",
+      "uk": "audio/uk/wash_away.mp3"
+    },
+    "waste": {
+      "slug": "waste",
+      "us": "audio/us/waste.mp3",
+      "uk": "audio/uk/waste.mp3"
+    },
+    "watch": {
+      "slug": "watch",
+      "us": "audio/us/watch.mp3",
+      "uk": "audio/uk/watch.mp3"
+    },
+    "water": {
+      "slug": "water",
+      "us": "audio/us/water.mp3",
+      "uk": "audio/uk/water.mp3"
+    },
+    "watermelon": {
+      "slug": "watermelon",
+      "us": "audio/us/watermelon.mp3",
+      "uk": "audio/uk/watermelon.mp3"
+    },
+    "way": {
+      "slug": "way",
+      "us": "audio/us/way.mp3",
+      "uk": "audio/uk/way.mp3"
+    },
+    "we": {
+      "slug": "we",
+      "us": "audio/us/we.mp3",
+      "uk": "audio/uk/we.mp3"
+    },
+    "wear": {
+      "slug": "wear",
+      "us": "audio/us/wear.mp3",
+      "uk": "audio/uk/wear.mp3"
+    },
+    "weather": {
+      "slug": "weather",
+      "us": "audio/us/weather.mp3",
+      "uk": "audio/uk/weather.mp3"
+    },
+    "week": {
+      "slug": "week",
+      "us": "audio/us/week.mp3",
+      "uk": "audio/uk/week.mp3"
+    },
+    "weekend": {
+      "slug": "weekend",
+      "us": "audio/us/weekend.mp3",
+      "uk": "audio/uk/weekend.mp3"
+    },
+    "welcome": {
+      "slug": "welcome",
+      "us": "audio/us/welcome.mp3",
+      "uk": "audio/uk/welcome.mp3"
+    },
+    "well": {
+      "slug": "well",
+      "us": "audio/us/well.mp3",
+      "uk": "audio/uk/well.mp3"
+    },
+    "well-kept": {
+      "slug": "well_kept",
+      "us": "audio/us/well_kept.mp3",
+      "uk": "audio/uk/well_kept.mp3"
+    },
+    "well-known": {
+      "slug": "well_known",
+      "us": "audio/us/well_known.mp3",
+      "uk": "audio/uk/well_known.mp3"
+    },
+    "west": {
+      "slug": "west",
+      "us": "audio/us/west.mp3",
+      "uk": "audio/uk/west.mp3"
+    },
+    "wet": {
+      "slug": "wet",
+      "us": "audio/us/wet.mp3",
+      "uk": "audio/uk/wet.mp3"
+    },
+    "what": {
+      "slug": "what",
+      "us": "audio/us/what.mp3",
+      "uk": "audio/uk/what.mp3"
+    },
+    "wheel": {
+      "slug": "wheel",
+      "us": "audio/us/wheel.mp3",
+      "uk": "audio/uk/wheel.mp3"
+    },
+    "when": {
+      "slug": "when",
+      "us": "audio/us/when.mp3",
+      "uk": "audio/uk/when.mp3"
+    },
+    "where": {
+      "slug": "where",
+      "us": "audio/us/where.mp3",
+      "uk": "audio/uk/where.mp3"
+    },
+    "which": {
+      "slug": "which",
+      "us": "audio/us/which.mp3",
+      "uk": "audio/uk/which.mp3"
+    },
+    "white": {
+      "slug": "white",
+      "us": "audio/us/white.mp3",
+      "uk": "audio/uk/white.mp3"
+    },
+    "who": {
+      "slug": "who",
+      "us": "audio/us/who.mp3",
+      "uk": "audio/uk/who.mp3"
+    },
+    "whose": {
+      "slug": "whose",
+      "us": "audio/us/whose.mp3",
+      "uk": "audio/uk/whose.mp3"
+    },
+    "why": {
+      "slug": "why",
+      "us": "audio/us/why.mp3",
+      "uk": "audio/uk/why.mp3"
+    },
+    "will": {
+      "slug": "will",
+      "us": "audio/us/will.mp3",
+      "uk": "audio/uk/will.mp3"
+    },
+    "win": {
+      "slug": "win",
+      "us": "audio/us/win.mp3",
+      "uk": "audio/uk/win.mp3"
+    },
+    "wind": {
+      "slug": "wind",
+      "us": "audio/us/wind.mp3",
+      "uk": "audio/uk/wind.mp3"
+    },
+    "window": {
+      "slug": "window",
+      "us": "audio/us/window.mp3",
+      "uk": "audio/uk/window.mp3"
+    },
+    "windy": {
+      "slug": "windy",
+      "us": "audio/us/windy.mp3",
+      "uk": "audio/uk/windy.mp3"
+    },
+    "wing": {
+      "slug": "wing",
+      "us": "audio/us/wing.mp3",
+      "uk": "audio/uk/wing.mp3"
+    },
+    "winner": {
+      "slug": "winner",
+      "us": "audio/us/winner.mp3",
+      "uk": "audio/uk/winner.mp3"
+    },
+    "winter": {
+      "slug": "winter",
+      "us": "audio/us/winter.mp3",
+      "uk": "audio/uk/winter.mp3"
+    },
+    "wish": {
+      "slug": "wish",
+      "us": "audio/us/wish.mp3",
+      "uk": "audio/uk/wish.mp3"
+    },
+    "with": {
+      "slug": "with",
+      "us": "audio/us/with.mp3",
+      "uk": "audio/uk/with.mp3"
+    },
+    "without": {
+      "slug": "without",
+      "us": "audio/us/without.mp3",
+      "uk": "audio/uk/without.mp3"
+    },
+    "woman": {
+      "slug": "woman",
+      "us": "audio/us/woman.mp3",
+      "uk": "audio/uk/woman.mp3"
+    },
+    "wonder": {
+      "slug": "wonder",
+      "us": "audio/us/wonder.mp3",
+      "uk": "audio/uk/wonder.mp3"
+    },
+    "wonderful": {
+      "slug": "wonderful",
+      "us": "audio/us/wonderful.mp3",
+      "uk": "audio/uk/wonderful.mp3"
+    },
+    "wood": {
+      "slug": "wood",
+      "us": "audio/us/wood.mp3",
+      "uk": "audio/uk/wood.mp3"
+    },
+    "wooden": {
+      "slug": "wooden",
+      "us": "audio/us/wooden.mp3",
+      "uk": "audio/uk/wooden.mp3"
+    },
+    "word": {
+      "slug": "word",
+      "us": "audio/us/word.mp3",
+      "uk": "audio/uk/word.mp3"
+    },
+    "work": {
+      "slug": "work",
+      "us": "audio/us/work.mp3",
+      "uk": "audio/uk/work.mp3"
+    },
+    "worker": {
+      "slug": "worker",
+      "us": "audio/us/worker.mp3",
+      "uk": "audio/uk/worker.mp3"
+    },
+    "world": {
+      "slug": "world",
+      "us": "audio/us/world.mp3",
+      "uk": "audio/uk/world.mp3"
+    },
+    "worried": {
+      "slug": "worried",
+      "us": "audio/us/worried.mp3",
+      "uk": "audio/uk/worried.mp3"
+    },
+    "worry": {
+      "slug": "worry",
+      "us": "audio/us/worry.mp3",
+      "uk": "audio/uk/worry.mp3"
+    },
+    "worth": {
+      "slug": "worth",
+      "us": "audio/us/worth.mp3",
+      "uk": "audio/uk/worth.mp3"
+    },
+    "would": {
+      "slug": "would",
+      "us": "audio/us/would.mp3",
+      "uk": "audio/uk/would.mp3"
+    },
+    "write": {
+      "slug": "write",
+      "us": "audio/us/write.mp3",
+      "uk": "audio/uk/write.mp3"
+    },
+    "writer": {
+      "slug": "writer",
+      "us": "audio/us/writer.mp3",
+      "uk": "audio/uk/writer.mp3"
+    },
+    "wrong": {
+      "slug": "wrong",
+      "us": "audio/us/wrong.mp3",
+      "uk": "audio/uk/wrong.mp3"
+    },
+    "year": {
+      "slug": "year",
+      "us": "audio/us/year.mp3",
+      "uk": "audio/uk/year.mp3"
+    },
+    "yellow": {
+      "slug": "yellow",
+      "us": "audio/us/yellow.mp3",
+      "uk": "audio/uk/yellow.mp3"
+    },
+    "yes": {
+      "slug": "yes",
+      "us": "audio/us/yes.mp3",
+      "uk": "audio/uk/yes.mp3"
+    },
+    "yesterday": {
+      "slug": "yesterday",
+      "us": "audio/us/yesterday.mp3",
+      "uk": "audio/uk/yesterday.mp3"
+    },
+    "you": {
+      "slug": "you",
+      "us": "audio/us/you.mp3",
+      "uk": "audio/uk/you.mp3"
+    },
+    "young": {
+      "slug": "young",
+      "us": "audio/us/young.mp3",
+      "uk": "audio/uk/young.mp3"
+    },
+    "your": {
+      "slug": "your",
+      "us": "audio/us/your.mp3",
+      "uk": "audio/uk/your.mp3"
+    },
+    "zodiac": {
+      "slug": "zodiac",
+      "us": "audio/us/zodiac.mp3",
+      "uk": "audio/uk/zodiac.mp3"
+    },
+    "zoo": {
+      "slug": "zoo",
+      "us": "audio/us/zoo.mp3",
+      "uk": "audio/uk/zoo.mp3"
+    },
+    "Africa": {
+      "slug": "africa",
+      "us": "audio/us/africa.mp3",
+      "uk": "audio/uk/africa.mp3"
+    },
+    "Argentina": {
+      "slug": "argentina",
+      "us": "audio/us/argentina.mp3",
+      "uk": "audio/uk/argentina.mp3"
+    },
+    "Australia": {
+      "slug": "australia",
+      "us": "audio/us/australia.mp3",
+      "uk": "audio/uk/australia.mp3"
+    },
+    "Brazil": {
+      "slug": "brazil",
+      "us": "audio/us/brazil.mp3",
+      "uk": "audio/uk/brazil.mp3"
+    },
+    "England": {
+      "slug": "england",
+      "us": "audio/us/england.mp3",
+      "uk": "audio/uk/england.mp3"
+    },
+    "Florida": {
+      "slug": "florida",
+      "us": "audio/us/florida.mp3",
+      "uk": "audio/uk/florida.mp3"
+    },
+    "Glasgow": {
+      "slug": "glasgow",
+      "us": "audio/us/glasgow.mp3",
+      "uk": "audio/uk/glasgow.mp3"
+    },
+    "Guinness Book of World Records": {
+      "slug": "guinness_book_of_world_records",
+      "us": "audio/us/guinness_book_of_world_records.mp3",
+      "uk": "audio/uk/guinness_book_of_world_records.mp3"
+    },
+    "ICT": {
+      "slug": "ict",
+      "us": "audio/us/ict.mp3",
+      "uk": "audio/uk/ict.mp3"
+    },
+    "Italian": {
+      "slug": "italian",
+      "us": "audio/us/italian.mp3",
+      "uk": "audio/uk/italian.mp3"
+    },
+    "Kenya": {
+      "slug": "kenya",
+      "us": "audio/us/kenya.mp3",
+      "uk": "audio/uk/kenya.mp3"
+    },
+    "Malawi": {
+      "slug": "malawi",
+      "us": "audio/us/malawi.mp3",
+      "uk": "audio/uk/malawi.mp3"
+    },
+    "Ohio": {
+      "slug": "ohio",
+      "us": "audio/us/ohio.mp3",
+      "uk": "audio/uk/ohio.mp3"
+    },
+    "Olympic": {
+      "slug": "olympic",
+      "us": "audio/us/olympic.mp3",
+      "uk": "audio/uk/olympic.mp3"
+    },
+    "Poland": {
+      "slug": "poland",
+      "us": "audio/us/poland.mp3",
+      "uk": "audio/uk/poland.mp3"
+    },
+    "Scotland": {
+      "slug": "scotland",
+      "us": "audio/us/scotland.mp3",
+      "uk": "audio/uk/scotland.mp3"
+    },
+    "Traditional Chinese Medicine": {
+      "slug": "traditional_chinese_medicine",
+      "us": "audio/us/traditional_chinese_medicine.mp3",
+      "uk": "audio/uk/traditional_chinese_medicine.mp3"
+    },
+    "USA": {
+      "slug": "usa",
+      "us": "audio/us/usa.mp3",
+      "uk": "audio/uk/usa.mp3"
+    },
+    "active": {
+      "slug": "active",
+      "us": "audio/us/active.mp3",
+      "uk": "audio/uk/active.mp3"
+    },
+    "activity": {
+      "slug": "activity",
+      "us": "audio/us/activity.mp3",
+      "uk": "audio/uk/activity.mp3"
+    },
+    "after-school": {
+      "slug": "after_school",
+      "us": "audio/us/after_school.mp3",
+      "uk": "audio/uk/after_school.mp3"
+    },
+    "all kinds of": {
+      "slug": "all_kinds_of",
+      "us": "audio/us/all_kinds_of.mp3",
+      "uk": "audio/uk/all_kinds_of.mp3"
+    },
+    "all over": {
+      "slug": "all_over",
+      "us": "audio/us/all_over.mp3",
+      "uk": "audio/uk/all_over.mp3"
+    },
+    "along": {
+      "slug": "along",
+      "us": "audio/us/along.mp3",
+      "uk": "audio/uk/along.mp3"
+    },
+    "application": {
+      "slug": "application",
+      "us": "audio/us/application.mp3",
+      "uk": "audio/uk/application.mp3"
+    },
+    "apply": {
+      "slug": "apply",
+      "us": "audio/us/apply.mp3",
+      "uk": "audio/uk/apply.mp3"
+    },
+    "artist": {
+      "slug": "artist",
+      "us": "audio/us/artist.mp3",
+      "uk": "audio/uk/artist.mp3"
+    },
+    "as": {
+      "slug": "as",
+      "us": "audio/us/as.mp3",
+      "uk": "audio/uk/as.mp3"
+    },
+    "bathroom": {
+      "slug": "bathroom",
+      "us": "audio/us/bathroom.mp3",
+      "uk": "audio/uk/bathroom.mp3"
+    },
+    "be crazy about": {
+      "slug": "be_crazy_about",
+      "us": "audio/us/be_crazy_about.mp3",
+      "uk": "audio/uk/be_crazy_about.mp3"
+    },
+    "be interested in": {
+      "slug": "be_interested_in",
+      "us": "audio/us/be_interested_in.mp3",
+      "uk": "audio/uk/be_interested_in.mp3"
+    },
+    "bedroom": {
+      "slug": "bedroom",
+      "us": "audio/us/bedroom.mp3",
+      "uk": "audio/uk/bedroom.mp3"
+    },
+    "biology": {
+      "slug": "biology",
+      "us": "audio/us/biology.mp3",
+      "uk": "audio/uk/biology.mp3"
+    },
+    "biscuit": {
+      "slug": "biscuit",
+      "us": "audio/us/biscuit.mp3",
+      "uk": "audio/uk/biscuit.mp3"
+    },
+    "block": {
+      "slug": "block",
+      "us": "audio/us/block.mp3",
+      "uk": "audio/uk/block.mp3"
+    },
+    "blog": {
+      "slug": "blog",
+      "us": "audio/us/blog.mp3",
+      "uk": "audio/uk/blog.mp3"
+    },
+    "bookcase": {
+      "slug": "bookcase",
+      "us": "audio/us/bookcase.mp3",
+      "uk": "audio/uk/bookcase.mp3"
+    },
+    "bookshelf": {
+      "slug": "bookshelf",
+      "us": "audio/us/bookshelf.mp3",
+      "uk": "audio/uk/bookshelf.mp3"
+    },
+    "bookshop": {
+      "slug": "bookshop",
+      "us": "audio/us/bookshop.mp3",
+      "uk": "audio/uk/bookshop.mp3"
+    },
+    "both": {
+      "slug": "both",
+      "us": "audio/us/both.mp3",
+      "uk": "audio/uk/both.mp3"
+    },
+    "bottle": {
+      "slug": "bottle",
+      "us": "audio/us/bottle.mp3",
+      "uk": "audio/uk/bottle.mp3"
+    },
+    "burn": {
+      "slug": "burn",
+      "us": "audio/us/burn.mp3",
+      "uk": "audio/uk/burn.mp3"
+    },
+    "caring": {
+      "slug": "caring",
+      "us": "audio/us/caring.mp3",
+      "uk": "audio/uk/caring.mp3"
+    },
+    "case": {
+      "slug": "case",
+      "us": "audio/us/case.mp3",
+      "uk": "audio/uk/case.mp3"
+    },
+    "central": {
+      "slug": "central",
+      "us": "audio/us/central.mp3",
+      "uk": "audio/uk/central.mp3"
+    },
+    "chat": {
+      "slug": "chat",
+      "us": "audio/us/chat.mp3",
+      "uk": "audio/uk/chat.mp3"
+    },
+    "chemistry": {
+      "slug": "chemistry",
+      "us": "audio/us/chemistry.mp3",
+      "uk": "audio/uk/chemistry.mp3"
+    },
+    "classmate": {
+      "slug": "classmate",
+      "us": "audio/us/classmate.mp3",
+      "uk": "audio/uk/classmate.mp3"
+    },
+    "cleaning": {
+      "slug": "cleaning",
+      "us": "audio/us/cleaning.mp3",
+      "uk": "audio/uk/cleaning.mp3"
+    },
+    "consider": {
+      "slug": "consider",
+      "us": "audio/us/consider.mp3",
+      "uk": "audio/uk/consider.mp3"
+    },
+    "cooker": {
+      "slug": "cooker",
+      "us": "audio/us/cooker.mp3",
+      "uk": "audio/uk/cooker.mp3"
+    },
+    "country": {
+      "slug": "country",
+      "us": "audio/us/country.mp3",
+      "uk": "audio/uk/country.mp3"
+    },
+    "crazy": {
+      "slug": "crazy",
+      "us": "audio/us/crazy.mp3",
+      "uk": "audio/uk/crazy.mp3"
+    },
+    "cream": {
+      "slug": "cream",
+      "us": "audio/us/cream.mp3",
+      "uk": "audio/uk/cream.mp3"
+    },
+    "creative": {
+      "slug": "creative",
+      "us": "audio/us/creative.mp3",
+      "uk": "audio/uk/creative.mp3"
+    },
+    "curious": {
+      "slug": "curious",
+      "us": "audio/us/curious.mp3",
+      "uk": "audio/uk/curious.mp3"
+    },
+    "daughter": {
+      "slug": "daughter",
+      "us": "audio/us/daughter.mp3",
+      "uk": "audio/uk/daughter.mp3"
+    },
+    "describe": {
+      "slug": "describe",
+      "us": "audio/us/describe.mp3",
+      "uk": "audio/uk/describe.mp3"
+    },
+    "dictionary": {
+      "slug": "dictionary",
+      "us": "audio/us/dictionary.mp3",
+      "uk": "audio/uk/dictionary.mp3"
+    },
+    "dining": {
+      "slug": "dining",
+      "us": "audio/us/dining.mp3",
+      "uk": "audio/uk/dining.mp3"
+    },
+    "dining hall": {
+      "slug": "dining_hall",
+      "us": "audio/us/dining_hall.mp3",
+      "uk": "audio/uk/dining_hall.mp3"
+    },
+    "disability": {
+      "slug": "disability",
+      "us": "audio/us/disability.mp3",
+      "uk": "audio/uk/disability.mp3"
+    },
+    "do the cleaning": {
+      "slug": "do_the_cleaning",
+      "us": "audio/us/do_the_cleaning.mp3",
+      "uk": "audio/uk/do_the_cleaning.mp3"
+    },
+    "drama": {
+      "slug": "drama",
+      "us": "audio/us/drama.mp3",
+      "uk": "audio/uk/drama.mp3"
+    },
+    "dream": {
+      "slug": "dream",
+      "us": "audio/us/dream.mp3",
+      "uk": "audio/uk/dream.mp3"
+    },
+    "dumpling": {
+      "slug": "dumpling",
+      "us": "audio/us/dumpling.mp3",
+      "uk": "audio/uk/dumpling.mp3"
+    },
+    "e-pal": {
+      "slug": "e_pal",
+      "us": "audio/us/e_pal.mp3",
+      "uk": "audio/uk/e_pal.mp3"
+    },
+    "each other": {
+      "slug": "each_other",
+      "us": "audio/us/each_other.mp3",
+      "uk": "audio/uk/each_other.mp3"
+    },
+    "easily": {
+      "slug": "easily",
+      "us": "audio/us/easily.mp3",
+      "uk": "audio/uk/easily.mp3"
+    },
+    "effort": {
+      "slug": "effort",
+      "us": "audio/us/effort.mp3",
+      "uk": "audio/uk/effort.mp3"
+    },
+    "either": {
+      "slug": "either",
+      "us": "audio/us/either.mp3",
+      "uk": "audio/uk/either.mp3"
+    },
+    "energetic": {
+      "slug": "energetic",
+      "us": "audio/us/energetic.mp3",
+      "uk": "audio/uk/energetic.mp3"
+    },
+    "engineer": {
+      "slug": "engineer",
+      "us": "audio/us/engineer.mp3",
+      "uk": "audio/uk/engineer.mp3"
+    },
+    "equipment": {
+      "slug": "equipment",
+      "us": "audio/us/equipment.mp3",
+      "uk": "audio/uk/equipment.mp3"
+    },
+    "especially": {
+      "slug": "especially",
+      "us": "audio/us/especially.mp3",
+      "uk": "audio/uk/especially.mp3"
+    },
+    "every day": {
+      "slug": "every_day",
+      "us": "audio/us/every_day.mp3",
+      "uk": "audio/uk/every_day.mp3"
+    },
+    "excuse": {
+      "slug": "excuse",
+      "us": "audio/us/excuse.mp3",
+      "uk": "audio/uk/excuse.mp3"
+    },
+    "fantastic": {
+      "slug": "fantastic",
+      "us": "audio/us/fantastic.mp3",
+      "uk": "audio/uk/fantastic.mp3"
+    },
+    "festival": {
+      "slug": "festival",
+      "us": "audio/us/festival.mp3",
+      "uk": "audio/uk/festival.mp3"
+    },
+    "field": {
+      "slug": "field",
+      "us": "audio/us/field.mp3",
+      "uk": "audio/uk/field.mp3"
+    },
+    "flat": {
+      "slug": "flat",
+      "us": "audio/us/flat.mp3",
+      "uk": "audio/uk/flat.mp3"
+    },
+    "forward": {
+      "slug": "forward",
+      "us": "audio/us/forward.mp3",
+      "uk": "audio/uk/forward.mp3"
+    },
+    "fresh": {
+      "slug": "fresh",
+      "us": "audio/us/fresh.mp3",
+      "uk": "audio/uk/fresh.mp3"
+    },
+    "fridge": {
+      "slug": "fridge",
+      "us": "audio/us/fridge.mp3",
+      "uk": "audio/uk/fridge.mp3"
+    },
+    "furniture": {
+      "slug": "furniture",
+      "us": "audio/us/furniture.mp3",
+      "uk": "audio/uk/furniture.mp3"
+    },
+    "geography": {
+      "slug": "geography",
+      "us": "audio/us/geography.mp3",
+      "uk": "audio/uk/geography.mp3"
+    },
+    "grade": {
+      "slug": "grade",
+      "us": "audio/us/grade.mp3",
+      "uk": "audio/uk/grade.mp3"
+    },
+    "grandparent": {
+      "slug": "grandparent",
+      "us": "audio/us/grandparent.mp3",
+      "uk": "audio/uk/grandparent.mp3"
+    },
+    "guitar": {
+      "slug": "guitar",
+      "us": "audio/us/guitar.mp3",
+      "uk": "audio/uk/guitar.mp3"
+    },
+    "gym": {
+      "slug": "gym",
+      "us": "audio/us/gym.mp3",
+      "uk": "audio/uk/gym.mp3"
+    },
+    "gymnastics": {
+      "slug": "gymnastics",
+      "us": "audio/us/gymnastics.mp3",
+      "uk": "audio/uk/gymnastics.mp3"
+    },
+    "hall": {
+      "slug": "hall",
+      "us": "audio/us/hall.mp3",
+      "uk": "audio/uk/hall.mp3"
+    },
+    "handsome": {
+      "slug": "handsome",
+      "us": "audio/us/handsome.mp3",
+      "uk": "audio/uk/handsome.mp3"
+    },
+    "have a good time": {
+      "slug": "have_a_good_time",
+      "us": "audio/us/have_a_good_time.mp3",
+      "uk": "audio/uk/have_a_good_time.mp3"
+    },
+    "head teacher": {
+      "slug": "head_teacher",
+      "us": "audio/us/head_teacher.mp3",
+      "uk": "audio/uk/head_teacher.mp3"
+    },
+    "hers": {
+      "slug": "hers",
+      "us": "audio/us/hers.mp3",
+      "uk": "audio/uk/hers.mp3"
+    },
+    "himself": {
+      "slug": "himself",
+      "us": "audio/us/himself.mp3",
+      "uk": "audio/uk/himself.mp3"
+    },
+    "hope": {
+      "slug": "hope",
+      "us": "audio/us/hope.mp3",
+      "uk": "audio/uk/hope.mp3"
+    },
+    "housework": {
+      "slug": "housework",
+      "us": "audio/us/housework.mp3",
+      "uk": "audio/uk/housework.mp3"
+    },
+    "how many": {
+      "slug": "how_many",
+      "us": "audio/us/how_many.mp3",
+      "uk": "audio/uk/how_many.mp3"
+    },
+    "husband": {
+      "slug": "husband",
+      "us": "audio/us/husband.mp3",
+      "uk": "audio/uk/husband.mp3"
+    },
+    "ice-skate": {
+      "slug": "ice_skate",
+      "us": "audio/us/ice_skate.mp3",
+      "uk": "audio/uk/ice_skate.mp3"
+    },
+    "information": {
+      "slug": "information",
+      "us": "audio/us/information.mp3",
+      "uk": "audio/uk/information.mp3"
+    },
+    "inside": {
+      "slug": "inside",
+      "us": "audio/us/inside.mp3",
+      "uk": "audio/uk/inside.mp3"
+    },
+    "instrument": {
+      "slug": "instrument",
+      "us": "audio/us/instrument.mp3",
+      "uk": "audio/uk/instrument.mp3"
+    },
+    "interested": {
+      "slug": "interested",
+      "us": "audio/us/interested.mp3",
+      "uk": "audio/uk/interested.mp3"
+    },
+    "introduce": {
+      "slug": "introduce",
+      "us": "audio/us/introduce.mp3",
+      "uk": "audio/uk/introduce.mp3"
+    },
+    "key": {
+      "slug": "key",
+      "us": "audio/us/key.mp3",
+      "uk": "audio/uk/key.mp3"
+    },
+    "lab": {
+      "slug": "lab",
+      "us": "audio/us/lab.mp3",
+      "uk": "audio/uk/lab.mp3"
+    },
+    "language": {
+      "slug": "language",
+      "us": "audio/us/language.mp3",
+      "uk": "audio/uk/language.mp3"
+    },
+    "look forward to": {
+      "slug": "look_forward_to",
+      "us": "audio/us/look_forward_to.mp3",
+      "uk": "audio/uk/look_forward_to.mp3"
+    },
+    "lots of": {
+      "slug": "lots_of",
+      "us": "audio/us/lots_of.mp3",
+      "uk": "audio/uk/lots_of.mp3"
+    },
+    "luckily": {
+      "slug": "luckily",
+      "us": "audio/us/luckily.mp3",
+      "uk": "audio/uk/luckily.mp3"
+    },
+    "mall": {
+      "slug": "mall",
+      "us": "audio/us/mall.mp3",
+      "uk": "audio/uk/mall.mp3"
+    },
+    "manage": {
+      "slug": "manage",
+      "us": "audio/us/manage.mp3",
+      "uk": "audio/uk/manage.mp3"
+    },
+    "member": {
+      "slug": "member",
+      "us": "audio/us/member.mp3",
+      "uk": "audio/uk/member.mp3"
+    },
+    "messy": {
+      "slug": "messy",
+      "us": "audio/us/messy.mp3",
+      "uk": "audio/uk/messy.mp3"
+    },
+    "mine": {
+      "slug": "mine",
+      "us": "audio/us/mine.mp3",
+      "uk": "audio/uk/mine.mp3"
+    },
+    "more": {
+      "slug": "more",
+      "us": "audio/us/more.mp3",
+      "uk": "audio/uk/more.mp3"
+    },
+    "neighbourhood": {
+      "slug": "neighbourhood",
+      "us": "audio/us/neighbourhood.mp3",
+      "uk": "audio/uk/neighbourhood.mp3"
+    },
+    "noisy": {
+      "slug": "noisy",
+      "us": "audio/us/noisy.mp3",
+      "uk": "audio/uk/noisy.mp3"
+    },
+    "noon": {
+      "slug": "noon",
+      "us": "audio/us/noon.mp3",
+      "uk": "audio/uk/noon.mp3"
+    },
+    "notebook": {
+      "slug": "notebook",
+      "us": "audio/us/notebook.mp3",
+      "uk": "audio/uk/notebook.mp3"
+    },
+    "number": {
+      "slug": "number",
+      "us": "audio/us/number.mp3",
+      "uk": "audio/uk/number.mp3"
+    },
+    "of course": {
+      "slug": "of_course",
+      "us": "audio/us/of_course.mp3",
+      "uk": "audio/uk/of_course.mp3"
+    },
+    "office": {
+      "slug": "office",
+      "us": "audio/us/office.mp3",
+      "uk": "audio/uk/office.mp3"
+    },
+    "on one's own": {
+      "slug": "on_one_s_own",
+      "us": "audio/us/on_one_s_own.mp3",
+      "uk": "audio/uk/on_one_s_own.mp3"
+    },
+    "onto": {
+      "slug": "onto",
+      "us": "audio/us/onto.mp3",
+      "uk": "audio/uk/onto.mp3"
+    },
+    "opposite": {
+      "slug": "opposite",
+      "us": "audio/us/opposite.mp3",
+      "uk": "audio/uk/opposite.mp3"
+    },
+    "ours": {
+      "slug": "ours",
+      "us": "audio/us/ours.mp3",
+      "uk": "audio/uk/ours.mp3"
+    },
+    "outside": {
+      "slug": "outside",
+      "us": "audio/us/outside.mp3",
+      "uk": "audio/uk/outside.mp3"
+    },
+    "over there": {
+      "slug": "over_there",
+      "us": "audio/us/over_there.mp3",
+      "uk": "audio/uk/over_there.mp3"
+    },
+    "patient": {
+      "slug": "patient",
+      "us": "audio/us/patient.mp3",
+      "uk": "audio/uk/patient.mp3"
+    },
+    "pencil case": {
+      "slug": "pencil_case",
+      "us": "audio/us/pencil_case.mp3",
+      "uk": "audio/uk/pencil_case.mp3"
+    },
+    "personality": {
+      "slug": "personality",
+      "us": "audio/us/personality.mp3",
+      "uk": "audio/uk/personality.mp3"
+    },
+    "physics": {
+      "slug": "physics",
+      "us": "audio/us/physics.mp3",
+      "uk": "audio/uk/physics.mp3"
+    },
+    "play chess": {
+      "slug": "play_chess",
+      "us": "audio/us/play_chess.mp3",
+      "uk": "audio/uk/play_chess.mp3"
+    },
+    "playing field": {
+      "slug": "playing_field",
+      "us": "audio/us/playing_field.mp3",
+      "uk": "audio/uk/playing_field.mp3"
+    },
+    "pleased": {
+      "slug": "pleased",
+      "us": "audio/us/pleased.mp3",
+      "uk": "audio/uk/pleased.mp3"
+    },
+    "police station": {
+      "slug": "police_station",
+      "us": "audio/us/police_station.mp3",
+      "uk": "audio/uk/police_station.mp3"
+    },
+    "policeman": {
+      "slug": "policeman",
+      "us": "audio/us/policeman.mp3",
+      "uk": "audio/uk/policeman.mp3"
+    },
+    "post": {
+      "slug": "post",
+      "us": "audio/us/post.mp3",
+      "uk": "audio/uk/post.mp3"
+    },
+    "post office": {
+      "slug": "post_office",
+      "us": "audio/us/post_office.mp3",
+      "uk": "audio/uk/post_office.mp3"
+    },
+    "practise": {
+      "slug": "practise",
+      "us": "audio/us/practise.mp3",
+      "uk": "audio/uk/practise.mp3"
+    },
+    "preparation": {
+      "slug": "preparation",
+      "us": "audio/us/preparation.mp3",
+      "uk": "audio/uk/preparation.mp3"
+    },
+    "prepare": {
+      "slug": "prepare",
+      "us": "audio/us/prepare.mp3",
+      "uk": "audio/uk/prepare.mp3"
+    },
+    "pretty": {
+      "slug": "pretty",
+      "us": "audio/us/pretty.mp3",
+      "uk": "audio/uk/pretty.mp3"
+    },
+    "quite": {
+      "slug": "quite",
+      "us": "audio/us/quite.mp3",
+      "uk": "audio/uk/quite.mp3"
+    },
+    "ready": {
+      "slug": "ready",
+      "us": "audio/us/ready.mp3",
+      "uk": "audio/uk/ready.mp3"
+    },
+    "record": {
+      "slug": "record",
+      "us": "audio/us/record.mp3",
+      "uk": "audio/uk/record.mp3"
+    },
+    "relaxed": {
+      "slug": "relaxed",
+      "us": "audio/us/relaxed.mp3",
+      "uk": "audio/uk/relaxed.mp3"
+    },
+    "road": {
+      "slug": "road",
+      "us": "audio/us/road.mp3",
+      "uk": "audio/uk/road.mp3"
+    },
+    "same": {
+      "slug": "same",
+      "us": "audio/us/same.mp3",
+      "uk": "audio/uk/same.mp3"
+    },
+    "shower": {
+      "slug": "shower",
+      "us": "audio/us/shower.mp3",
+      "uk": "audio/uk/shower.mp3"
+    },
+    "ski": {
+      "slug": "ski",
+      "us": "audio/us/ski.mp3",
+      "uk": "audio/uk/ski.mp3"
+    },
+    "skill": {
+      "slug": "skill",
+      "us": "audio/us/skill.mp3",
+      "uk": "audio/uk/skill.mp3"
+    },
+    "snack": {
+      "slug": "snack",
+      "us": "audio/us/snack.mp3",
+      "uk": "audio/uk/snack.mp3"
+    },
+    "sofa": {
+      "slug": "sofa",
+      "us": "audio/us/sofa.mp3",
+      "uk": "audio/uk/sofa.mp3"
+    },
+    "son": {
+      "slug": "son",
+      "us": "audio/us/son.mp3",
+      "uk": "audio/uk/son.mp3"
+    },
+    "songwriter": {
+      "slug": "songwriter",
+      "us": "audio/us/songwriter.mp3",
+      "uk": "audio/uk/songwriter.mp3"
+    },
+    "spend": {
+      "slug": "spend",
+      "us": "audio/us/spend.mp3",
+      "uk": "audio/uk/spend.mp3"
+    },
+    "still": {
+      "slug": "still",
+      "us": "audio/us/still.mp3",
+      "uk": "audio/uk/still.mp3"
+    },
+    "sweet": {
+      "slug": "sweet",
+      "us": "audio/us/sweet.mp3",
+      "uk": "audio/uk/sweet.mp3"
+    },
+    "swimmer": {
+      "slug": "swimmer",
+      "us": "audio/us/swimmer.mp3",
+      "uk": "audio/uk/swimmer.mp3"
+    },
+    "talent": {
+      "slug": "talent",
+      "us": "audio/us/talent.mp3",
+      "uk": "audio/uk/talent.mp3"
+    },
+    "tape": {
+      "slug": "tape",
+      "us": "audio/us/tape.mp3",
+      "uk": "audio/uk/tape.mp3"
+    },
+    "teach": {
+      "slug": "teach",
+      "us": "audio/us/teach.mp3",
+      "uk": "audio/uk/teach.mp3"
+    },
+    "teamwork": {
+      "slug": "teamwork",
+      "us": "audio/us/teamwork.mp3",
+      "uk": "audio/uk/teamwork.mp3"
+    },
+    "textbook": {
+      "slug": "textbook",
+      "us": "audio/us/textbook.mp3",
+      "uk": "audio/uk/textbook.mp3"
+    },
+    "the Olympic Games": {
+      "slug": "the_olympic_games",
+      "us": "audio/us/the_olympic_games.mp3",
+      "uk": "audio/uk/the_olympic_games.mp3"
+    },
+    "theirs": {
+      "slug": "theirs",
+      "us": "audio/us/theirs.mp3",
+      "uk": "audio/uk/theirs.mp3"
+    },
+    "trait": {
+      "slug": "trait",
+      "us": "audio/us/trait.mp3",
+      "uk": "audio/uk/trait.mp3"
+    },
+    "twin": {
+      "slug": "twin",
+      "us": "audio/us/twin.mp3",
+      "uk": "audio/uk/twin.mp3"
+    },
+    "type": {
+      "slug": "type",
+      "us": "audio/us/type.mp3",
+      "uk": "audio/uk/type.mp3"
+    },
+    "until": {
+      "slug": "until",
+      "us": "audio/us/until.mp3",
+      "uk": "audio/uk/until.mp3"
+    },
+    "violin": {
+      "slug": "violin",
+      "us": "audio/us/violin.mp3",
+      "uk": "audio/uk/violin.mp3"
+    },
+    "voice": {
+      "slug": "voice",
+      "us": "audio/us/voice.mp3",
+      "uk": "audio/uk/voice.mp3"
+    },
+    "volunteer": {
+      "slug": "volunteer",
+      "us": "audio/us/volunteer.mp3",
+      "uk": "audio/uk/volunteer.mp3"
+    },
+    "washing machine": {
+      "slug": "washing_machine",
+      "us": "audio/us/washing_machine.mp3",
+      "uk": "audio/uk/washing_machine.mp3"
+    },
+    "weekday": {
+      "slug": "weekday",
+      "us": "audio/us/weekday.mp3",
+      "uk": "audio/uk/weekday.mp3"
+    },
+    "wife": {
+      "slug": "wife",
+      "us": "audio/us/wife.mp3",
+      "uk": "audio/uk/wife.mp3"
+    },
+    "yard": {
+      "slug": "yard",
+      "us": "audio/us/yard.mp3",
+      "uk": "audio/uk/yard.mp3"
+    },
+    "yours": {
+      "slug": "yours",
+      "us": "audio/us/yours.mp3",
+      "uk": "audio/uk/yours.mp3"
+    }
+  }
+}

@@ -1,0 +1,1985 @@
+{
+  "schema_version": "1.0",
+  "kind": "word_forms",
+  "generated": "2026-11-29",
+  "note": "小学高频词形变化，答案为人工整理，干扰项为规则拼错式/过度规则化式",
+  "count": 164,
+  "kinds": [
+    "plural",
+    "third",
+    "past",
+    "ing",
+    "comparative",
+    "superlative"
+  ],
+  "entries": [
+    {
+      "word": "child",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "child 的复数是？",
+      "answer": "children",
+      "distractors": [
+        "childs",
+        "childrens",
+        "childes"
+      ]
+    },
+    {
+      "word": "man",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "man 的复数是？",
+      "answer": "men",
+      "distractors": [
+        "mans",
+        "mens",
+        "manes"
+      ]
+    },
+    {
+      "word": "woman",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "woman 的复数是？",
+      "answer": "women",
+      "distractors": [
+        "womans",
+        "womens",
+        "womanes"
+      ]
+    },
+    {
+      "word": "foot",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "foot 的复数是？",
+      "answer": "feet",
+      "distractors": [
+        "foots",
+        "feets",
+        "footes"
+      ]
+    },
+    {
+      "word": "tooth",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "tooth 的复数是？",
+      "answer": "teeth",
+      "distractors": [
+        "tooths",
+        "teeths",
+        "toothes"
+      ]
+    },
+    {
+      "word": "mouse",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "mouse 的复数是？",
+      "answer": "mice",
+      "distractors": [
+        "mouses",
+        "mices",
+        "mousees"
+      ]
+    },
+    {
+      "word": "sheep",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "sheep 的复数是？",
+      "answer": "sheep",
+      "distractors": [
+        "sheeps",
+        "sheepes",
+        "sheepies"
+      ]
+    },
+    {
+      "word": "deer",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "deer 的复数是？",
+      "answer": "deer",
+      "distractors": [
+        "deers",
+        "deeres",
+        "deeries"
+      ]
+    },
+    {
+      "word": "fish",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "fish 的复数是？",
+      "answer": "fish",
+      "distractors": [
+        "fishes",
+        "fishs",
+        "fishies"
+      ]
+    },
+    {
+      "word": "person",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "person 的复数是？",
+      "answer": "people",
+      "distractors": [
+        "persons",
+        "peoples",
+        "persones"
+      ]
+    },
+    {
+      "word": "leaf",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "leaf 的复数是？",
+      "answer": "leaves",
+      "distractors": [
+        "leafs",
+        "leafes",
+        "leaf"
+      ]
+    },
+    {
+      "word": "knife",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "knife 的复数是？",
+      "answer": "knives",
+      "distractors": [
+        "knifes",
+        "knifees",
+        "knife"
+      ]
+    },
+    {
+      "word": "wife",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "wife 的复数是？",
+      "answer": "wives",
+      "distractors": [
+        "wifes",
+        "wifees",
+        "wife"
+      ]
+    },
+    {
+      "word": "half",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "half 的复数是？",
+      "answer": "halves",
+      "distractors": [
+        "halfs",
+        "halve",
+        "halfes"
+      ]
+    },
+    {
+      "word": "shelf",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "shelf 的复数是？",
+      "answer": "shelves",
+      "distractors": [
+        "shelfs",
+        "shelve",
+        "shelfes"
+      ]
+    },
+    {
+      "word": "potato",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "potato 的复数是？",
+      "answer": "potatoes",
+      "distractors": [
+        "potatos",
+        "potatoe",
+        "potato"
+      ]
+    },
+    {
+      "word": "tomato",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "tomato 的复数是？",
+      "answer": "tomatoes",
+      "distractors": [
+        "tomatos",
+        "tomatoe",
+        "tomato"
+      ]
+    },
+    {
+      "word": "photo",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "photo 的复数是？",
+      "answer": "photos",
+      "distractors": [
+        "photoes",
+        "photots",
+        "photo"
+      ]
+    },
+    {
+      "word": "piano",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "piano 的复数是？",
+      "answer": "pianos",
+      "distractors": [
+        "pianoes",
+        "pianoies",
+        "piano"
+      ]
+    },
+    {
+      "word": "box",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "box 的复数是？",
+      "answer": "boxes",
+      "distractors": [
+        "boxs",
+        "boxies",
+        "box"
+      ]
+    },
+    {
+      "word": "bus",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "bus 的复数是？",
+      "answer": "buses",
+      "distractors": [
+        "buss",
+        "busses",
+        "bus"
+      ]
+    },
+    {
+      "word": "glass",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "glass 的复数是？",
+      "answer": "glasses",
+      "distractors": [
+        "glasss",
+        "glassies",
+        "glass"
+      ]
+    },
+    {
+      "word": "watch",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "watch 的复数是？",
+      "answer": "watches",
+      "distractors": [
+        "watchs",
+        "watchies",
+        "watch"
+      ]
+    },
+    {
+      "word": "brush",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "brush 的复数是？",
+      "answer": "brushes",
+      "distractors": [
+        "brushs",
+        "brushies",
+        "brush"
+      ]
+    },
+    {
+      "word": "baby",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "baby 的复数是？",
+      "answer": "babies",
+      "distractors": [
+        "babys",
+        "babyes",
+        "baby"
+      ]
+    },
+    {
+      "word": "city",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "city 的复数是？",
+      "answer": "cities",
+      "distractors": [
+        "citys",
+        "cityes",
+        "city"
+      ]
+    },
+    {
+      "word": "story",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "story 的复数是？",
+      "answer": "stories",
+      "distractors": [
+        "storys",
+        "storyes",
+        "story"
+      ]
+    },
+    {
+      "word": "family",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "family 的复数是？",
+      "answer": "families",
+      "distractors": [
+        "familys",
+        "familyes",
+        "family"
+      ]
+    },
+    {
+      "word": "party",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "party 的复数是？",
+      "answer": "parties",
+      "distractors": [
+        "partys",
+        "partyies",
+        "partyes"
+      ]
+    },
+    {
+      "word": "day",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "day 的复数是？",
+      "answer": "days",
+      "distractors": [
+        "daies",
+        "dayes",
+        "day"
+      ]
+    },
+    {
+      "word": "boy",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "boy 的复数是？",
+      "answer": "boys",
+      "distractors": [
+        "boies",
+        "boyes",
+        "boy"
+      ]
+    },
+    {
+      "word": "key",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "key 的复数是？",
+      "answer": "keys",
+      "distractors": [
+        "keies",
+        "keyes",
+        "key"
+      ]
+    },
+    {
+      "word": "toy",
+      "kind": "plural",
+      "kind_label": "名词复数",
+      "prompt": "toy 的复数是？",
+      "answer": "toys",
+      "distractors": [
+        "toies",
+        "toyes",
+        "toy"
+      ]
+    },
+    {
+      "word": "have",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "have 的第三人称单数是？",
+      "answer": "has",
+      "distractors": [
+        "haves",
+        "havs",
+        "havees"
+      ]
+    },
+    {
+      "word": "do",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "do 的第三人称单数是？",
+      "answer": "does",
+      "distractors": [
+        "dos",
+        "doies",
+        "do"
+      ]
+    },
+    {
+      "word": "go",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "go 的第三人称单数是？",
+      "answer": "goes",
+      "distractors": [
+        "gos",
+        "goies",
+        "go"
+      ]
+    },
+    {
+      "word": "watch",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "watch 的第三人称单数是？",
+      "answer": "watches",
+      "distractors": [
+        "watchs",
+        "watchies",
+        "watch"
+      ]
+    },
+    {
+      "word": "study",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "study 的第三人称单数是？",
+      "answer": "studies",
+      "distractors": [
+        "studys",
+        "studyies",
+        "studyes"
+      ]
+    },
+    {
+      "word": "fly",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "fly 的第三人称单数是？",
+      "answer": "flies",
+      "distractors": [
+        "flys",
+        "flyes",
+        "fly"
+      ]
+    },
+    {
+      "word": "carry",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "carry 的第三人称单数是？",
+      "answer": "carries",
+      "distractors": [
+        "carrys",
+        "carryies",
+        "carryes"
+      ]
+    },
+    {
+      "word": "play",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "play 的第三人称单数是？",
+      "answer": "plays",
+      "distractors": [
+        "plaies",
+        "playes",
+        "play"
+      ]
+    },
+    {
+      "word": "say",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "say 的第三人称单数是？",
+      "answer": "says",
+      "distractors": [
+        "saies",
+        "sayes",
+        "say"
+      ]
+    },
+    {
+      "word": "wash",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "wash 的第三人称单数是？",
+      "answer": "washes",
+      "distractors": [
+        "washs",
+        "washies",
+        "wash"
+      ]
+    },
+    {
+      "word": "teach",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "teach 的第三人称单数是？",
+      "answer": "teaches",
+      "distractors": [
+        "teachs",
+        "teachies",
+        "teach"
+      ]
+    },
+    {
+      "word": "fix",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "fix 的第三人称单数是？",
+      "answer": "fixes",
+      "distractors": [
+        "fixs",
+        "fixies",
+        "fix"
+      ]
+    },
+    {
+      "word": "miss",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "miss 的第三人称单数是？",
+      "answer": "misses",
+      "distractors": [
+        "misss",
+        "missies",
+        "miss"
+      ]
+    },
+    {
+      "word": "hurry",
+      "kind": "third",
+      "kind_label": "第三人称单数",
+      "prompt": "hurry 的第三人称单数是？",
+      "answer": "hurries",
+      "distractors": [
+        "hurryes",
+        "hurryies",
+        "hurrys"
+      ]
+    },
+    {
+      "word": "be",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "be 的过去式是？",
+      "answer": "was",
+      "distractors": [
+        "is",
+        "been",
+        "beed"
+      ]
+    },
+    {
+      "word": "go",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "go 的过去式是？",
+      "answer": "went",
+      "distractors": [
+        "goed",
+        "gone",
+        "god"
+      ]
+    },
+    {
+      "word": "do",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "do 的过去式是？",
+      "answer": "did",
+      "distractors": [
+        "doed",
+        "done",
+        "dod"
+      ]
+    },
+    {
+      "word": "have",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "have 的过去式是？",
+      "answer": "had",
+      "distractors": [
+        "haved",
+        "haves",
+        "haveed"
+      ]
+    },
+    {
+      "word": "eat",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "eat 的过去式是？",
+      "answer": "ate",
+      "distractors": [
+        "eated",
+        "eaten",
+        "eatd"
+      ]
+    },
+    {
+      "word": "drink",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "drink 的过去式是？",
+      "answer": "drank",
+      "distractors": [
+        "drinked",
+        "drunk",
+        "drinkd"
+      ]
+    },
+    {
+      "word": "see",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "see 的过去式是？",
+      "answer": "saw",
+      "distractors": [
+        "seed",
+        "seen",
+        "seeed"
+      ]
+    },
+    {
+      "word": "take",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "take 的过去式是？",
+      "answer": "took",
+      "distractors": [
+        "taked",
+        "taken",
+        "takeed"
+      ]
+    },
+    {
+      "word": "come",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "come 的过去式是？",
+      "answer": "came",
+      "distractors": [
+        "comed",
+        "comen",
+        "comeed"
+      ]
+    },
+    {
+      "word": "get",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "get 的过去式是？",
+      "answer": "got",
+      "distractors": [
+        "getted",
+        "gotten",
+        "geted"
+      ]
+    },
+    {
+      "word": "give",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "give 的过去式是？",
+      "answer": "gave",
+      "distractors": [
+        "gived",
+        "given",
+        "giveed"
+      ]
+    },
+    {
+      "word": "make",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "make 的过去式是？",
+      "answer": "made",
+      "distractors": [
+        "maked",
+        "makeed",
+        "make"
+      ]
+    },
+    {
+      "word": "say",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "say 的过去式是？",
+      "answer": "said",
+      "distractors": [
+        "sayed",
+        "sayd",
+        "say"
+      ]
+    },
+    {
+      "word": "run",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "run 的过去式是？",
+      "answer": "ran",
+      "distractors": [
+        "runned",
+        "runs",
+        "runed"
+      ]
+    },
+    {
+      "word": "swim",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "swim 的过去式是？",
+      "answer": "swam",
+      "distractors": [
+        "swimed",
+        "swum",
+        "swimd"
+      ]
+    },
+    {
+      "word": "sing",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "sing 的过去式是？",
+      "answer": "sang",
+      "distractors": [
+        "singed",
+        "sung",
+        "singd"
+      ]
+    },
+    {
+      "word": "read",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "read 的过去式是？",
+      "answer": "read",
+      "distractors": [
+        "readed",
+        "readen",
+        "reade"
+      ]
+    },
+    {
+      "word": "write",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "write 的过去式是？",
+      "answer": "wrote",
+      "distractors": [
+        "writed",
+        "written",
+        "writeed"
+      ]
+    },
+    {
+      "word": "draw",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "draw 的过去式是？",
+      "answer": "drew",
+      "distractors": [
+        "drawed",
+        "drawn",
+        "drawd"
+      ]
+    },
+    {
+      "word": "know",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "know 的过去式是？",
+      "answer": "knew",
+      "distractors": [
+        "knowed",
+        "known",
+        "knowd"
+      ]
+    },
+    {
+      "word": "think",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "think 的过去式是？",
+      "answer": "thought",
+      "distractors": [
+        "thinked",
+        "thinken",
+        "thinkd"
+      ]
+    },
+    {
+      "word": "buy",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "buy 的过去式是？",
+      "answer": "bought",
+      "distractors": [
+        "buyed",
+        "boughed",
+        "buyd"
+      ]
+    },
+    {
+      "word": "bring",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "bring 的过去式是？",
+      "answer": "brought",
+      "distractors": [
+        "bringed",
+        "brang",
+        "bringd"
+      ]
+    },
+    {
+      "word": "teach",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "teach 的过去式是？",
+      "answer": "taught",
+      "distractors": [
+        "teached",
+        "teachd",
+        "teach"
+      ]
+    },
+    {
+      "word": "catch",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "catch 的过去式是？",
+      "answer": "caught",
+      "distractors": [
+        "catched",
+        "catchd",
+        "catch"
+      ]
+    },
+    {
+      "word": "find",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "find 的过去式是？",
+      "answer": "found",
+      "distractors": [
+        "finded",
+        "fanded",
+        "findd"
+      ]
+    },
+    {
+      "word": "tell",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "tell 的过去式是？",
+      "answer": "told",
+      "distractors": [
+        "telled",
+        "toled",
+        "telld"
+      ]
+    },
+    {
+      "word": "speak",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "speak 的过去式是？",
+      "answer": "spoke",
+      "distractors": [
+        "speaked",
+        "spoken",
+        "speakd"
+      ]
+    },
+    {
+      "word": "sleep",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "sleep 的过去式是？",
+      "answer": "slept",
+      "distractors": [
+        "sleeped",
+        "sleept",
+        "sleepd"
+      ]
+    },
+    {
+      "word": "put",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "put 的过去式是？",
+      "answer": "put",
+      "distractors": [
+        "putted",
+        "puts",
+        "puting"
+      ]
+    },
+    {
+      "word": "cut",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "cut 的过去式是？",
+      "answer": "cut",
+      "distractors": [
+        "cutted",
+        "cuts",
+        "cutting"
+      ]
+    },
+    {
+      "word": "let",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "let 的过去式是？",
+      "answer": "let",
+      "distractors": [
+        "letted",
+        "lets",
+        "letting"
+      ]
+    },
+    {
+      "word": "sit",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "sit 的过去式是？",
+      "answer": "sat",
+      "distractors": [
+        "sitted",
+        "sits",
+        "sited"
+      ]
+    },
+    {
+      "word": "stand",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "stand 的过去式是？",
+      "answer": "stood",
+      "distractors": [
+        "standed",
+        "standen",
+        "standd"
+      ]
+    },
+    {
+      "word": "fly",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "fly 的过去式是？",
+      "answer": "flew",
+      "distractors": [
+        "flied",
+        "flown",
+        "flyed"
+      ]
+    },
+    {
+      "word": "ride",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "ride 的过去式是？",
+      "answer": "rode",
+      "distractors": [
+        "rided",
+        "ridden",
+        "rideed"
+      ]
+    },
+    {
+      "word": "drive",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "drive 的过去式是？",
+      "answer": "drove",
+      "distractors": [
+        "drived",
+        "driven",
+        "driveed"
+      ]
+    },
+    {
+      "word": "wear",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "wear 的过去式是？",
+      "answer": "wore",
+      "distractors": [
+        "weared",
+        "worn",
+        "weard"
+      ]
+    },
+    {
+      "word": "win",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "win 的过去式是？",
+      "answer": "won",
+      "distractors": [
+        "winned",
+        "wons",
+        "wined"
+      ]
+    },
+    {
+      "word": "lose",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "lose 的过去式是？",
+      "answer": "lost",
+      "distractors": [
+        "losed",
+        "loosed",
+        "loseed"
+      ]
+    },
+    {
+      "word": "meet",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "meet 的过去式是？",
+      "answer": "met",
+      "distractors": [
+        "meeted",
+        "meeten",
+        "meetd"
+      ]
+    },
+    {
+      "word": "fall",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "fall 的过去式是？",
+      "answer": "fell",
+      "distractors": [
+        "falled",
+        "fallen",
+        "falld"
+      ]
+    },
+    {
+      "word": "feel",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "feel 的过去式是？",
+      "answer": "felt",
+      "distractors": [
+        "feeled",
+        "feeld",
+        "feel"
+      ]
+    },
+    {
+      "word": "leave",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "leave 的过去式是？",
+      "answer": "left",
+      "distractors": [
+        "leaved",
+        "leaft",
+        "leaveed"
+      ]
+    },
+    {
+      "word": "begin",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "begin 的过去式是？",
+      "answer": "began",
+      "distractors": [
+        "begined",
+        "begun",
+        "begind"
+      ]
+    },
+    {
+      "word": "break",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "break 的过去式是？",
+      "answer": "broke",
+      "distractors": [
+        "breaked",
+        "broken",
+        "breakd"
+      ]
+    },
+    {
+      "word": "choose",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "choose 的过去式是？",
+      "answer": "chose",
+      "distractors": [
+        "choosed",
+        "chosen",
+        "chooseed"
+      ]
+    },
+    {
+      "word": "forget",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "forget 的过去式是？",
+      "answer": "forgot",
+      "distractors": [
+        "forgeted",
+        "forgotten",
+        "forgetd"
+      ]
+    },
+    {
+      "word": "hurt",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "hurt 的过去式是？",
+      "answer": "hurt",
+      "distractors": [
+        "hurted",
+        "hurts",
+        "hurting"
+      ]
+    },
+    {
+      "word": "keep",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "keep 的过去式是？",
+      "answer": "kept",
+      "distractors": [
+        "keeped",
+        "keepen",
+        "keepd"
+      ]
+    },
+    {
+      "word": "send",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "send 的过去式是？",
+      "answer": "sent",
+      "distractors": [
+        "sended",
+        "sented",
+        "sendd"
+      ]
+    },
+    {
+      "word": "spend",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "spend 的过去式是？",
+      "answer": "spent",
+      "distractors": [
+        "spended",
+        "spented",
+        "spendd"
+      ]
+    },
+    {
+      "word": "throw",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "throw 的过去式是？",
+      "answer": "threw",
+      "distractors": [
+        "throwed",
+        "thrown",
+        "throwd"
+      ]
+    },
+    {
+      "word": "wake",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "wake 的过去式是？",
+      "answer": "woke",
+      "distractors": [
+        "waked",
+        "woken",
+        "wakeed"
+      ]
+    },
+    {
+      "word": "build",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "build 的过去式是？",
+      "answer": "built",
+      "distractors": [
+        "builded",
+        "buildt",
+        "buildd"
+      ]
+    },
+    {
+      "word": "hold",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "hold 的过去式是？",
+      "answer": "held",
+      "distractors": [
+        "holded",
+        "holden",
+        "holdd"
+      ]
+    },
+    {
+      "word": "hear",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "hear 的过去式是？",
+      "answer": "heard",
+      "distractors": [
+        "heared",
+        "hearen",
+        "hear"
+      ]
+    },
+    {
+      "word": "pay",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "pay 的过去式是？",
+      "answer": "paid",
+      "distractors": [
+        "payed",
+        "payd",
+        "pay"
+      ]
+    },
+    {
+      "word": "sell",
+      "kind": "past",
+      "kind_label": "动词过去式",
+      "prompt": "sell 的过去式是？",
+      "answer": "sold",
+      "distractors": [
+        "selled",
+        "solden",
+        "selld"
+      ]
+    },
+    {
+      "word": "run",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "run 的-ing 形式是？",
+      "answer": "running",
+      "distractors": [
+        "runing",
+        "runnning",
+        "runin"
+      ]
+    },
+    {
+      "word": "swim",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "swim 的-ing 形式是？",
+      "answer": "swimming",
+      "distractors": [
+        "swiming",
+        "swimmimg",
+        "swim"
+      ]
+    },
+    {
+      "word": "sit",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "sit 的-ing 形式是？",
+      "answer": "sitting",
+      "distractors": [
+        "siting",
+        "sittingg",
+        "sit"
+      ]
+    },
+    {
+      "word": "get",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "get 的-ing 形式是？",
+      "answer": "getting",
+      "distractors": [
+        "geting",
+        "gettingg",
+        "get"
+      ]
+    },
+    {
+      "word": "put",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "put 的-ing 形式是？",
+      "answer": "putting",
+      "distractors": [
+        "puting",
+        "puttingg",
+        "put"
+      ]
+    },
+    {
+      "word": "begin",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "begin 的-ing 形式是？",
+      "answer": "beginning",
+      "distractors": [
+        "begining",
+        "beginnning",
+        "beginin"
+      ]
+    },
+    {
+      "word": "stop",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "stop 的-ing 形式是？",
+      "answer": "stopping",
+      "distractors": [
+        "stoping",
+        "stoppingg",
+        "stop"
+      ]
+    },
+    {
+      "word": "shop",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "shop 的-ing 形式是？",
+      "answer": "shopping",
+      "distractors": [
+        "shoping",
+        "shoppping",
+        "shopng"
+      ]
+    },
+    {
+      "word": "write",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "write 的-ing 形式是？",
+      "answer": "writing",
+      "distractors": [
+        "writeing",
+        "writting",
+        "write"
+      ]
+    },
+    {
+      "word": "make",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "make 的-ing 形式是？",
+      "answer": "making",
+      "distractors": [
+        "makeing",
+        "makking",
+        "make"
+      ]
+    },
+    {
+      "word": "take",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "take 的-ing 形式是？",
+      "answer": "taking",
+      "distractors": [
+        "takeing",
+        "takking",
+        "take"
+      ]
+    },
+    {
+      "word": "come",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "come 的-ing 形式是？",
+      "answer": "coming",
+      "distractors": [
+        "comeing",
+        "comming",
+        "come"
+      ]
+    },
+    {
+      "word": "dance",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "dance 的-ing 形式是？",
+      "answer": "dancing",
+      "distractors": [
+        "danceing",
+        "dansing",
+        "dance"
+      ]
+    },
+    {
+      "word": "have",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "have 的-ing 形式是？",
+      "answer": "having",
+      "distractors": [
+        "haveing",
+        "havving",
+        "have"
+      ]
+    },
+    {
+      "word": "see",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "see 的-ing 形式是？",
+      "answer": "seeing",
+      "distractors": [
+        "seing",
+        "seeeing",
+        "seein"
+      ]
+    },
+    {
+      "word": "play",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "play 的-ing 形式是？",
+      "answer": "playing",
+      "distractors": [
+        "plaing",
+        "playying",
+        "play"
+      ]
+    },
+    {
+      "word": "read",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "read 的-ing 形式是？",
+      "answer": "reading",
+      "distractors": [
+        "readding",
+        "readng",
+        "read"
+      ]
+    },
+    {
+      "word": "open",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "open 的-ing 形式是？",
+      "answer": "opening",
+      "distractors": [
+        "openning",
+        "openng",
+        "open"
+      ]
+    },
+    {
+      "word": "eat",
+      "kind": "ing",
+      "kind_label": "-ing 形式",
+      "prompt": "eat 的-ing 形式是？",
+      "answer": "eating",
+      "distractors": [
+        "eatting",
+        "eatng",
+        "eat"
+      ]
+    },
+    {
+      "word": "big",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "big 的比较级是？",
+      "answer": "bigger",
+      "distractors": [
+        "biger",
+        "more big",
+        "big"
+      ]
+    },
+    {
+      "word": "hot",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "hot 的比较级是？",
+      "answer": "hotter",
+      "distractors": [
+        "hoter",
+        "more hot",
+        "hot"
+      ]
+    },
+    {
+      "word": "thin",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "thin 的比较级是？",
+      "answer": "thinner",
+      "distractors": [
+        "thiner",
+        "more thin",
+        "thin"
+      ]
+    },
+    {
+      "word": "fat",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "fat 的比较级是？",
+      "answer": "fatter",
+      "distractors": [
+        "fater",
+        "more fat",
+        "fat"
+      ]
+    },
+    {
+      "word": "sad",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "sad 的比较级是？",
+      "answer": "sadder",
+      "distractors": [
+        "sader",
+        "more sad",
+        "sad"
+      ]
+    },
+    {
+      "word": "happy",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "happy 的比较级是？",
+      "answer": "happier",
+      "distractors": [
+        "happyer",
+        "more happy",
+        "happy"
+      ]
+    },
+    {
+      "word": "easy",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "easy 的比较级是？",
+      "answer": "easier",
+      "distractors": [
+        "easyer",
+        "more easy",
+        "easy"
+      ]
+    },
+    {
+      "word": "heavy",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "heavy 的比较级是？",
+      "answer": "heavier",
+      "distractors": [
+        "heavyer",
+        "more heavy",
+        "heavy"
+      ]
+    },
+    {
+      "word": "busy",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "busy 的比较级是？",
+      "answer": "busier",
+      "distractors": [
+        "busyer",
+        "more busy",
+        "busy"
+      ]
+    },
+    {
+      "word": "early",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "early 的比较级是？",
+      "answer": "earlier",
+      "distractors": [
+        "earlyer",
+        "more early",
+        "early"
+      ]
+    },
+    {
+      "word": "good",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "good 的比较级是？",
+      "answer": "better",
+      "distractors": [
+        "gooder",
+        "more good",
+        "good"
+      ]
+    },
+    {
+      "word": "bad",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "bad 的比较级是？",
+      "answer": "worse",
+      "distractors": [
+        "bader",
+        "more bad",
+        "bad"
+      ]
+    },
+    {
+      "word": "many",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "many 的比较级是？",
+      "answer": "more",
+      "distractors": [
+        "manyer",
+        "most",
+        "manier"
+      ]
+    },
+    {
+      "word": "far",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "far 的比较级是？",
+      "answer": "farther",
+      "distractors": [
+        "farer",
+        "more far",
+        "far"
+      ]
+    },
+    {
+      "word": "little",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "little 的比较级是？",
+      "answer": "less",
+      "distractors": [
+        "littler",
+        "more little",
+        "littleer"
+      ]
+    },
+    {
+      "word": "old",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "old 的比较级是？",
+      "answer": "older",
+      "distractors": [
+        "more old",
+        "oldder",
+        "old"
+      ]
+    },
+    {
+      "word": "tall",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "tall 的比较级是？",
+      "answer": "taller",
+      "distractors": [
+        "more tall",
+        "tallest",
+        "tall"
+      ]
+    },
+    {
+      "word": "small",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "small 的比较级是？",
+      "answer": "smaller",
+      "distractors": [
+        "more small",
+        "smallerer",
+        "small"
+      ]
+    },
+    {
+      "word": "long",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "long 的比较级是？",
+      "answer": "longer",
+      "distractors": [
+        "more long",
+        "longger",
+        "long"
+      ]
+    },
+    {
+      "word": "short",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "short 的比较级是？",
+      "answer": "shorter",
+      "distractors": [
+        "more short",
+        "shortter",
+        "short"
+      ]
+    },
+    {
+      "word": "fast",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "fast 的比较级是？",
+      "answer": "faster",
+      "distractors": [
+        "more fast",
+        "fastter",
+        "fast"
+      ]
+    },
+    {
+      "word": "slow",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "slow 的比较级是？",
+      "answer": "slower",
+      "distractors": [
+        "more slow",
+        "slowwer",
+        "slow"
+      ]
+    },
+    {
+      "word": "young",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "young 的比较级是？",
+      "answer": "younger",
+      "distractors": [
+        "more young",
+        "youngger",
+        "young"
+      ]
+    },
+    {
+      "word": "cold",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "cold 的比较级是？",
+      "answer": "colder",
+      "distractors": [
+        "more cold",
+        "coldder",
+        "cold"
+      ]
+    },
+    {
+      "word": "warm",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "warm 的比较级是？",
+      "answer": "warmer",
+      "distractors": [
+        "more warm",
+        "warmmer",
+        "warm"
+      ]
+    },
+    {
+      "word": "nice",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "nice 的比较级是？",
+      "answer": "nicer",
+      "distractors": [
+        "more nice",
+        "niccer",
+        "niceer"
+      ]
+    },
+    {
+      "word": "large",
+      "kind": "comparative",
+      "kind_label": "比较级",
+      "prompt": "large 的比较级是？",
+      "answer": "larger",
+      "distractors": [
+        "more large",
+        "largger",
+        "largeer"
+      ]
+    },
+    {
+      "word": "big",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "big 的最高级是？",
+      "answer": "biggest",
+      "distractors": [
+        "bigest",
+        "most big",
+        "big"
+      ]
+    },
+    {
+      "word": "hot",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "hot 的最高级是？",
+      "answer": "hottest",
+      "distractors": [
+        "hotest",
+        "most hot",
+        "hot"
+      ]
+    },
+    {
+      "word": "happy",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "happy 的最高级是？",
+      "answer": "happiest",
+      "distractors": [
+        "happyest",
+        "most happy",
+        "happy"
+      ]
+    },
+    {
+      "word": "easy",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "easy 的最高级是？",
+      "answer": "easiest",
+      "distractors": [
+        "easyest",
+        "most easy",
+        "easy"
+      ]
+    },
+    {
+      "word": "good",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "good 的最高级是？",
+      "answer": "best",
+      "distractors": [
+        "goodest",
+        "most good",
+        "good"
+      ]
+    },
+    {
+      "word": "bad",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "bad 的最高级是？",
+      "answer": "worst",
+      "distractors": [
+        "badest",
+        "most bad",
+        "bad"
+      ]
+    },
+    {
+      "word": "many",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "many 的最高级是？",
+      "answer": "most",
+      "distractors": [
+        "manyest",
+        "more",
+        "maniest"
+      ]
+    },
+    {
+      "word": "tall",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "tall 的最高级是？",
+      "answer": "tallest",
+      "distractors": [
+        "most tall",
+        "taller",
+        "tall"
+      ]
+    },
+    {
+      "word": "long",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "long 的最高级是？",
+      "answer": "longest",
+      "distractors": [
+        "most long",
+        "longer",
+        "long"
+      ]
+    },
+    {
+      "word": "young",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "young 的最高级是？",
+      "answer": "youngest",
+      "distractors": [
+        "most young",
+        "younger",
+        "young"
+      ]
+    },
+    {
+      "word": "nice",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "nice 的最高级是？",
+      "answer": "nicest",
+      "distractors": [
+        "most nice",
+        "nicer",
+        "nice"
+      ]
+    },
+    {
+      "word": "large",
+      "kind": "superlative",
+      "kind_label": "最高级",
+      "prompt": "large 的最高级是？",
+      "answer": "largest",
+      "distractors": [
+        "most large",
+        "larger",
+        "large"
+      ]
+    }
+  ]
+}
