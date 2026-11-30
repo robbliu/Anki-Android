@@ -91,7 +91,7 @@ fun VikiStudyScreen(
         index = 0
         correct = 0
         wrongWords = emptyList()
-        remaining = withContext(Dispatchers.IO) { VikiStudy.remaining() }
+        remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
         phase = if (next.isEmpty()) StudyPhase.DONE else StudyPhase.LEARN
     }
 
@@ -179,7 +179,7 @@ fun VikiStudyScreen(
                                         withContext(Dispatchers.IO) { VikiStudy.settle(ctx, word, ok) }
                                         index += 1
                                         if (index >= batch.size) {
-                                            remaining = withContext(Dispatchers.IO) { VikiStudy.remaining() }
+                                            remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
                                             phase = StudyPhase.DONE
                                         }
                                     }

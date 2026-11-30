@@ -17,12 +17,22 @@ import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.libanki.Collection
 import com.ichi2.anki.libanki.DeckId
 import com.ichi2.anki.viki.ui.VikiLibrary
+import java.time.LocalDate
 
 object VikiPlan {
     const val PREF_PLAN_BOOKS = "viki_plan_books"
 
     /** 筛牌组固定名：不叫「今日学习」而挂在 Viki Words 下，牌组树里不至于和教材混在一起 */
     private const val DECK_NAME = "Viki Words::今日学习"
+
+    /**
+     * 上次重建筛牌组时的「配方指纹」：日期 + 计划册 + 两个上限。
+     *
+     * 筛牌组是按 limit 重新收卡的：每重建一次，已学掉的新卡就不再缺席，
+     * 「今天还剩 N 张」会从 13 回弹到 20，还跟上一组结果页对不上。
+     * 配方没变就不重建，只把牌组选中，让数字一天之内单调递减。
+     */
+    private const val PREF_DECK_SIG = "viki_study_deck_sig"
 
     fun books(ctx: Context): List<String> =
         prefs(ctx)
@@ -57,7 +67,8 @@ object VikiPlan {
 
     private fun prefs(ctx: Context) = PreferenceManager.getDefaultSharedPreferences(ctx)
 
-    private fun newPerDay(ctx: Context): Int {
+    /** 每天新卡上限（首页/学习会话算「今天还剩多少新词」要用，见 VikiStudy.remaining） */
+    fun newPerDay(ctx: Context): Int {
         val prefs = prefs(ctx)
         prefs.getString(VikiDeckPreset.PREF_NEW_PER_DAY, null)?.toIntOrNull()?.let { return it }
         val preset = prefs.getString(VikiDeckPreset.PREF_PRESET, VikiDeckPreset.PRESET_STANDARD) ?: VikiDeckPreset.PRESET_STANDARD
@@ -113,7 +124,15 @@ object VikiPlan {
                     // decks 表里的层级分隔符是 \u001f，搜索语法要用 "::"
                     "deck:\"" + it.replace("\u001f", "::") + "\""
                 } + ")"
+            val newCountLimit = newPerDay(ctx)
+            val revLimit = revPerDay(ctx)
+            val sig = "${LocalDate.now()}|${codes.joinToString(",")}|$newCountLimit|$revLimit"
             val existing = decks.idForName(DECK_NAME)
+            if (existing != null && prefs(ctx).getString(PREF_DECK_SIG, null) == sig) {
+                // 配方没变：直接用上次收好的卡，别重置「今天还剩多少」
+                decks.select(existing)
+                return@withCol existing
+            }
             // 错题本里有多少词：仅用于日志与「先补错题」的说明，不再单独加搜索项
             // （实测把 tag 搜索项放在最前面时，后面的 is:due / is:new 项一张卡都不取，整组只出错题）
             val weakCount =
@@ -133,14 +152,14 @@ object VikiPlan {
                             searchTerms.add(
                                 searchTerm {
                                     search = "is:due"
-                                    limit = revPerDay(ctx)
+                                    limit = revLimit
                                     order = Order.OLDEST_REVIEWED_FIRST
                                 },
                             )
                             searchTerms.add(
                                 searchTerm {
                                     search = newSearch
-                                    limit = newPerDay(ctx)
+                                    limit = newCountLimit
                                     order = Order.ADDED
                                 },
                             )
@@ -149,6 +168,7 @@ object VikiPlan {
             val changes = sched.addOrUpdateFilteredDeck(input)
             val did = changes.id
             decks.select(did)
+            prefs(ctx).edit().putString(PREF_DECK_SIG, sig).apply()
             android.util.Log.i("VikiPlan", "筛牌组已重建 did=$did new=$newSearch weak=$weakCount")
             did
         }

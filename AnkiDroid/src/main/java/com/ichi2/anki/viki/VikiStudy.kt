@@ -84,11 +84,27 @@ object VikiStudy {
             }
         }.getOrElse { emptyList() }
 
-    /** 今日队列还剩多少张（含新卡/学习中/待复习），用于「本组学完，还剩 N 张」 */
-    suspend fun remaining(): Int =
+    /**
+     * 今日队列还剩多少张（含新卡/学习中/待复习），用于「本组学完，还剩 N 张」。
+     *
+     * 筛牌组会按每日上限重新收卡（1429 张新卡永远能收满 20），所以 `counts().new` 不反映
+     * 「今天还能学几个新词」。这里按 daily.new 减去今天已答过的新卡数（revlog type=0）再封顶。
+     */
+    suspend fun remaining(ctx: android.content.Context): Int =
         runCatching {
-            withCol { sched.counts().let { it.new + it.lrn + it.rev } }
+            withCol {
+                val c = sched.counts()
+                val learned = newAnsweredToday()
+                val left = (VikiPlan.newPerDay(ctx) - learned).coerceAtLeast(0)
+                left.coerceAtMost(c.new) + c.lrn + c.rev
+            }
         }.getOrDefault(0)
+
+    /** 今天已经答过的新卡数：revlog 里 type=0 的行，一行就是一次新卡作答 */
+    private fun com.ichi2.anki.libanki.Collection.newAnsweredToday(): Int {
+        val start = (sched.dayCutoff - 86_400L) * 1000L
+        return db.queryScalar("select count(*) from revlog where id > ? and type = 0", start)
+    }
 
     /**
      * 结账一张卡：检测通过 → GOOD，没通过 → AGAIN（今天会再来一次）＋ 进错题本。

@@ -7,6 +7,7 @@ import androidx.preference.PreferenceManager
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.libanki.CardType
 import com.ichi2.anki.report.WordReport
+import com.ichi2.anki.viki.VikiPlan
 import timber.log.Timber
 
 private const val DAY_MS = 86_400_000L
@@ -75,7 +76,9 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
             var revToday = 0
 
             db
-                .query("select type, ease from revlog where id > ?", todayStartMs)
+                // type = 4 是「手动改到期」的流水（ease 恒为 0），不是一次作答：
+                // 错题逻辑把卡改到今天到期时会补写一条，算进分母会把正确率腰斩。
+                .query("select type, ease from revlog where id > ? and type <> 4", todayStartMs)
                 .use { cur ->
                     while (cur.moveToNext()) {
                         answered++
@@ -115,10 +118,19 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                     }
                 }
 
+            // 筛牌组按每日上限重新收卡，counts().new 永远能收满（还有 1429 张新卡没碰），
+            // 所以「今天还能学几个新词」按 daily.new 减掉今天已答的新卡数再封顶。
+            val newLeft = (VikiPlan.newPerDay(ctx) - newToday).coerceAtLeast(0).coerceAtMost(counts.new)
+
+            android.util.Log.i(
+                "VikiStats",
+                "counts new=${counts.new} lrn=${counts.lrn} rev=${counts.rev} newLeft=$newLeft " +
+                    "answered=$answered correct=$correct todayStart=$todayStartMs cutoff=${sched.dayCutoff}",
+            )
+
             VikiStats(
-                todaySeconds = usedSec,
-                targetMinutes = limit,
-                dueNew = counts.new,
+                todaySeconds = usedSec,                targetMinutes = limit,
+                dueNew = newLeft,
                 dueLrn = counts.lrn,
                 dueRev = counts.rev,
                 todayAnswered = answered,
