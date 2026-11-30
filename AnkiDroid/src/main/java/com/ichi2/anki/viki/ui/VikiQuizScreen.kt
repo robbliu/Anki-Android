@@ -262,7 +262,8 @@ internal suspend fun buildStudyQuizPlan(
         val vw =
             full.firstOrNull { it.word.equals(w.word, ignoreCase = true) }
                 ?: VikiWord(w.word, w.cn, w.pos, w.bookCode)
-        val pool = if (w.isNew) listOf(QuizMode.CHOICE) else VikiQuizLevel.poolFor(level, w.word)
+        // 新词第一次见也参与随机抽，只是限定在「入门」档的池子里（词组仍只出认知类）
+        val pool = if (w.isNew) VikiQuizLevel.poolFor(QuizLevel.EASY, w.word) else VikiQuizLevel.poolFor(level, w.word)
         var picked: Pair<QuizMode, QuizQuestion>? = null
         VikiQuizLevel.pick(pool, last).forEach { m ->
             if (picked == null) {
@@ -694,7 +695,7 @@ internal fun QuizRunner(
 
     // 听音辨义：进入这道题就自动读一遍（音效关掉时 speak 自己会静音）
     LaunchedEffect(question) {
-        if (mode == QuizMode.LISTEN) speaker.speak(question.word)
+        if (mode == QuizMode.LISTEN || mode == QuizMode.DICTATION) speaker.speak(question.word)
     }
 
     // 看图选词：只解一次图，失败保持空图不崩溃

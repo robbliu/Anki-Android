@@ -74,10 +74,10 @@
     <!-- 题目难度：决定学习/复习时出什么题（题型池见 VikiQuizLevel） -->
     <string name="viki_quiz_level_key">viki_quiz_level</string>
     <string name="viki_quiz_level_title">题目难度</string>
-    <string name="viki_quiz_level_summary">入门只出四选一和看图听音，挑战要做拼写、乱序和听写</string>
+    <string name="viki_quiz_level_summary">入门出四选一、看图听音和乱序拼词，挑战再加拼写、例句和听写</string>
     <string-array name="viki_quiz_level_entries">
-        <item>入门：四选一、看图、听音</item>
-        <item>标准：加上拼写、乱序、例句填空</item>
+        <item>入门：四选一、看图、听音、乱序拼词</item>
+        <item>标准：加上拼写、例句填空</item>
         <item>挑战：再加听写（完全不给提示）</item>
     </string-array>
     <string-array name="viki_quiz_level_values">

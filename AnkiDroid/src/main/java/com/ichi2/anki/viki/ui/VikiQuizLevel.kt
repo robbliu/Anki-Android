@@ -31,14 +31,15 @@ object VikiQuizLevel {
 
     /**
      * 各档的题型池。
-     * 入门：只出认得出的题（四选一、看图、听音），不用键盘；
-     * 标准：加上拼写、乱序、例句填空这三个产出型；
+     * 入门：四选一、看图、听音、看中文选词，加上乱序拼词（点字母块，不用键盘）；
+     * 标准：再加拼写、例句填空这两个产出型；
      * 挑战：再加听写（完全没提示的产出）。
      */
     fun pool(level: QuizLevel): List<QuizMode> =
         when (level) {
-            QuizLevel.EASY -> listOf(QuizMode.CHOICE, QuizMode.CN_EN, QuizMode.IMAGE, QuizMode.LISTEN)
-            QuizLevel.STANDARD -> pool(QuizLevel.EASY) + listOf(QuizMode.UNSCRAMBLE, QuizMode.SPELL, QuizMode.EXAMPLE)
+            QuizLevel.EASY ->
+                listOf(QuizMode.CHOICE, QuizMode.CN_EN, QuizMode.IMAGE, QuizMode.LISTEN, QuizMode.UNSCRAMBLE)
+            QuizLevel.STANDARD -> pool(QuizLevel.EASY) + listOf(QuizMode.SPELL, QuizMode.EXAMPLE)
             QuizLevel.HARD -> pool(QuizLevel.STANDARD) + listOf(QuizMode.DICTATION)
         }
 
