@@ -10,6 +10,7 @@ import com.ichi2.anki.report.WordReport
 import timber.log.Timber
 
 private const val DAY_MS = 86_400_000L
+private const val DAY_SEC = 86_400L
 private const val KEY_DAILY_LIMIT = "viki_daily_limit_min"
 
 /**
@@ -63,7 +64,10 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
         val usedSec = WordReport.todayUsedSec(ctx)
         CollectionManager.withCol {
             val counts = sched.counts()
-            val todayStartMs = sched.dayCutoff * 1000L
+            // 注意：Scheduler.dayCutoff 是「明天 4 点」的边界，不是今天开始。
+            // 拿它直接当「今天 0 点」用会把今天已有的作答全部挡在外面（今日作答/正确率恒为 0），
+            // 所以要减一天的秒数。
+            val todayStartMs = (sched.dayCutoff - DAY_SEC) * 1000L
 
             var answered = 0
             var correct = 0
