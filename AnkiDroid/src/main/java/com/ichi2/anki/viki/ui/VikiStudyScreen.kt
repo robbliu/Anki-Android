@@ -75,6 +75,7 @@ fun VikiStudyScreen(
     val dims = MaterialTheme.vikiDimens
     val speaker = rememberVikiSpeaker()
     val scope = rememberCoroutineScope()
+    val ctx = LocalContext.current
 
     var batch by remember { mutableStateOf<List<StudyWord>>(emptyList()) }
     var phase by remember { mutableStateOf(StudyPhase.LOADING) }
@@ -175,7 +176,7 @@ fun VikiStudyScreen(
                                 { ok ->
                                     if (ok) correct += 1 else wrongWords = wrongWords + word.word
                                     scope.launch {
-                                        withContext(Dispatchers.IO) { VikiStudy.settle(word, ok) }
+                                        withContext(Dispatchers.IO) { VikiStudy.settle(ctx, word, ok) }
                                         index += 1
                                         if (index >= batch.size) {
                                             remaining = withContext(Dispatchers.IO) { VikiStudy.remaining() }

@@ -50,14 +50,16 @@ object VikiStudy {
                     } else {
                         queued
                     }
-                ordered
-                    .distinctBy { it.card.nid }
-                    .take(size)
-                    .mapNotNull { qc ->
-                        val card = Card(qc.card)
-                        val f = card.note(this).fields
-                        val word = f.getOrNull(0).orEmpty().trim()
-                        if (word.isBlank()) return@mapNotNull null
+                val seenNotes = HashSet<Long>()
+                val out = mutableListOf<StudyWord>()
+                for (qc in ordered) {
+                    if (out.size >= size) break
+                    if (!seenNotes.add(qc.card.noteId)) continue
+                    val card = Card(qc.card)
+                    val f = card.note(this).fields
+                    val word = f.getOrNull(0).orEmpty().trim()
+                    if (word.isBlank()) continue
+                    out.add(
                         StudyWord(
                             cardId = qc.card.id,
                             word = word,
@@ -69,8 +71,10 @@ object VikiStudy {
                             exampleCn = f.getOrNull(5).orEmpty().trim(),
                             image = f.getOrNull(6).orEmpty().trim(),
                             isNew = qc.queue == QueuedCards.Queue.NEW,
-                        )
-                    }
+                        ),
+                    )
+                }
+                out
             }
         }.getOrElse { emptyList() }
 
@@ -85,6 +89,7 @@ object VikiStudy {
      * AGAIN 不额外改到期日，交给调度器自己按「今天再来」处理。
      */
     suspend fun settle(
+        ctx: android.content.Context,
         word: StudyWord,
         correct: Boolean,
     ): Boolean =
@@ -95,7 +100,7 @@ object VikiStudy {
             }
             if (!correct) {
                 // 识别型答错只打标、不动出本进度（错题本进度只认输出型，见规格 §3）
-                VikiWeak.markRecognizedWrong(word.word)
+                VikiWeak.markRecognizedWrong(ctx, word.word)
             }
             true
         }.getOrDefault(false)
