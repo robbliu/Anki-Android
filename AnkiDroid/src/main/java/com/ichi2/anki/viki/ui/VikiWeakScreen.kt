@@ -188,10 +188,14 @@ private fun WeakRow(
                     entry.word,
                     style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
                     color = colors.textPrimary,
+                    // 长词条（整句 note）不能把词性挤成竖排：单词占满宽度后就省略，词性保持一行
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 if (entry.pos.isNotBlank()) {
                     Spacer(Modifier.width(dims.space8))
-                    Text(entry.pos, style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
+                    Text(entry.pos, style = MaterialTheme.vikiType.caption, color = colors.textTertiary, maxLines = 1)
                 }
             }
             Text(

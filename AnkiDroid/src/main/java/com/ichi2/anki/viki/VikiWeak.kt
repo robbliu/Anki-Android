@@ -245,6 +245,8 @@ object VikiWeak {
             runCatching {
                 withCol {
                     val out = mutableListOf<Triple<String, String, String>>()
+                    // 同一个词可能在多册各有一张 note，错题本按「词」展示，重复的只留最早到期的那条
+                    val seen = mutableSetOf<String>()
                     db.query(
                         """
                         select n.flds, min(c.due) as d from notes n
@@ -258,8 +260,10 @@ object VikiWeak {
                             val f = (cur.getString(0) ?: "").split('\u001f')
                             val word = f.firstOrNull().orEmpty()
                             if (word.isBlank()) continue
-                            val pos = f.getOrNull(3).orEmpty()
-                            val cn = f.getOrNull(2).orEmpty()
+                            if (!seen.add(word.lowercase())) continue
+                            // 字段序：Word / IPA / POS / CN ...
+                            val pos = f.getOrNull(2).orEmpty()
+                            val cn = f.getOrNull(3).orEmpty()
                             out.add(Triple(word, pos, cn))
                         }
                     }
@@ -283,11 +287,18 @@ object VikiWeak {
         limit: Int = 200,
     ): List<String> = entries(ctx, limit).map { it.word }
 
-    /** 错题本里的词数 */
+    /** 错题本里的词数（按「词」去重，与列表页一致） */
     suspend fun count(): Int =
         runCatching {
+            val words = mutableSetOf<String>()
             withCol {
-                db.query("select count(*) from notes where tags like '%$TAG%'").use { if (it.moveToNext()) it.getInt(0) else 0 }
+                db.query("select flds from notes where tags like '%$TAG%'").use { cur ->
+                    while (cur.moveToNext()) {
+                        val word = (cur.getString(0) ?: "").split('\u001f').firstOrNull().orEmpty()
+                        if (word.isNotBlank()) words.add(word.lowercase())
+                    }
+                }
             }
+            words.size
         }.getOrDefault(0)
 }

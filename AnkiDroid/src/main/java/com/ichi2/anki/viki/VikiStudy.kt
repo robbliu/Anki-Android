@@ -22,6 +22,7 @@ data class StudyWord(
     val exampleEn: String,
     val exampleCn: String,
     val image: String,
+    val bookCode: String,
     val isNew: Boolean,
 )
 
@@ -43,7 +44,7 @@ object VikiStudy {
     ): List<StudyWord> =
         runCatching {
             withCol {
-                val queued = backend.getQueuedCards(fetchLimit = size * 2, intradayLearningOnly = false).cardsList
+                val queued = backend.getQueuedCards(fetchLimit = size * 4, intradayLearningOnly = false).cardsList
                 val ordered =
                     if (preferNew) {
                         queued.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 0 else 1 }
@@ -59,6 +60,10 @@ object VikiStudy {
                     val f = card.note(this).fields
                     val word = f.getOrNull(0).orEmpty().trim()
                     if (word.isBlank()) continue
+                    // 整句词条（如「Hi My name is Lingling.」）没有中文释义，组内检测出不了 4 个选项，
+                    // 这类卡不放进学习会话，留给复习卡自己翻
+                    val cn = f.getOrNull(3).orEmpty().trim()
+                    if (cn.isBlank()) continue
                     out.add(
                         StudyWord(
                             cardId = qc.card.id,
@@ -66,10 +71,11 @@ object VikiStudy {
                             ipa = f.getOrNull(1).orEmpty().trim(),
                             ipaUs = if (f.size > 12) f[12].trim() else "",
                             pos = f.getOrNull(2).orEmpty().trim(),
-                            cn = f.getOrNull(3).orEmpty().trim(),
+                            cn = cn,
                             exampleEn = f.getOrNull(4).orEmpty().trim(),
                             exampleCn = f.getOrNull(5).orEmpty().trim(),
                             image = f.getOrNull(6).orEmpty().trim(),
+                            bookCode = f.getOrNull(10).orEmpty().trim(),
                             isNew = qc.queue == QueuedCards.Queue.NEW,
                         ),
                     )

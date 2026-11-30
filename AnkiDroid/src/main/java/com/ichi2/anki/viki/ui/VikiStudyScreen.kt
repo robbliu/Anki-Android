@@ -437,11 +437,13 @@ private fun buildCnOptions(
 ): List<String> {
     val right = word.cn.ifBlank { return listOf(word.word) }
     val all = library?.words.orEmpty().filter { it.cn.isNotBlank() && it.cn != right }
+    // 干扰项按规格 §8.2 的优先级取：同册同词性 → 同册 → 同词性 → 全库
+    val sameBookPos = all.filter { it.bookCode == word.bookCode && it.pos == word.pos }
+    val sameBook = all.filter { it.bookCode == word.bookCode }
     val samePos = all.filter { it.pos == word.pos }
     val candidates =
-        (samePos.shuffled(Random) + all.shuffled(Random))
+        (sameBookPos.shuffled(Random) + sameBook.shuffled(Random) + samePos.shuffled(Random) + all.shuffled(Random))
             .distinctBy { it.cn }
-            .filter { kotlin.math.abs(it.cn.length - right.length) <= 8 }
             .take(3)
             .map { it.cn }
     val filled = (listOf(right) + candidates).distinct().toMutableList()
