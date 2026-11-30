@@ -35,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ichi2.anki.viki.StudyMode
 
 /** 底部导航的四个格子（图标素材还没定稿，先用文字 + 选中短横条，不做假图标） */
 enum class VikiTab(
@@ -49,7 +50,7 @@ enum class VikiTab(
 @Composable
 fun VikiHomeScreen(
     stats: VikiStats?,
-    onStartStudy: () -> Unit,
+    onStartStudy: (StudyMode) -> Unit,
     onOpenDecks: () -> Unit,
     onOpenReport: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -141,7 +142,7 @@ fun VikiHomeScreen(
                     color = colors.textSecondary,
                     modifier = Modifier.padding(top = dims.space4, bottom = dims.space12),
                 )
-                VikiPrimaryButton(text = "开始学习", onClick = onStartStudy)
+                VikiPrimaryButton(text = "开始学习", onClick = { onStartStudy(StudyMode.NORMAL) })
             }
 
             // 三格入口
@@ -152,7 +153,7 @@ fun VikiHomeScreen(
                     value = "${stats?.dueNew ?: 0} 个",
                     tint = colors.accentGreen,
                     modifier = Modifier.weight(1f),
-                    onClick = onStartStudy,
+                    onClick = { onStartStudy(StudyMode.NEW_FIRST) },
                 )
                 EntryTile(
                     title = "复习",
@@ -160,7 +161,7 @@ fun VikiHomeScreen(
                     value = "${(stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)} 个",
                     tint = colors.accentYellow,
                     modifier = Modifier.weight(1f),
-                    onClick = onStartStudy,
+                    onClick = { onStartStudy(StudyMode.REVIEW_FIRST) },
                 )
                 EntryTile(
                     title = "小测",

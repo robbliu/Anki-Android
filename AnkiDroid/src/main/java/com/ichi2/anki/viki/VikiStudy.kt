@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Viki Words：「学习会话」的数据层——取一组今日队列的卡、读字段、按检测结果结账。
+//
+// 与「小测」不同，学习会话**会写调度**：一组词先逐个看卡（看词→释义→例句），
+// 组内做一遍 4 选 1 检测，检测通过按 GOOD 结账、没通过按 AGAIN 结账并进错题本。
+// 队列来自「今日学习」筛牌组（VikiPlan.prepareStudyDeck 已经把该牌组选中）。
+package com.ichi2.anki.viki
+
+import anki.scheduler.CardAnswer.Rating
+import anki.scheduler.QueuedCards
+import com.ichi2.anki.CollectionManager.withCol
+import com.ichi2.anki.libanki.Card
+
+/** 一张待学/待复习的卡，字段已按 note 布局解好（0 Word / 1 IPA / 2 POS / 3 CN / 4-5 例句 / 6 Image / 7-8 音频 / 12 IPAUS） */
+data class StudyWord(
+    val cardId: Long,
+    val word: String,
+    val ipa: String,
+    val ipaUs: String,
+    val pos: String,
+    val cn: String,
+    val exampleEn: String,
+    val exampleCn: String,
+    val image: String,
+    val isNew: Boolean,
+)
+
+/** 首页三个入口：新词优先 / 复习优先 / 正常（新词优先，同 Anki 默认） */
+enum class StudyMode { NORMAL, NEW_FIRST, REVIEW_FIRST }
+
+object VikiStudy {
+    /** 一组多少词：和小测的 10 题错开，7 个一组节奏更像百词斩的「一组过一遍」 */
+    const val BATCH_SIZE = 7
+
+    /**
+     * 取下一组词。
+     *
+     * @param preferNew true = 新词优先（首页「新词」格），false = 按队列原顺序（复习优先的那批会被更早取到）
+     */
+    suspend fun nextBatch(
+        preferNew: Boolean = true,
+        size: Int = BATCH_SIZE,
+    ): List<StudyWord> =
+        runCatching {
+            withCol {
+                val queued = backend.getQueuedCards(fetchLimit = size * 2, intradayLearningOnly = false).cardsList
+                val ordered =
+                    if (preferNew) {
+                        queued.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 0 else 1 }
+                    } else {
+                        queued
+                    }
+                ordered
+                    .distinctBy { it.card.nid }
+                    .take(size)
+                    .mapNotNull { qc ->
+                        val card = Card(qc.card)
+                        val f = card.note(this).fields
+                        val word = f.getOrNull(0).orEmpty().trim()
+                        if (word.isBlank()) return@mapNotNull null
+                        StudyWord(
+                            cardId = qc.card.id,
+                            word = word,
+                            ipa = f.getOrNull(1).orEmpty().trim(),
+                            ipaUs = if (f.size > 12) f[12].trim() else "",
+                            pos = f.getOrNull(2).orEmpty().trim(),
+                            cn = f.getOrNull(3).orEmpty().trim(),
+                            exampleEn = f.getOrNull(4).orEmpty().trim(),
+                            exampleCn = f.getOrNull(5).orEmpty().trim(),
+                            image = f.getOrNull(6).orEmpty().trim(),
+                            isNew = qc.queue == QueuedCards.Queue.NEW,
+                        )
+                    }
+            }
+        }.getOrElse { emptyList() }
+
+    /** 今日队列还剩多少张（含新卡/学习中/待复习），用于「本组学完，还剩 N 张」 */
+    suspend fun remaining(): Int =
+        runCatching {
+            withCol { sched.counts().let { it.new + it.lrn + it.rev } }
+        }.getOrDefault(0)
+
+    /**
+     * 结账一张卡：检测通过 → GOOD，没通过 → AGAIN（今天会再来一次）＋ 进错题本。
+     * AGAIN 不额外改到期日，交给调度器自己按「今天再来」处理。
+     */
+    suspend fun settle(
+        word: StudyWord,
+        correct: Boolean,
+    ): Boolean =
+        runCatching {
+            withCol {
+                val card = Card(this, word.cardId)
+                sched.answerCard(card, if (correct) Rating.GOOD else Rating.AGAIN)
+            }
+            if (!correct) {
+                // 识别型答错只打标、不动出本进度（错题本进度只认输出型，见规格 §3）
+                VikiWeak.markRecognizedWrong(word.word)
+            }
+            true
+        }.getOrDefault(false)
+}

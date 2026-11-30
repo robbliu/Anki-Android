@@ -12,13 +12,13 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.ichi2.anki.AnkiActivity
 import com.ichi2.anki.DeckPicker
-import com.ichi2.anki.Reviewer
 import com.ichi2.anki.preferences.PreferencesActivity
 import com.ichi2.anki.preferences.VikiSettingsFragment
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
 import com.ichi2.anki.viki.ui.VikiHomeScreen
 import com.ichi2.anki.viki.ui.VikiLibrary
+import com.ichi2.anki.viki.ui.VikiStudyScreen
 import com.ichi2.anki.viki.ui.VikiLibraryScreen
 import com.ichi2.anki.viki.ui.QuizMode
 import com.ichi2.anki.viki.ui.VikiQuizScreen
@@ -49,6 +49,9 @@ class VikiHomeActivity : AnkiActivity() {
     private val libraryQuery = mutableStateOf("")
     /** 学习计划：选中的册 code 集合（存在 pref 里，重启后仍在）。构造期不能读 Context，onCreate 再填 */
     private val planCodes = mutableStateOf<Set<String>>(emptySet())
+    /** 学习会话：首页「开始学习/新词/复习」进入的临时页，替代原来的纯 Reviewer */
+    private val studyOpen = mutableStateOf(false)
+    private val studyMode = mutableStateOf(StudyMode.NORMAL)
     /** 小测是首页卡片区进入的临时页，不占底部导航的四个格 */
     private val quizOpen = mutableStateOf(false)
     /** 错题本是首页之上的临时页，也不占底部导航 */
@@ -77,7 +80,24 @@ class VikiHomeActivity : AnkiActivity() {
                 setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
                 setContent {
                     VikiTheme {
-                        if (weakOpen.value) {
+                        if (studyOpen.value) {
+                            VikiStudyScreen(
+                                library = library.value,
+                                preferNew = studyMode.value != StudyMode.REVIEW_FIRST,
+                                title =
+                                    when (studyMode.value) {
+                                        StudyMode.NEW_FIRST -> "先啃新词"
+                                        StudyMode.REVIEW_FIRST -> "先把到期的复习清掉"
+                                        StudyMode.NORMAL -> "今天学一组"
+                                    },
+                                onExit = {
+                                    studyOpen.value = false
+                                    refreshStats()
+                                    refreshLibrary()
+                                    refreshWeakCount()
+                                },
+                            )
+                        } else if (weakOpen.value) {
                             VikiWeakScreen(
                                 onBack = { weakOpen.value = false },
                                 onStartDrill = { words ->
@@ -199,7 +219,7 @@ class VikiHomeActivity : AnkiActivity() {
      * 直接按「学习计划」重建筛牌组（复习跨全书 + 新词只取计划各册）然后进复习页。
      * 没有计划时把用户送到词库页去勾选教材。
      */
-    private fun startStudy() {
+    private fun startStudy(mode: StudyMode) {
         lifecycleScope.launch {
             val prepared =
                 withContext(Dispatchers.IO) {
@@ -213,7 +233,8 @@ class VikiHomeActivity : AnkiActivity() {
                 tab.value = VikiTab.DECKS
                 return@launch
             }
-            startActivity(Reviewer.getIntent(this@VikiHomeActivity))
+            studyMode.value = mode
+            studyOpen.value = true
         }
     }
 
