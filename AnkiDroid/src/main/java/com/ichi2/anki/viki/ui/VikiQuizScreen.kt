@@ -244,14 +244,16 @@ internal data class StudyQuizItem(
 /**
  * 把一组学习词排成一组检测题：一个词一道题，题型按难度池随机抽、尽量不连着重复。
  * 规则：
- * - 新词第一次见永远先出「选择题」，看懂了再上难度；
+ * - 新词第一次见也参与随机抽，但只从「入门」档的池子里抽；
  * - 词组/整句只出认知类（选择题 / 听音辨义）；
+ * - 音效关掉时不抽「听音辨义 / 听写」这两种靠耳朵的题（否则题面一片空白、点喇叭也没声）；
  * - 某题型对某个词出不来（没图、例句里没这个词）就换下一种，全都不行才退回选择题。
  */
 internal suspend fun buildStudyQuizPlan(
     words: List<com.ichi2.anki.viki.StudyWord>,
     level: QuizLevel,
     library: VikiLibrary?,
+    soundOn: Boolean = true,
 ): List<StudyQuizItem> {
     if (words.isEmpty()) return emptyList()
     val tables = loadQuizTables()
@@ -263,7 +265,13 @@ internal suspend fun buildStudyQuizPlan(
             full.firstOrNull { it.word.equals(w.word, ignoreCase = true) }
                 ?: VikiWord(w.word, w.cn, w.pos, w.bookCode)
         // 新词第一次见也参与随机抽，只是限定在「入门」档的池子里（词组仍只出认知类）
-        val pool = if (w.isNew) VikiQuizLevel.poolFor(QuizLevel.EASY, w.word) else VikiQuizLevel.poolFor(level, w.word)
+        val basePool = if (w.isNew) VikiQuizLevel.poolFor(QuizLevel.EASY, w.word) else VikiQuizLevel.poolFor(level, w.word)
+        val pool =
+            if (soundOn) {
+                basePool
+            } else {
+                basePool.filter { it != QuizMode.LISTEN && it != QuizMode.DICTATION }.ifEmpty { listOf(QuizMode.CHOICE) }
+            }
         var picked: Pair<QuizMode, QuizQuestion>? = null
         VikiQuizLevel.pick(pool, last).forEach { m ->
             if (picked == null) {

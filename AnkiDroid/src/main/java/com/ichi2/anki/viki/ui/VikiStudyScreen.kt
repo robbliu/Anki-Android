@@ -172,7 +172,15 @@ fun VikiStudyScreen(
                                     scope.launch {
                                         val plan =
                                             withContext(Dispatchers.IO) {
-                                                buildStudyQuizPlan(batch, VikiQuizLevel.current(ctx), library)
+                                                buildStudyQuizPlan(
+                                                    batch,
+                                                    VikiQuizLevel.current(ctx),
+                                                    library,
+                                                    soundOn =
+                                                        androidx.preference.PreferenceManager
+                                                            .getDefaultSharedPreferences(ctx)
+                                                            .getBoolean("viki_sound_enabled", true),
+                                                )
                                             }
                                         quizPlan = plan
                                         index = 0
