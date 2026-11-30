@@ -1360,71 +1360,80 @@ internal fun QuizRunner(
                             isChosen -> colors.ratingAgain
                             else -> colors.surface
                         }
+                    // 选项卡和喇叭是两个框：喇叭在卡片外面，点喇叭不会顺带选中这一项
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 64.dp)
-                                .offset(x = shake.value.dp)
-                                .clip(RoundedCornerShape(dims.innerCorner))
-                                .background(bg)
-                                .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
-                                .clickable(enabled = !revealed) {
-                                    chosen = i
-                                    revealed = true
-                                    if (!isRight) {
-                                        // 答错：柔红 + 抖动 120ms，不出现「错」字
-                                        coroutineScope.launch {
-                                            shake.animateTo(8f, tween(60))
-                                            shake.animateTo(-8f, tween(60))
-                                            shake.animateTo(0f, tween(60))
-                                        }
-                                    }
-                                }.padding(horizontal = dims.space16, vertical = dims.space12),
+                        modifier = Modifier.fillMaxWidth().offset(x = shake.value.dp),
                     ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
                             modifier =
                                 Modifier
-                                    .size(32.dp)
-                                    .clip(CircleShape)
-                                    .background(colors.primarySoft),
+                                    .weight(1f)
+                                    .heightIn(min = 64.dp)
+                                    .clip(RoundedCornerShape(dims.innerCorner))
+                                    .background(bg)
+                                    .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
+                                    .clickable(enabled = !revealed) {
+                                        chosen = i
+                                        revealed = true
+                                        if (!isRight) {
+                                            // 答错：柔红 + 抖动 120ms，不出现「错」字
+                                            coroutineScope.launch {
+                                                shake.animateTo(8f, tween(60))
+                                                shake.animateTo(-8f, tween(60))
+                                                shake.animateTo(0f, tween(60))
+                                            }
+                                        }
+                                    }.padding(horizontal = dims.space16, vertical = dims.space12),
                         ) {
-                            Text("${i + 1}", style = MaterialTheme.vikiType.caption, color = colors.primaryDark)
-                        }
-                        Spacer(Modifier.width(dims.space12))
-                        Text(
-                            option,
-                            style =
-                                if (englishOptions) {
-                                    MaterialTheme.vikiType.wordMedium.copy(fontSize = 24.sp)
-                                } else {
-                                    MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp)
-                                },
-                            color = colors.textPrimary,
-                        )
-                        Spacer(Modifier.weight(1f))
-                        // 中文选项给个喇叭：一年级不认字也能点着听；英文选项不读，念出来等于送读音
-                        if (!englishOptions) {
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier =
                                     Modifier
-                                        .size(36.dp)
+                                        .size(32.dp)
                                         .clip(CircleShape)
-                                        .clickable { speaker.speak(option, force = true) },
+                                        .background(colors.primarySoft),
                             ) {
-                                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp))
+                                Text("${i + 1}", style = MaterialTheme.vikiType.caption, color = colors.primaryDark)
+                            }
+                            Spacer(Modifier.width(dims.space12))
+                            Text(
+                                option,
+                                style =
+                                    if (englishOptions) {
+                                        MaterialTheme.vikiType.wordMedium.copy(fontSize = 24.sp)
+                                    } else {
+                                        MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp)
+                                    },
+                                color = colors.textPrimary,
+                                modifier = Modifier.weight(1f),
+                            )
+                            // 不写提示语，直接把对错打在选项右侧（勾/叉）
+                            if (marked) {
+                                Spacer(Modifier.width(dims.space8))
+                                Text(
+                                    if (isRight) "✓" else "✗",
+                                    style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp),
+                                    color = if (isRight) colors.accentGreen else colors.errorSoft,
+                                )
                             }
                         }
-                        // 不写提示语，直接把对错打在选项右侧（勾/叉）
-                        if (marked) {
-                            Text(
-                                if (isRight) "✓" else "✗",
-                                style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp),
-                                color = if (isRight) colors.accentGreen else colors.errorSoft,
-                            )
+                        // 中文选项给个喇叭：一年级不认字也能点着听；英文选项不读，念出来等于送读音
+                        if (!englishOptions) {
+                            Spacer(Modifier.width(dims.space8))
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier =
+                                    Modifier
+                                        .size(64.dp)
+                                        .clip(RoundedCornerShape(dims.innerCorner))
+                                        .background(colors.surface)
+                                        .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
+                                        .clickable { speaker.speak(option, force = true) },
+                            ) {
+                                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp))
+                            }
                         }
                     }
                 }
