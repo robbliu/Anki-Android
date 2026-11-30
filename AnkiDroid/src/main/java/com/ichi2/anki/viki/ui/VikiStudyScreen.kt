@@ -88,6 +88,29 @@ fun VikiStudyScreen(
     var remaining by remember { mutableStateOf(0) }
     var loadedOnce by remember { mutableStateOf(false) }
     var quizPlan by remember { mutableStateOf<List<StudyQuizItem>>(emptyList()) }
+    // 只有新词走「看卡」阶段；复习词直接进检测，避免开卷
+    var learnIndex by remember { mutableStateOf(0) }
+
+    val learnWords = remember(batch) { batch.filter { it.isNew } }
+
+    suspend fun beginQuiz() {
+        val plan =
+            withContext(Dispatchers.IO) {
+                buildStudyQuizPlan(
+                    batch,
+                    VikiQuizLevel.current(ctx),
+                    library,
+                    options = VikiQuizLevel.optionCount(ctx),
+                    soundOn =
+                        androidx.preference.PreferenceManager
+                            .getDefaultSharedPreferences(ctx)
+                            .getBoolean("viki_sound_enabled", true),
+                )
+            }
+        quizPlan = plan
+        index = 0
+        phase = StudyPhase.QUIZ
+    }
 
     suspend fun load() {
         val next = withContext(Dispatchers.IO) { VikiStudy.nextBatch(order, VikiStudy.batchSize(ctx)) }
@@ -97,7 +120,14 @@ fun VikiStudyScreen(
         wrongWords = emptyList()
         remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
         quizPlan = emptyList()
-        phase = if (next.isEmpty()) StudyPhase.DONE else StudyPhase.LEARN
+        learnIndex = 0
+        // 一组里没有新词（纯复习）就直接进检测，不给看卡
+        phase =
+            when {
+                next.isEmpty() -> StudyPhase.DONE
+                next.any { it.isNew } -> StudyPhase.LEARN
+                else -> StudyPhase.PREP
+            }
     }
 
     LaunchedEffect(Unit) {
@@ -139,16 +169,21 @@ fun VikiStudyScreen(
                 Spacer(Modifier.width(dims.space8))
                 VikiPillProgress(
                     progress =
-                        if (phase == StudyPhase.QUIZ) {
-                            (index.toFloat() + 1f) / batch.size.coerceAtLeast(1)
-                        } else {
-                            (index.toFloat() + 1f) / batch.size.coerceAtLeast(1)
+                        when (phase) {
+                            StudyPhase.QUIZ -> (index.toFloat() + 1f) / quizPlan.size.coerceAtLeast(1)
+                            StudyPhase.LEARN -> (learnIndex.toFloat() + 1f) / learnWords.size.coerceAtLeast(1)
+                            else -> (index.toFloat() + 1f) / batch.size.coerceAtLeast(1)
                         },
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(dims.space12))
                 Text(
-                    if (phase == StudyPhase.DONE) "完成" else "${index + 1}/${batch.size}",
+                    when (phase) {
+                        StudyPhase.DONE -> "完成"
+                        StudyPhase.LEARN -> "${learnIndex + 1}/${learnWords.size.coerceAtLeast(1)}"
+                        StudyPhase.QUIZ -> "${index + 1}/${quizPlan.size.coerceAtLeast(1)}"
+                        else -> "${index + 1}/${batch.size.coerceAtLeast(1)}"
+                    },
                     style = MaterialTheme.vikiType.caption,
                     color = colors.textSecondary,
                 )
@@ -164,10 +199,11 @@ fun VikiStudyScreen(
                         color = colors.textSecondary,
                     )
 
+                // 学习卡只给新词（第一次见）；复习词不看卡，直接进检测，避免开卷
                 StudyPhase.LEARN -> {
-                    val word = batch.getOrNull(index)
+                    val word = learnWords.getOrNull(learnIndex)
                     if (word == null) {
-                        phase = StudyPhase.DONE
+                        phase = StudyPhase.PREP
                     } else {
                         LearnPanel(
                             word = word,
@@ -175,31 +211,24 @@ fun VikiStudyScreen(
                             onSpeak = { speaker.speak(word.word, force = true) },
                             onAutoSpeak = { speaker.speak(word.word) },
                             onNext = {
-                                if (index + 1 >= batch.size) {
-                                    scope.launch {
-                                        val plan =
-                                            withContext(Dispatchers.IO) {
-                                                buildStudyQuizPlan(
-                                                    batch,
-                                                    VikiQuizLevel.current(ctx),
-                                                    library,
-                                                    options = VikiQuizLevel.optionCount(ctx),
-                                                    soundOn =
-                                                        androidx.preference.PreferenceManager
-                                                            .getDefaultSharedPreferences(ctx)
-                                                            .getBoolean("viki_sound_enabled", true),
-                                                )
-                                            }
-                                        quizPlan = plan
-                                        index = 0
-                                        phase = StudyPhase.QUIZ
-                                    }
+                                if (learnIndex + 1 >= learnWords.size) {
+                                    phase = StudyPhase.PREP
                                 } else {
-                                    index += 1
+                                    learnIndex += 1
                                 }
                             },
                         )
                     }
+                }
+
+                // 看卡阶段结束（或整组都是复习词）→ 组内检测
+                StudyPhase.PREP -> {
+                    LaunchedEffect(Unit) { beginQuiz() }
+                    Text(
+                        "准备检测…",
+                        style = MaterialTheme.vikiType.exampleCn,
+                        color = colors.textSecondary,
+                    )
                 }
 
                 StudyPhase.QUIZ -> {
@@ -254,7 +283,7 @@ fun VikiStudyScreen(
                             )
                             if (batch.isNotEmpty()) {
                                 Text(
-                                    "看了 ${batch.size} 个词，检测通过 $correct 个" +
+                                    "这一组 ${batch.size} 个词（新词 ${learnWords.size} 个），检测通过 $correct 个" +
                                         if (wrongWords.isEmpty()) "，全对！" else "，错了 ${wrongWords.size} 个",
                                     style = MaterialTheme.vikiType.exampleCn,
                                     color = colors.textSecondary,
@@ -300,7 +329,7 @@ fun VikiStudyScreen(
     }
 }
 
-private enum class StudyPhase { LOADING, LEARN, QUIZ, DONE }
+private enum class StudyPhase { LOADING, LEARN, PREP, QUIZ, DONE }
 
 /** 学习卡：正面词 + 音标 + 发音，点「看释义」翻出中文/词性/例句/图。 */
 @Composable
