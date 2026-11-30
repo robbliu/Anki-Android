@@ -122,6 +122,10 @@ internal data class QuizQuestion(
     val exampleFull: String = "",
     /** T4：例句中文 */
     val exampleCn: String = "",
+    /** T12 音节拼词：正确音节块（按顺序拼回整词） */
+    val syllableBlocks: List<String> = emptyList(),
+    /** T12：混淆用的音节候选 */
+    val syllableChoices: List<String> = emptyList(),
 )
 
 internal fun buildQuestions(
@@ -715,6 +719,7 @@ private fun QuizChooser(
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
+    val ctx = LocalContext.current
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(dims.cardGap),

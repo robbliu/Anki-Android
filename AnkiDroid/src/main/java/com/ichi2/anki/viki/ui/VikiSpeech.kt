@@ -11,6 +11,7 @@ import android.media.PlaybackParams
 import android.os.Build
 import android.speech.tts.TextToSpeech
 import android.speech.tts.TextToSpeech.OnInitListener
+import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -68,6 +69,7 @@ class VikiSpeaker(
         bind(0)
     }
 
+    @Suppress("DEPRECATION")
     private fun bind(index: Int) {
         engineIndex = index
         val engine = ENGINES.getOrNull(index)
@@ -90,24 +92,39 @@ class VikiSpeaker(
                     }
                     ready = true
                     tts?.language = available
-                    tts?.setUtteranceProgressListener(
-                        object : android.speech.tts.UtteranceProgressListener() {
-                            override fun onStart(utteranceId: String?) = Unit
+                    // 有些编译目标上的 TextToSpeech 桩没有这个方法，走反射挂回调，失败也不影响发音
+                    tts?.let { engineTts ->
+                        runCatching {
+                            val listener =
+                                object : android.speech.tts.UtteranceProgressListener() {
+                                    @Suppress("OVERRIDE_DEPRECATION")
+                                    override fun onStart(utteranceId: String?) = Unit
 
-                            override fun onDone(utteranceId: String?) {
-                                if (utteranceId != SEQ_UTTERANCE) return
-                                val word = seqReplayWord ?: return
-                                seqReplayWord = null
-                                Log.i(TAG, "syllable seq done, replay '$word'")
-                                // 音节念完再回读一遍整词（用内置音频，没音频走 TTS）
-                                speak(word, force = true)
-                            }
+                                    @Suppress("OVERRIDE_DEPRECATION")
+                                    override fun onDone(utteranceId: String?) {
+                                        if (utteranceId != SEQ_UTTERANCE) return
+                                        val word = seqReplayWord ?: return
+                                        seqReplayWord = null
+                                        Log.i(TAG, "syllable seq done, replay '$word'")
+                                        // 音节念完再回读一遍整词（用内置音频，没音频走 TTS）
+                                        speak(word, force = true)
+                                    }
 
-                            override fun onError(utteranceId: String?) {
-                                seqReplayWord = null
-                            }
-                        },
-                    )
+                                    @Suppress("OVERRIDE_DEPRECATION")
+                                    override fun onError(utteranceId: String?) {
+                                        seqReplayWord = null
+                                    }
+                                }
+                            val m =
+                                android.speech.tts.TextToSpeech::class
+                                    .java
+                                    .getMethod(
+                                        "setUtteranceProgressListener",
+                                        android.speech.tts.UtteranceProgressListener::class.java,
+                                    )
+                            m.invoke(engineTts, listener)
+                        }.onFailure { Log.w(TAG, "hook utterance listener failed: " + it.message) }
+                    }
                     tts?.setSpeechRate(rate())
                     Log.i(TAG, "ready engine=${engine ?: "default"} locale=$available rate=${rate()}")
                     pending?.let { (text, force) ->
