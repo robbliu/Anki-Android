@@ -52,6 +52,8 @@ import kotlinx.coroutines.launch
 fun VikiWeakScreen(
     onBack: () -> Unit,
     onStartDrill: (List<String>) -> Unit,
+    /** 「只练这几个」：这批词进小测选型页，题型由用户挑 */
+    onStartPractice: (List<String>) -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -124,6 +126,10 @@ fun VikiWeakScreen(
                 VikiPrimaryButton(
                     text = "拼一拼这 $drillCount 个",
                     onClick = { onStartDrill(list.take(VikiWeak.BATCH_LIMIT).map { it.word }) },
+                )
+                VikiSecondaryButton(
+                    text = "只练这几个（选题型）",
+                    onClick = { onStartPractice(list.take(VikiWeak.BATCH_LIMIT).map { it.word }) },
                 )
                 VikiSecondaryButton(text = "回上一页", onClick = onBack)
             } else {

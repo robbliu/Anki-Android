@@ -383,9 +383,18 @@ fun VikiQuizScreen(
     var graduatedWord by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
-    val pool =
+    val fullPool =
         remember(library, planCodes, scopeAll, learnedWords) {
             quizPool(library, if (scopeAll) null else planCodes, learnedWords)
+        }
+    // 错题本「只练这几个」：池子收到这批词，但仍旧先展示选型页，让用户挑题型
+    val pool =
+        remember(fullPool, startWords) {
+            if (startWords.isEmpty()) {
+                fullPool
+            } else {
+                startWords.mapNotNull { raw -> library?.words?.firstOrNull { it.word.equals(raw, ignoreCase = true) } }
+            }
         }
     val speaker = rememberVikiSpeaker()
 
@@ -450,7 +459,7 @@ fun VikiQuizScreen(
             mode == null ->
                 QuizChooser(
                     poolSize = pool.size,
-                    hasPlan = planCodes.isNotEmpty(),
+                    hasPlan = planCodes.isNotEmpty() && startWords.isEmpty(),
                     scopeAll = scopeAll,
                     onScopeAll = { scopeAll = it },
                     onPick = ::start,

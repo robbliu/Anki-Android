@@ -86,6 +86,13 @@ class VikiHomeActivity : AnkiActivity() {
                                     weakOpen.value = false
                                     quizOpen.value = true
                                 },
+                                onStartPractice = { words ->
+                                    // 不预设题型：进选型页，池子只有这几个词
+                                    drillWords.value = words
+                                    drillMode.value = null
+                                    weakOpen.value = false
+                                    quizOpen.value = true
+                                },
                             )
                         } else if (quizOpen.value) {
                             VikiQuizScreen(
