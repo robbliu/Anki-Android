@@ -142,6 +142,11 @@ internal fun buildQuestions(
     val source =
         when (mode) {
             QuizMode.SPELL, QuizMode.UNSCRAMBLE, QuizMode.DICTATION -> pool.filter { w -> w.word.all { it.isLetter() } }
+            // 音节拼词只出「真能拆成两个以上音节」的词
+            QuizMode.SYLLABLE ->
+                pool.filter { w ->
+                    splitSyllableChunks(w.word, syllables[w.word].orEmpty()).size >= 2
+                }
             QuizMode.IMAGE -> pool.filter { images.containsKey(it.word.lowercase()) }
             // 例句填空只出「例句里真的出现这个词」的词，否则挖不出空
             QuizMode.EXAMPLE -> pool.filter { blankExample(it.word, examples[it.word]?.first.orEmpty()) != null }
@@ -161,6 +166,17 @@ internal fun buildQuestions(
                     syllable = syllable,
                     letters = scrambleLetters(w.word),
                 )
+            QuizMode.SYLLABLE -> {
+                val blocks = splitSyllableChunks(w.word, syllable)
+                QuizQuestion(
+                    w.word,
+                    w.cn,
+                    w.pos,
+                    syllable = syllable,
+                    syllableBlocks = blocks,
+                    syllableChoices = buildSyllableChoices(blocks, syllableBank(syllables)),
+                )
+            }
             QuizMode.IMAGE ->
                 QuizQuestion(
                     w.word,
@@ -228,6 +244,29 @@ internal fun buildQuestions(
             }
         }
     }
+}
+
+/** 全库音节块池：从所有 note 的音节字段里拆出干净的音节块，给混淆项用。 */
+private fun syllableBank(syllables: Map<String, String>): List<String> =
+    syllables.values
+        .flatMap { it.split('-') }
+        .map { it.trim() }
+        .filter { it.isNotEmpty() && it.all { c -> c.isLetter() } }
+        .distinct()
+
+/**
+ * 候选音节 = 正确块 + 混淆块，打乱。
+ * 混淆块优先挑长度相近的（让块宽接近，不靠长度猜），不够 3 个就不再凑。
+ */
+private fun buildSyllableChoices(
+    blocks: List<String>,
+    bank: List<String>,
+): List<String> {
+    val lower = blocks.map { it.lowercase() }.toSet()
+    val sameLen = bank.filter { it.lowercase() !in lower && it.length in blocks.map { b -> b.length }.toSet() }
+    val others = bank.filter { it.lowercase() !in lower && it !in sameLen }
+    val extra = (sameLen.shuffled() + others.shuffled()).distinct().take(3)
+    return (blocks + extra).shuffled()
 }
 
 /** 学习会话一次要用的三张表：音节 / 配图 / 例句 */
@@ -387,6 +426,7 @@ enum class QuizMode(
     DICTATION("听写", "只听发音，把单词写出来"),
     SPELL("拼写", "看中文，把单词拼出来"),
     UNSCRAMBLE("乱序拼词", "把打乱的字母点成正确的单词"),
+    SYLLABLE("音节拼词", "听读音，按顺序点音节拼出单词"),
 }
 
 /**
@@ -593,7 +633,10 @@ fun VikiQuizScreen(
                     onAnswer = { ok ->
                         val word = questions[index].word
                         val output =
-                            mode == QuizMode.SPELL || mode == QuizMode.UNSCRAMBLE || mode == QuizMode.DICTATION
+                            mode == QuizMode.SPELL ||
+                                mode == QuizMode.UNSCRAMBLE ||
+                                mode == QuizMode.DICTATION ||
+                                mode == QuizMode.SYLLABLE
                         if (ok) {
                             correct++
                             scope.launch {
@@ -766,7 +809,12 @@ internal fun QuizRunner(
     // 听音/听写这类靠耳朵的题必须读；选择题（题面就是单词）、拼写题（听到读音再动手拼）
     // 也按「读和写是两回事」默认读。看图/例句/看中文选英文不自动读——会直接把英文答案念出来。
     LaunchedEffect(question) {
-        if (mode == QuizMode.LISTEN || mode == QuizMode.DICTATION || mode == QuizMode.CHOICE || mode == QuizMode.SPELL) {
+        if (mode == QuizMode.LISTEN ||
+            mode == QuizMode.DICTATION ||
+            mode == QuizMode.CHOICE ||
+            mode == QuizMode.SPELL ||
+            mode == QuizMode.SYLLABLE
+        ) {
             speaker.speak(question.word)
         }
     }
@@ -1054,6 +1102,8 @@ internal fun QuizRunner(
                         }
                     }
                 }
+                // 音节拼词的中文题面、喇叭、答案槽都画在作答区，题面这一层不重复
+                QuizMode.SYLLABLE -> Unit
                 QuizMode.UNSCRAMBLE -> {
                     Text(
                         question.cn,
@@ -1183,6 +1233,95 @@ internal fun QuizRunner(
                     }
                 }
             }
+            QuizMode.SYLLABLE -> {
+                val blocks = question.syllableBlocks
+                val choices = question.syllableChoices
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        question.cn,
+                        style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
+                        color = colors.textPrimary,
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .size(48.dp)
+                                    .clip(CircleShape)
+                                    .background(colors.primarySoft)
+                                    .clickable { speaker.speak(question.word, force = true) },
+                        ) {
+                            Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp))
+                        }
+                        Spacer(Modifier.width(dims.space8))
+                        Text("听一听，再按顺序点音节", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
+                    }
+                    // 答案槽：一个音节一格，按顺序填
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        repeat(blocks.size) { i ->
+                            val filled = picked.getOrNull(i)?.let { choices.getOrElse(it) { "" } }.orEmpty()
+                            val isCurrent = !unscrambleChecked && i == picked.size
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier =
+                                    Modifier
+                                        .weight(1f)
+                                        .heightIn(min = 52.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(colors.surface)
+                                        .border(
+                                            width = if (isCurrent) 2.dp else 1.dp,
+                                            color = if (isCurrent) colors.primary else colors.outline,
+                                            shape = RoundedCornerShape(12.dp),
+                                        ).clickable(enabled = !unscrambleChecked && picked.size > i) { picked = picked.take(i) },
+                            ) {
+                                Text(
+                                    filled,
+                                    style =
+                                        MaterialTheme.vikiType.definition.copy(
+                                            fontSize = 24.sp,
+                                            fontWeight = FontWeight.Bold,
+                                        ),
+                                    color = colors.textPrimary,
+                                )
+                            }
+                        }
+                    }
+                    // 候选音节：正确块 + 混淆块，一行 4 个
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        choices.indices.chunked(4).forEach { rowIdx ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                rowIdx.forEach { idx ->
+                                    val used = picked.contains(idx)
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier =
+                                            Modifier
+                                                .weight(1f)
+                                                .heightIn(min = 52.dp)
+                                                .clip(RoundedCornerShape(12.dp))
+                                                .background(if (used) colors.background else colors.primarySoft)
+                                                .border(1.dp, colors.outline, RoundedCornerShape(12.dp))
+                                                .clickable(enabled = !unscrambleChecked && !used) { picked = picked + idx },
+                                    ) {
+                                        Text(
+                                            choices[idx],
+                                            style =
+                                                MaterialTheme.vikiType.definition.copy(
+                                                    fontSize = 20.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                ),
+                                            color = if (used) colors.textTertiary else colors.textPrimary,
+                                        )
+                                    }
+                                }
+                                repeat(4 - rowIdx.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
+                    }
+                }
+            }
             else -> {
                 // 选择题 / 听音辨义选的是中文意思；看图选词选的是英文单词
                 val englishOptions = mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN
@@ -1306,6 +1445,35 @@ internal fun QuizRunner(
                             onClick = {
                                 spelled = ""
                                 spellChecked = false
+                            },
+                        )
+                        VikiSecondaryButton(text = "算了，下一题", onClick = { answer(false) })
+                    }
+                }
+
+                QuizMode.SYLLABLE -> {
+                    val built = picked.joinToString("") { question.syllableChoices.getOrElse(it) { "" } }
+                    val target = question.syllableBlocks.joinToString("")
+                    if (!unscrambleChecked) {
+                        VikiPrimaryButton(
+                            text = "检查",
+                            enabled = picked.size == question.syllableBlocks.size,
+                            onClick = { unscrambleChecked = true },
+                        )
+                    } else if (built.equals(target, ignoreCase = true)) {
+                        Text("拼对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
+                        VikiPrimaryButton(text = "下一题", onClick = { answer(true) })
+                    } else {
+                        Text(
+                            "再试试，正确是 ${question.syllableBlocks.joinToString("-")}",
+                            style = MaterialTheme.vikiType.exampleCn,
+                            color = colors.errorSoft,
+                        )
+                        VikiPrimaryButton(
+                            text = "再拼一次",
+                            onClick = {
+                                picked = emptyList()
+                                unscrambleChecked = false
                             },
                         )
                         VikiSecondaryButton(text = "算了，下一题", onClick = { answer(false) })

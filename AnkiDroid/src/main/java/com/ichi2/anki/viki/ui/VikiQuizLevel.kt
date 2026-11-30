@@ -53,14 +53,21 @@ object VikiQuizLevel {
 
     /**
      * 各档的题型池。
-     * 入门：四选一、看图、听音、看中文选词，加上乱序拼词（点字母块，不用键盘）；
+     * 入门：四选一、看图、听音、看中文选词，加乱序拼词（点字母块，不用键盘）和音节拼词（按顺序点音节块）；
      * 标准：再加拼写、例句填空这两个产出型；
      * 挑战：再加听写（完全没提示的产出）。
      */
     fun pool(level: QuizLevel): List<QuizMode> =
         when (level) {
             QuizLevel.EASY ->
-                listOf(QuizMode.CHOICE, QuizMode.CN_EN, QuizMode.IMAGE, QuizMode.LISTEN, QuizMode.UNSCRAMBLE)
+                listOf(
+                    QuizMode.CHOICE,
+                    QuizMode.CN_EN,
+                    QuizMode.IMAGE,
+                    QuizMode.LISTEN,
+                    QuizMode.UNSCRAMBLE,
+                    QuizMode.SYLLABLE,
+                )
             QuizLevel.STANDARD -> pool(QuizLevel.EASY) + listOf(QuizMode.SPELL, QuizMode.EXAMPLE)
             QuizLevel.HARD -> pool(QuizLevel.STANDARD) + listOf(QuizMode.DICTATION)
         }

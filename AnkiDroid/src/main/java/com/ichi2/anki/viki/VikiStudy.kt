@@ -17,6 +17,8 @@ data class StudyWord(
     val word: String,
     val ipa: String,
     val ipaUs: String,
+    /** note 第 10 字段：音节拆分（Mon-day），没有就空 */
+    val syllable: String,
     val pos: String,
     val cn: String,
     val exampleEn: String,
@@ -97,6 +99,7 @@ object VikiStudy {
                             word = word,
                             ipa = f.getOrNull(1).orEmpty().trim(),
                             ipaUs = if (f.size > 12) f[12].trim() else "",
+                            syllable = f.getOrNull(9).orEmpty().trim(),
                             pos = f.getOrNull(2).orEmpty().trim(),
                             cn = cn,
                             exampleEn = f.getOrNull(4).orEmpty().trim(),

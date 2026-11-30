@@ -25,6 +25,24 @@ private const val ACCENT_KEY = "viki_voice_accent"
 private const val RATE_KEY = "viki_speech_rate"
 private const val TAG = "VikiSpeech"
 
+/** 音节朗读序列的 TTS 语句 id：念完音节后回读整词 */
+private const val SEQ_UTTERANCE = "viki-syllable-seq"
+
+/**
+ * 把 `Mon-day` 拆成 [Mon, day]。
+ * 只有「含连字符、去掉连字符后与单词完全一致」才认，避免音节表和词对不上时错位。
+ */
+internal fun splitSyllableChunks(
+    word: String,
+    syllable: String,
+): List<String> {
+    if (!syllable.contains('-')) return emptyList()
+    val parts = syllable.split('-').filter { it.isNotBlank() }
+    if (parts.size < 2) return emptyList()
+    if (!parts.joinToString("").equals(word, ignoreCase = true)) return emptyList()
+    return parts
+}
+
 internal const val DEFAULT_ACCENT = "us"
 internal const val DEFAULT_RATE = "1.0"
 
@@ -42,6 +60,8 @@ class VikiSpeaker(
     private var tts: TextToSpeech? = null
     private var ready = false
     private var pending: Pair<String, Boolean>? = null
+    /** 音节序列念完后要回读的词 */
+    private var seqReplayWord: String? = null
     private var engineIndex = -1
 
     init {
@@ -70,6 +90,24 @@ class VikiSpeaker(
                     }
                     ready = true
                     tts?.language = available
+                    tts?.setUtteranceProgressListener(
+                        object : android.speech.tts.UtteranceProgressListener() {
+                            override fun onStart(utteranceId: String?) = Unit
+
+                            override fun onDone(utteranceId: String?) {
+                                if (utteranceId != SEQ_UTTERANCE) return
+                                val word = seqReplayWord ?: return
+                                seqReplayWord = null
+                                Log.i(TAG, "syllable seq done, replay '$word'")
+                                // 音节念完再回读一遍整词（用内置音频，没音频走 TTS）
+                                speak(word, force = true)
+                            }
+
+                            override fun onError(utteranceId: String?) {
+                                seqReplayWord = null
+                            }
+                        },
+                    )
                     tts?.setSpeechRate(rate())
                     Log.i(TAG, "ready engine=${engine ?: "default"} locale=$available rate=${rate()}")
                     pending?.let { (text, force) ->
@@ -126,6 +164,50 @@ class VikiSpeaker(
         Log.i(TAG, "speak '$text' result=$result rate=${rate()}")
     }
 
+    /**
+     * 学习卡进卡时的完整朗读：整词一遍 → 逐个音节 → 再整词一遍（参考万词王的跟读节奏）。
+     * 音节用 TTS 念（内置音频只有整词）；音节念完由 TTS 回调再回读整词。
+     * 词没有可拆音节时退化成原来的整词朗读。
+     */
+    fun speakWordThenSyllables(
+        word: String,
+        syllable: String,
+        force: Boolean = false,
+    ) {
+        if (!force && !autoSoundEnabled()) {
+            Log.i(TAG, "auto sound off, skip seq '$word'")
+            return
+        }
+        val chunks = splitSyllableChunks(word, syllable)
+        if (chunks.size < 2) {
+            speak(word, force)
+            return
+        }
+        val r = rate()
+        val sayChunks = {
+            val engine = tts
+            if (engine == null || !ready) {
+                speak(word, force)
+            } else {
+                seqReplayWord = word
+                runCatching { engine.setSpeechRate(r) }
+                // 音节之间用逗号制造停顿，连读成一句，避免逐块排队抖动
+                val line = chunks.joinToString(", ")
+                val result = engine.speak(line, TextToSpeech.QUEUE_FLUSH, null, SEQ_UTTERANCE)
+                Log.i(TAG, "say syllables '$line' result=$result x$r")
+                if (result != TextToSpeech.SUCCESS) {
+                    seqReplayWord = null
+                    speak(word, force = true)
+                }
+            }
+            Unit
+        }
+        // 有内置音频先播整词，音频播完接音节；没有就直接音节→回读整词
+        if (!playBundled(word, accent(), r, onDone = sayChunks)) {
+            sayChunks()
+        }
+    }
+
     /** 内置音频：manifest 里 word -> us/uk 资源路径；按音色偏好取，缺失用另一版。 */
     private val bundled: Map<String, Pair<String?, String?>> by lazy { loadManifest() }
 
@@ -150,6 +232,7 @@ class VikiSpeaker(
         text: String,
         accent: String,
         rate: Float,
+        onDone: (() -> Unit)? = null,
     ): Boolean {
         val pair =
             bundled[text]
@@ -172,6 +255,7 @@ class VikiSpeaker(
                     setOnCompletionListener { mp ->
                         runCatching { mp.release() }
                         if (player === mp) player = null
+                        onDone?.invoke()
                     }
                     prepare()
                     applyRate(rate)

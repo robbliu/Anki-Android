@@ -217,8 +217,8 @@ fun VikiStudyScreen(
                         LearnPanel(
                             word = word,
                             title = title,
-                            onSpeak = { speaker.speak(word.word, force = true) },
-                            onAutoSpeak = { speaker.speak(word.word) },
+                            onSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable, force = true) },
+                            onAutoSpeak = { speaker.speakWordThenSyllables(word.word, word.syllable) },
                             onNext = {
                                 if (learnIndex + 1 >= learnWords.size) {
                                     phase = StudyPhase.PREP
@@ -423,6 +423,27 @@ private fun LearnPanel(
             ).joinToString("  ")
         if (ipaText.isNotBlank()) {
             Text(ipaText, style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp), color = colors.textSecondary)
+        }
+        // 音节：能拆才显示（Mon · day），点一下重走「整词→音节→整词」
+        val chunkList = splitSyllableChunks(word.word, word.syllable)
+        if (chunkList.size >= 2) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier =
+                    Modifier
+                        .padding(top = dims.space4)
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable { onSpeak() }
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+            ) {
+                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp))
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    "音节 " + chunkList.joinToString(" · "),
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                    color = colors.primaryDark,
+                )
+            }
         }
         Spacer(Modifier.height(dims.space12))
         Row(horizontalArrangement = Arrangement.spacedBy(dims.space12), verticalAlignment = Alignment.CenterVertically) {
