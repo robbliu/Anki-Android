@@ -198,6 +198,7 @@ fun VikiStudyScreen(
                             total = quizPlan.size,
                             speaker = speaker,
                             showProgress = false,
+                            scrollable = false,
                             quitLabel = "退出学习",
                             onAnswer =
                                 { ok ->
@@ -261,7 +262,10 @@ fun VikiStudyScreen(
             }
 
             Spacer(Modifier.height(dims.space8))
-            VikiSecondaryButton(text = "退出学习", onClick = exitStudy)
+            // 检测阶段 QuizRunner 自己有「退出学习」，别再来一个重复的
+            if (phase != StudyPhase.QUIZ) {
+                VikiSecondaryButton(text = "退出学习", onClick = exitStudy)
+            }
             Spacer(Modifier.height(dims.space24))
         }
     }

@@ -461,13 +461,22 @@ private fun ValueRow(
                     style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
                     color = MaterialTheme.vikiColors.textPrimary,
                 )
-                if (value != null) {
+                if (value != null && value.length <= 10) {
                     Text(
                         text = value,
                         style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium),
                         color = MaterialTheme.vikiColors.primaryDark,
                     )
                 }
+            }
+            // 值太长时（如「常规：忘了 1 分钟、10 分钟各回来一次…」）单独占一行，
+            // 否则会把标题挤成一列竖排字
+            if (value != null && value.length > 10) {
+                Text(
+                    text = value,
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium),
+                    color = MaterialTheme.vikiColors.primaryDark,
+                )
             }
             Text(text = summary, style = MaterialTheme.vikiType.caption, color = MaterialTheme.vikiColors.textSecondary)
         }

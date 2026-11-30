@@ -675,6 +675,8 @@ internal fun QuizRunner(
     quitLabel: String = "退出小测",
     /** 学习会话自己画了进度条，这里关掉避免两行 */
     showProgress: Boolean = true,
+    /** 嵌在有滚动容器的页面里时关掉自己的滚动，否则嵌套滚动会崩 */
+    scrollable: Boolean = true,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -708,7 +710,10 @@ internal fun QuizRunner(
     }
 
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .then(if (scrollable) Modifier.fillMaxSize().verticalScroll(rememberScrollState()) else Modifier),
         verticalArrangement = Arrangement.spacedBy(dims.cardGap),
     ) {
         Spacer(Modifier.height(dims.space12))
