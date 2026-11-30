@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.report.WordReport
+import com.ichi2.anki.viki.BatchOrder
 import com.ichi2.anki.viki.StudyWord
 import com.ichi2.anki.viki.VikiStudy
 import kotlinx.coroutines.Dispatchers
@@ -63,13 +64,13 @@ import java.io.File
 import kotlin.random.Random
 
 /**
- * @param preferNew 首页「新词」格进来时 true（新卡排前面），「复习」格 false（按队列原顺序）
+ * @param order 取词顺序：新词格 NEW_FIRST / 复习格 QUEUE_AS_IS / 开始学习 DUE_FIRST
  * @param title 顶部显示的一行说明
  */
 @Composable
 fun VikiStudyScreen(
     library: VikiLibrary?,
-    preferNew: Boolean,
+    order: BatchOrder,
     title: String,
     onExit: () -> Unit,
 ) {
@@ -89,7 +90,7 @@ fun VikiStudyScreen(
     var quizPlan by remember { mutableStateOf<List<StudyQuizItem>>(emptyList()) }
 
     suspend fun load() {
-        val next = withContext(Dispatchers.IO) { VikiStudy.nextBatch(preferNew, VikiStudy.batchSize(ctx)) }
+        val next = withContext(Dispatchers.IO) { VikiStudy.nextBatch(order, VikiStudy.batchSize(ctx)) }
         batch = next
         index = 0
         correct = 0

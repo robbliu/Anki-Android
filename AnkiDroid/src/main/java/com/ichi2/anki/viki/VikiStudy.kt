@@ -26,8 +26,20 @@ data class StudyWord(
     val isNew: Boolean,
 )
 
-/** 首页三个入口：新词优先 / 复习优先 / 正常（新词优先，同 Anki 默认） */
+/** 首页三个入口：新词优先 / 复习优先 / 正常（正常＝到期复习先清，余下的名额补新词） */
 enum class StudyMode { NORMAL, NEW_FIRST, REVIEW_FIRST }
+
+/** 一组词的取词顺序 */
+enum class BatchOrder {
+    /** 新卡排前面（「新词」入口） */
+    NEW_FIRST,
+
+    /** 按队列原顺序，不重排（「复习」入口） */
+    QUEUE_AS_IS,
+
+    /** 到期/学习中排前面，新卡放最后（「开始学习」入口：先清复习，再补新词） */
+    DUE_FIRST,
+}
 
 object VikiStudy {
     /** 一组多少词：默认 7（和小测的 10 题错开，节奏像百词斩的「一组过一遍」）；设置里可改成 5/7/10/15/20 */
@@ -48,20 +60,23 @@ object VikiStudy {
     /**
      * 取下一组词。
      *
-     * @param preferNew true = 新词优先（首页「新词」格），false = 按队列原顺序（复习优先的那批会被更早取到）
+     * @param order 取词顺序：新词优先 / 原队列 / 到期优先（「开始学习」默认）
      */
     suspend fun nextBatch(
-        preferNew: Boolean = true,
+        order: BatchOrder = BatchOrder.NEW_FIRST,
         size: Int = BATCH_SIZE,
     ): List<StudyWord> =
         runCatching {
             withCol {
                 val queued = backend.getQueuedCards(fetchLimit = size * 4, intradayLearningOnly = false).cardsList
                 val ordered =
-                    if (preferNew) {
-                        queued.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 0 else 1 }
-                    } else {
-                        queued
+                    when (order) {
+                        // 新卡排最前
+                        BatchOrder.NEW_FIRST -> queued.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 0 else 1 }
+                        // 不动队列顺序（Anki 自己按期排的那套）
+                        BatchOrder.QUEUE_AS_IS -> queued
+                        // 到期卡（含学习中）排前，新卡垫底：一组里先把该复习的还掉，名额不够才补新词
+                        BatchOrder.DUE_FIRST -> queued.sortedBy { q -> if (q.queue == QueuedCards.Queue.NEW) 1 else 0 }
                     }
                 val seenNotes = HashSet<Long>()
                 val out = mutableListOf<StudyWord>()

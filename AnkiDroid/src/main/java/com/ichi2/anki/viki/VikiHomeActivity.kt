@@ -89,12 +89,17 @@ class VikiHomeActivity : AnkiActivity() {
                         if (studyOpen.value) {
                             VikiStudyScreen(
                                 library = library.value,
-                                preferNew = studyMode.value != StudyMode.REVIEW_FIRST,
+                                order =
+                                    when (studyMode.value) {
+                                        StudyMode.NEW_FIRST -> BatchOrder.NEW_FIRST
+                                        StudyMode.REVIEW_FIRST -> BatchOrder.QUEUE_AS_IS
+                                        StudyMode.NORMAL -> BatchOrder.DUE_FIRST
+                                    },
                                 title =
                                     when (studyMode.value) {
                                         StudyMode.NEW_FIRST -> "先啃新词"
                                         StudyMode.REVIEW_FIRST -> "先把到期的复习清掉"
-                                        StudyMode.NORMAL -> "今天学一组"
+                                        StudyMode.NORMAL -> "先清复习，再学新词"
                                     },
                                 onExit = {
                                     studyOpen.value = false
