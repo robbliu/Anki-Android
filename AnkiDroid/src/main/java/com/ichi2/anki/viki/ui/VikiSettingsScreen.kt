@@ -55,7 +55,6 @@ private const val QUIZ_COUNT_KEY = "viki_quiz_count"
 private const val OPTION_COUNT_KEY = "viki_option_count"
 private const val WEAK_LIMIT_KEY = "viki_weak_limit"
 private const val WEAK_BATCH_KEY = "viki_weak_batch"
-private const val RATING_MODE_KEY = "viki_rating_mode"
 private const val QUIZ_LEVEL_KEY = "viki_quiz_level"
 private const val BLOCK_KEY = "viki_block_when_done"
 private const val SOUND_KEY = "viki_sound_enabled"
@@ -175,7 +174,7 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
                         .padding(horizontal = dims.screenEdge, vertical = dims.space8),
                 verticalArrangement = Arrangement.spacedBy(dims.cardGap),
             ) {
-                SectionTitle(ctx.getString(R.string.viki_cat_study))
+                SectionTitle(ctx.getString(R.string.viki_cat_amount))
 
                 if (streak >= 3) {
                     VikiCard {
@@ -295,6 +294,15 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
                     },
                 )
 
+                SwitchRow(
+                    title = ctx.getString(R.string.viki_block_when_done_title),
+                    summary = ctx.getString(R.string.viki_block_when_done_summary),
+                    checked = prefs.getBoolean(BLOCK_KEY, false),
+                    onCheckedChange = { target -> withParentPin { putBoolean(BLOCK_KEY, target) } },
+                )
+
+                SectionTitle(ctx.getString(R.string.viki_cat_quiz))
+
                 ValueRow(
                     title = ctx.getString(R.string.viki_quiz_count_title),
                     summary = ctx.getString(R.string.viki_quiz_count_summary),
@@ -400,39 +408,12 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
                             R.array.viki_quiz_level_entries,
                             QUIZ_LEVEL_KEY,
                             "standard",
-                            gated = true,
-                        )
-                    },
-                )
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_rating_mode_title),
-                    summary = ctx.getString(R.string.viki_rating_mode_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_rating_mode_values,
-                            R.array.viki_rating_mode_entries,
-                            prefs.getString(RATING_MODE_KEY, "auto") ?: "auto",
-                        ),
-                    onClick = {
-                        openOptions(
-                            ctx.getString(R.string.viki_rating_mode_title),
-                            R.array.viki_rating_mode_values,
-                            R.array.viki_rating_mode_entries,
-                            RATING_MODE_KEY,
-                            "auto",
                             gated = false,
                         )
                     },
                 )
 
-                SwitchRow(
-                    title = ctx.getString(R.string.viki_block_when_done_title),
-                    summary = ctx.getString(R.string.viki_block_when_done_summary),
-                    checked = prefs.getBoolean(BLOCK_KEY, false),
-                    onCheckedChange = { target -> withParentPin { putBoolean(BLOCK_KEY, target) } },
-                )
+                SectionTitle(ctx.getString(R.string.viki_cat_voice))
 
                 SwitchRow(
                     title = ctx.getString(R.string.viki_sound_enabled_title),
@@ -509,7 +490,7 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
                 )
 
                 Text(
-                    text = "学习参数（新卡/复习上限、学习步骤、间隔系数）由「学习强度预设」统一写入，不单独暴露数值。",
+                    text = "新卡/复习上限、学习步骤这些参数由「复习节奏」统一写入，不单独暴露数值。",
                     style = MaterialTheme.vikiType.caption,
                     color = colors.textTertiary,
                     modifier = Modifier.padding(top = dims.space8, bottom = dims.space24),

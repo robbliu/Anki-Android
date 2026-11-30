@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Viki Words：词库页（版本切换 + 分册进度 + 搜索）
+// Viki Words：词书页（版本切换 + 分册进度 + 搜索）
 package com.ichi2.anki.viki.ui
 
 import androidx.compose.foundation.background
@@ -66,7 +66,12 @@ fun VikiLibraryScreen(
             verticalArrangement = Arrangement.spacedBy(dims.cardGap),
         ) {
             Spacer(Modifier.height(dims.space8))
-            Text("词库", style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.primary)
+            Text("词书", style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.primary)
+            Text(
+                "这里选要背的书、设每天学多少",
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                color = colors.textSecondary,
+            )
             Text(
                 "勾选要学的册：新词只从勾选的册出，复习会带上以前学过的册",
                 style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),

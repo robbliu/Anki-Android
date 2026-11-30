@@ -8,6 +8,9 @@
     <string name="viki_settings_title">Viki 设置</string>
 
     <string name="viki_cat_study">学习</string>
+    <string name="viki_cat_amount">学习量</string>
+    <string name="viki_cat_quiz">题型与难度</string>
+    <string name="viki_cat_voice">声音与显示</string>
     <string name="viki_cat_about">关于</string>
 
     <!-- 每日时长上限：只封顶计分时长，不锁使用 -->

@@ -47,7 +47,7 @@ enum class VikiTab(
     val icon: String,
 ) {
     HOME("首页", "🏠"),
-    DECKS("词库", "📚"),
+    DECKS("词书", "📚"),
     REPORT("报告", "📊"),
     SETTINGS("设置", "⚙️"),
 }
@@ -133,10 +133,10 @@ fun VikiHomeScreen(
                 }
             }
 
-            // 继续学习
+            // 今日任务：一个入口把“今天要做什么”说完，别让人在四个按钮之间猜
             VikiCard(modifier = Modifier.background(colors.primarySoft, RoundedCornerShape(dims.cardCorner))) {
                 Text(
-                    text = "继续学习",
+                    text = "今天的任务",
                     style = MaterialTheme.vikiType.definition.copy(fontSize = 26.sp),
                     color = colors.textPrimary,
                 )
@@ -144,22 +144,35 @@ fun VikiHomeScreen(
                     text =
                         if (stats == null) {
                             "集合还没准备好，稍后再试"
+                        } else if (stats.dueNew + stats.dueLrn + stats.dueRev == 0) {
+                            "今天的词已经清空了，明天见"
                         } else {
                             "新词 ${stats.dueNew} 个 · 复习 ${stats.dueRev + stats.dueLrn} 个"
                         },
-                    style = MaterialTheme.vikiType.caption,
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
                     color = colors.textSecondary,
-                    modifier = Modifier.padding(top = dims.space4, bottom = dims.space12),
+                    modifier = Modifier.padding(top = dims.space4),
+                )
+                Text(
+                    text = "新词先看一遍卡，复习直接考",
+                    style = MaterialTheme.vikiType.caption,
+                    color = colors.textTertiary,
+                    modifier = Modifier.padding(top = 2.dp, bottom = dims.space12),
                 )
                 VikiPrimaryButton(text = "开始学习", onClick = { onStartStudy(StudyMode.NORMAL) })
             }
 
-            // 三格入口
+            // 次要入口：只想单独练某一类时用
+            Text(
+                text = "只想单独练一类？",
+                style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                color = colors.textTertiary,
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(dims.space12)) {
                 EntryTile(
                     icon = "🌱",
                     title = "新词",
-                    caption = "没学过的",
+                    caption = "只看新词",
                     value = "${stats?.dueNew ?: 0} 个",
                     tint = colors.accentGreen,
                     modifier = Modifier.weight(1f),
@@ -168,7 +181,7 @@ fun VikiHomeScreen(
                 EntryTile(
                     icon = "🔁",
                     title = "复习",
-                    caption = "学过的再练",
+                    caption = "只清复习",
                     value = "${(stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)} 个",
                     tint = colors.accentYellow,
                     modifier = Modifier.weight(1f),
@@ -177,7 +190,7 @@ fun VikiHomeScreen(
                 EntryTile(
                     icon = "✅",
                     title = "小测",
-                    caption = "考考自己",
+                    caption = "不计学习时长",
                     value = "${VikiQuizLevel.quizCount(ctx)} 题",
                     tint = colors.accentBlue,
                     modifier = Modifier.weight(1f),

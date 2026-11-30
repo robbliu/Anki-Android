@@ -728,7 +728,7 @@ private fun QuizChooser(
             }
         }
         Text(
-            if (poolSize == 0) "词库还没导入，先去词库页看看" else "共 $poolSize 个词可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 题",
+            if (poolSize == 0) "词书还没导入，先去词书页看看" else "共 $poolSize 个词可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 题",
             style = MaterialTheme.vikiType.caption,
             color = colors.textSecondary,
         )
@@ -1829,6 +1829,11 @@ private fun QuizResult(
         if (wrongWords.isNotEmpty()) {
             VikiPrimaryButton(text = "只练这几个", onClick = onRetryWrong)
         }
+        Text(
+            "小测不影响复习安排：考对的词也会按计划回来复习",
+            style = MaterialTheme.vikiType.caption,
+            color = colors.textTertiary,
+        )
         VikiSecondaryButton(text = "再测一次", onClick = onRetry, enabled = total > 0)
         VikiSecondaryButton(text = "回首页", onClick = onExit)
         Spacer(Modifier.height(dims.space24))
