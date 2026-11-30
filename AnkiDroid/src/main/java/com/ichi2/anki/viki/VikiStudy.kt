@@ -30,8 +30,20 @@ data class StudyWord(
 enum class StudyMode { NORMAL, NEW_FIRST, REVIEW_FIRST }
 
 object VikiStudy {
-    /** 一组多少词：和小测的 10 题错开，7 个一组节奏更像百词斩的「一组过一遍」 */
+    /** 一组多少词：默认 7（和小测的 10 题错开，节奏像百词斩的「一组过一遍」）；设置里可改成 5/7/10/15/20 */
     const val BATCH_SIZE = 7
+
+    /** 设置项 key：一组取几个词 */
+    const val BATCH_SIZE_KEY = "viki_batch_size"
+
+    /** 读设置里「一组几个词」，缺省 / 非法值回落默认 7 */
+    fun batchSize(ctx: android.content.Context): Int =
+        androidx.preference.PreferenceManager
+            .getDefaultSharedPreferences(ctx)
+            .getString(BATCH_SIZE_KEY, BATCH_SIZE.toString())
+            ?.toIntOrNull()
+            ?.coerceIn(3, 30)
+            ?: BATCH_SIZE
 
     /**
      * 取下一组词。

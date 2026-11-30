@@ -50,6 +50,22 @@
     <string name="viki_new_per_day_key">viki_new_per_day</string>
     <string name="viki_new_per_day_title">每天学几个新词</string>
     <string name="viki_new_per_day_summary">新词每天最多学几个，5–50 个</string>
+    <string name="viki_batch_size_title">一组取几个词</string>
+    <string name="viki_batch_size_summary">一次学习先过几个词，学完可以「再来一组」，直到当日新词额度用完</string>
+    <string-array name="viki_batch_size_entries">
+        <item>5 个</item>
+        <item>7 个</item>
+        <item>10 个</item>
+        <item>15 个</item>
+        <item>20 个</item>
+    </string-array>
+    <string-array name="viki_batch_size_values">
+        <item>5</item>
+        <item>7</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+    </string-array>
     <string-array name="viki_new_per_day_entries">
         <item>5 个</item>
         <item>10 个</item>

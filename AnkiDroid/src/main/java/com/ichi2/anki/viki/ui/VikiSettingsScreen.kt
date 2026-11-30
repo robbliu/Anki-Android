@@ -50,6 +50,7 @@ import com.ichi2.anki.report.WordReport
 private const val DAILY_LIMIT_KEY = "viki_daily_limit_min"
 private const val PRESET_KEY = "viki_deck_preset"
 private const val NEW_PER_DAY_KEY = "viki_new_per_day"
+private const val BATCH_SIZE_KEY = "viki_batch_size"
 private const val RATING_MODE_KEY = "viki_rating_mode"
 private const val QUIZ_LEVEL_KEY = "viki_quiz_level"
 private const val BLOCK_KEY = "viki_block_when_done"
@@ -264,6 +265,28 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
                             NEW_PER_DAY_KEY,
                             "20",
                             gated = true,
+                        )
+                    },
+                )
+
+                ValueRow(
+                    title = ctx.getString(R.string.viki_batch_size_title),
+                    summary = ctx.getString(R.string.viki_batch_size_summary),
+                    value =
+                        labelFor(
+                            ctx,
+                            R.array.viki_batch_size_values,
+                            R.array.viki_batch_size_entries,
+                            prefs.getString(BATCH_SIZE_KEY, "7") ?: "7",
+                        ),
+                    onClick = {
+                        openOptions(
+                            ctx.getString(R.string.viki_batch_size_title),
+                            R.array.viki_batch_size_values,
+                            R.array.viki_batch_size_entries,
+                            BATCH_SIZE_KEY,
+                            "7",
+                            gated = false,
                         )
                     },
                 )

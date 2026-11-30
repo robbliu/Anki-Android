@@ -89,7 +89,7 @@ fun VikiStudyScreen(
     var quizPlan by remember { mutableStateOf<List<StudyQuizItem>>(emptyList()) }
 
     suspend fun load() {
-        val next = withContext(Dispatchers.IO) { VikiStudy.nextBatch(preferNew) }
+        val next = withContext(Dispatchers.IO) { VikiStudy.nextBatch(preferNew, VikiStudy.batchSize(ctx)) }
         batch = next
         index = 0
         correct = 0
@@ -172,6 +172,7 @@ fun VikiStudyScreen(
                             word = word,
                             title = title,
                             onSpeak = { speaker.speak(word.word, force = true) },
+                            onAutoSpeak = { speaker.speak(word.word) },
                             onNext = {
                                 if (index + 1 >= batch.size) {
                                     scope.launch {
@@ -305,12 +306,16 @@ private fun LearnPanel(
     word: StudyWord,
     title: String,
     onSpeak: () -> Unit,
+    onAutoSpeak: () -> Unit,
     onNext: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
     var revealed by remember(word) { mutableStateOf(false) }
     var bitmap by remember(word) { mutableStateOf<ImageBitmap?>(null) }
+
+    // 应读尽读：进卡就自动读一遍这个词（音效开关关掉时不读，点喇叭仍然出声）
+    LaunchedEffect(word) { onAutoSpeak() }
 
     LaunchedEffect(word) {
         if (word.image.isNotBlank()) {

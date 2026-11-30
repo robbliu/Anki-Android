@@ -3,6 +3,7 @@
 package com.ichi2.anki.viki.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -61,15 +63,27 @@ fun VikiWeakScreen(
     val scope = rememberCoroutineScope()
     var entries by remember { mutableStateOf<List<WeakEntry>?>(null) }
     var pendingRemove by remember { mutableStateOf<WeakEntry?>(null) }
+    // 勾选项：默认按列表顺序选前 10 个（VikiWeak.BATCH_LIMIT），用户手动改过之后就不再自动重置
+    var selected by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var touched by remember { mutableStateOf(false) }
 
     suspend fun reload() {
-        entries = VikiWeak.entries(ctx)
+        val next = VikiWeak.entries(ctx)
+        entries = next
+        val words = next.map { it.word }
+        selected =
+            if (!touched) {
+                words.take(VikiWeak.BATCH_LIMIT).toSet()
+            } else {
+                selected.filter { it in words }.toSet()
+            }
     }
 
     LaunchedEffect(Unit) { reload() }
 
     val list = entries.orEmpty()
-    val drillCount = list.size.coerceAtMost(VikiWeak.BATCH_LIMIT)
+    val picked = list.filter { it.word in selected }.map { it.word }
+    val allSelected = list.isNotEmpty() && picked.size == list.size
 
     Box(
         modifier =
@@ -116,20 +130,68 @@ fun VikiWeakScreen(
                     list.forEach { entry ->
                         WeakRow(
                             entry = entry,
+                            checked = entry.word in selected,
+                            onToggle = {
+                                touched = true
+                                selected =
+                                    if (entry.word in selected) {
+                                        selected - entry.word
+                                    } else {
+                                        selected + entry.word
+                                    }
+                            },
                             onLongPress = { pendingRemove = entry },
                         )
                     }
             }
 
             if (list.isNotEmpty()) {
+                // 选词条：默认前 10 个，随时可改
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "已选 ${picked.size} 个",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        color = colors.textSecondary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        if (allSelected) "全不选" else "全选",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        color = colors.primary,
+                        modifier =
+                            Modifier
+                                .clickable {
+                                    touched = true
+                                    selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
+                                }.padding(dims.space8),
+                    )
+                    Text(
+                        "选前 10 个",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                        color = colors.primary,
+                        modifier =
+                            Modifier
+                                .clickable {
+                                    touched = true
+                                    selected = list.take(VikiWeak.BATCH_LIMIT).map { it.word }.toSet()
+                                }.padding(dims.space8),
+                    )
+                }
+                Text(
+                    "「拼一拼」直接进拼写题，是唯一能出本的练法；「只练这几个」进小测，题型自己挑。",
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                    color = colors.textTertiary,
+                )
                 Spacer(Modifier.height(dims.space8))
                 VikiPrimaryButton(
-                    text = "拼一拼这 $drillCount 个",
-                    onClick = { onStartDrill(list.take(VikiWeak.BATCH_LIMIT).map { it.word }) },
+                    text = "拼一拼这 ${picked.size} 个",
+                    enabled = picked.isNotEmpty(),
+                    onClick = { onStartDrill(picked) },
                 )
                 VikiSecondaryButton(
                     text = "只练这几个（选题型）",
-                    onClick = { onStartPractice(list.take(VikiWeak.BATCH_LIMIT).map { it.word }) },
+                    enabled = picked.isNotEmpty(),
+                    onClick = { onStartPractice(picked) },
                 )
                 VikiSecondaryButton(text = "回上一页", onClick = onBack)
             } else {
@@ -167,6 +229,8 @@ fun VikiWeakScreen(
 @Composable
 private fun WeakRow(
     entry: WeakEntry,
+    checked: Boolean,
+    onToggle: () -> Unit,
     onLongPress: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
@@ -178,10 +242,12 @@ private fun WeakRow(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(dims.innerCorner))
                 .background(colors.surface)
-                .combinedClickable(onClick = {}, onLongClick = onLongPress)
-                .padding(horizontal = dims.space16, vertical = dims.space12),
+                .combinedClickable(onClick = onToggle, onLongClick = onLongPress)
+                .padding(horizontal = dims.space8, vertical = dims.space12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        Checkbox(checked = checked, onCheckedChange = { onToggle() })
+        Spacer(Modifier.width(dims.space4))
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

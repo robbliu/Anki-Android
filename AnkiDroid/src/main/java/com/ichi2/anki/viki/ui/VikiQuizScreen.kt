@@ -700,9 +700,13 @@ internal fun QuizRunner(
     var bitmap by remember(question) { mutableStateOf<ImageBitmap?>(null) }
     val coroutineScope = rememberCoroutineScope()
 
-    // 听音辨义：进入这道题就自动读一遍（音效关掉时 speak 自己会静音）
+    // 应读尽读：进题自动读一遍（音效开关关掉时 speak 自己会静音）
+    // 听音/听写这类靠耳朵的题必须读；选择题（题面就是单词）、拼写题（听到读音再动手拼）
+    // 也按「读和写是两回事」默认读。看图/例句/看中文选英文不自动读——会直接把英文答案念出来。
     LaunchedEffect(question) {
-        if (mode == QuizMode.LISTEN || mode == QuizMode.DICTATION) speaker.speak(question.word)
+        if (mode == QuizMode.LISTEN || mode == QuizMode.DICTATION || mode == QuizMode.CHOICE || mode == QuizMode.SPELL) {
+            speaker.speak(question.word)
+        }
     }
 
     // 看图选词：只解一次图，失败保持空图不崩溃
