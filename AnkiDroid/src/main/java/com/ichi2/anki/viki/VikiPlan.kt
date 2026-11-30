@@ -68,12 +68,7 @@ object VikiPlan {
     private fun prefs(ctx: Context) = PreferenceManager.getDefaultSharedPreferences(ctx)
 
     /** 每天新卡上限（首页/学习会话算「今天还剩多少新词」要用，见 VikiStudy.remaining） */
-    fun newPerDay(ctx: Context): Int {
-        val prefs = prefs(ctx)
-        prefs.getString(VikiDeckPreset.PREF_NEW_PER_DAY, null)?.toIntOrNull()?.let { return it }
-        val preset = prefs.getString(VikiDeckPreset.PREF_PRESET, VikiDeckPreset.PRESET_STANDARD) ?: VikiDeckPreset.PRESET_STANDARD
-        return VikiDeckPreset.spec(preset)?.newPerDay ?: 20
-    }
+    fun newPerDay(ctx: Context): Int = VikiDeckPreset.newPerDay(ctx)
 
     private fun revPerDay(ctx: Context): Int {
         val prefs = prefs(ctx)

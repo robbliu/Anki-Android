@@ -31,14 +31,15 @@
         <item>0</item>
     </string-array>
 
-    <!-- 三档预设 + 每日新词（真正写入牌组选项见 VikiDeckPreset） -->
+    <!-- 复习节奏预设 + 每日新词（真正写入牌组选项见 VikiDeckPreset）
+         预设只管「忘掉的词多久回来、以后隔多久再考、每天最多复习多少」，不管每天学几个新词 -->
     <string name="viki_deck_preset_key">viki_deck_preset</string>
-    <string name="viki_deck_preset_title">学习强度预设</string>
-    <string name="viki_deck_preset_summary">写进牌组选项：新卡/复习上限 + 学习步骤</string>
+    <string name="viki_deck_preset_title">复习节奏</string>
+    <string name="viki_deck_preset_summary">决定忘掉的词多久回来一次、每天最多复习多少个</string>
     <string-array name="viki_preset_entries">
-        <item>轻松（1–2 年级）</item>
-        <item>标准（3–6 年级）</item>
-        <item>严格（初中）</item>
+        <item>慢慢来：忘了 1 分钟就回来，同一天反复练</item>
+        <item>常规：忘了 1 分钟、10 分钟各回来一次，第二天再复习</item>
+        <item>加强：忘了 10 分钟才回来，当天不再给第二次机会</item>
     </string-array>
     <string-array name="viki_preset_values">
         <item>light</item>
@@ -47,8 +48,8 @@
     </string-array>
 
     <string name="viki_new_per_day_key">viki_new_per_day</string>
-    <string name="viki_new_per_day_title">每日新词</string>
-    <string name="viki_new_per_day_summary">覆盖预设里的「新卡/日」，5–50 个</string>
+    <string name="viki_new_per_day_title">每天学几个新词</string>
+    <string name="viki_new_per_day_summary">新词每天最多学几个，5–50 个</string>
     <string-array name="viki_new_per_day_entries">
         <item>5 个</item>
         <item>10 个</item>
@@ -68,6 +69,21 @@
         <item>30</item>
         <item>40</item>
         <item>50</item>
+    </string-array>
+
+    <!-- 题目难度：决定学习/复习时出什么题（题型池见 VikiQuizLevel） -->
+    <string name="viki_quiz_level_key">viki_quiz_level</string>
+    <string name="viki_quiz_level_title">题目难度</string>
+    <string name="viki_quiz_level_summary">入门只出四选一和看图听音，挑战要做拼写、乱序和听写</string>
+    <string-array name="viki_quiz_level_entries">
+        <item>入门：四选一、看图、听音</item>
+        <item>标准：加上拼写、乱序、例句填空</item>
+        <item>挑战：再加听写（完全不给提示）</item>
+    </string-array>
+    <string-array name="viki_quiz_level_values">
+        <item>easy</item>
+        <item>standard</item>
+        <item>hard</item>
     </string-array>
 
     <!-- 评分方式（§5.3）：自动判断 = 背面只留「下一张」，四档由揭晓用时映射；手动选择 = 显示四档条。

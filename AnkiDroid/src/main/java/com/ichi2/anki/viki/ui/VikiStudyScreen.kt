@@ -86,6 +86,7 @@ fun VikiStudyScreen(
     var wrongWords by remember { mutableStateOf<List<String>>(emptyList()) }
     var remaining by remember { mutableStateOf(0) }
     var loadedOnce by remember { mutableStateOf(false) }
+    var quizPlan by remember { mutableStateOf<List<StudyQuizItem>>(emptyList()) }
 
     suspend fun load() {
         val next = withContext(Dispatchers.IO) { VikiStudy.nextBatch(preferNew) }
@@ -94,6 +95,7 @@ fun VikiStudyScreen(
         correct = 0
         wrongWords = emptyList()
         remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
+        quizPlan = emptyList()
         phase = if (next.isEmpty()) StudyPhase.DONE else StudyPhase.LEARN
     }
 
@@ -167,8 +169,15 @@ fun VikiStudyScreen(
                             onSpeak = { speaker.speak(word.word) },
                             onNext = {
                                 if (index + 1 >= batch.size) {
-                                    index = 0
-                                    phase = StudyPhase.QUIZ
+                                    scope.launch {
+                                        val plan =
+                                            withContext(Dispatchers.IO) {
+                                                buildStudyQuizPlan(batch, VikiQuizLevel.current(ctx), library)
+                                            }
+                                        quizPlan = plan
+                                        index = 0
+                                        phase = StudyPhase.QUIZ
+                                    }
                                 } else {
                                     index += 1
                                 }
@@ -178,27 +187,33 @@ fun VikiStudyScreen(
                 }
 
                 StudyPhase.QUIZ -> {
-                    val word = batch.getOrNull(index)
-                    if (word == null) {
+                    val item = quizPlan.getOrNull(index)
+                    if (item == null) {
                         phase = StudyPhase.DONE
                     } else {
-                        QuizPanel(
-                            word = word,
-                            options = remember(word) { buildCnOptions(word, library) },
-                            onSpeak = { speaker.speak(word.word) },
-                            onAnswered =
+                        QuizRunner(
+                            question = item.question,
+                            mode = item.mode,
+                            index = index,
+                            total = quizPlan.size,
+                            speaker = speaker,
+                            showProgress = false,
+                            quitLabel = "退出学习",
+                            onAnswer =
                                 { ok ->
+                                    val word = item.word
                                     WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = ok)
                                     if (ok) correct += 1 else wrongWords = wrongWords + word.word
                                     scope.launch {
                                         withContext(Dispatchers.IO) { VikiStudy.settle(ctx, word, ok) }
                                         index += 1
-                                        if (index >= batch.size) {
+                                        if (index >= quizPlan.size) {
                                             remaining = withContext(Dispatchers.IO) { VikiStudy.remaining(ctx) }
                                             phase = StudyPhase.DONE
                                         }
                                     }
                                 },
+                            onQuit = exitStudy,
                         )
                     }
                 }
@@ -359,109 +374,3 @@ private fun LearnPanel(
     }
 }
 
-/** 组内检测：看英文选中文，答完立刻揭晓并回显中文。 */
-@Composable
-private fun QuizPanel(
-    word: StudyWord,
-    options: List<String>,
-    onSpeak: () -> Unit,
-    onAnswered: (Boolean) -> Unit,
-) {
-    val colors = MaterialTheme.vikiColors
-    val dims = MaterialTheme.vikiDimens
-    var chosen by remember(word) { mutableStateOf<Int?>(null) }
-
-    VikiCard {
-        Text("还记得它什么意思吗", style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
-        Spacer(Modifier.height(dims.space8))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                word.word,
-                style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp, fontWeight = FontWeight.Bold),
-                color = colors.textPrimary,
-            )
-            Spacer(Modifier.width(dims.space12))
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(colors.primarySoft)
-                        .clickable(onClick = onSpeak),
-            ) {
-                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 20.sp))
-            }
-        }
-    }
-
-    options.forEachIndexed { i, option ->
-        val isRight = option == word.cn
-        val revealed = chosen != null
-        val bg =
-            when {
-                revealed && isRight -> colors.ratingGood
-                revealed && i == chosen -> colors.ratingAgain
-                else -> colors.surface
-            }
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 64.dp)
-                    .clip(RoundedCornerShape(dims.innerCorner))
-                    .background(bg)
-                    .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
-                    .clickable(enabled = chosen == null) { chosen = i }
-                    .padding(horizontal = dims.space16, vertical = dims.space12),
-        ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.size(32.dp).clip(CircleShape).background(colors.primarySoft),
-            ) {
-                Text("${i + 1}", style = MaterialTheme.vikiType.caption, color = colors.primaryDark)
-            }
-            Spacer(Modifier.width(dims.space12))
-            Text(
-                option,
-                style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
-                color = colors.textPrimary,
-                modifier = Modifier.weight(1f),
-            )
-        }
-    }
-
-    if (chosen != null) {
-        val ok = options.getOrNull(chosen!!) == word.cn
-        Text(
-            if (ok) "答对啦" else "正确答案是：${word.cn}",
-            style = MaterialTheme.vikiType.exampleCn,
-            color = if (ok) colors.accentGreen else colors.errorSoft,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        VikiPrimaryButton(text = "下一个", onClick = { onAnswered(ok) })
-    }
-}
-
-/** 4 个中文选项：正确项 + 同词性优先、字数相近的干扰项，每次进题重新打乱。 */
-private fun buildCnOptions(
-    word: StudyWord,
-    library: VikiLibrary?,
-): List<String> {
-    val right = word.cn.ifBlank { return listOf(word.word) }
-    val all = library?.words.orEmpty().filter { it.cn.isNotBlank() && it.cn != right }
-    // 干扰项按规格 §8.2 的优先级取：同册同词性 → 同册 → 同词性 → 全库
-    val sameBookPos = all.filter { it.bookCode == word.bookCode && it.pos == word.pos }
-    val sameBook = all.filter { it.bookCode == word.bookCode }
-    val samePos = all.filter { it.pos == word.pos }
-    val candidates =
-        (sameBookPos.shuffled(Random) + sameBook.shuffled(Random) + samePos.shuffled(Random) + all.shuffled(Random))
-            .distinctBy { it.cn }
-            .take(3)
-            .map { it.cn }
-    val filled = (listOf(right) + candidates).distinct().toMutableList()
-    while (filled.size < 4) filled.add("（暂无选项）")
-    return filled.shuffled(Random)
-}

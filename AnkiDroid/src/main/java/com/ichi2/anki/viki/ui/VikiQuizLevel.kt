@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Viki Words：学习/复习检测的题型难度（设置页「题目难度」）
+// 思路：档位决定「题型池」，具体出哪种从池子里随机抽，不排固定顺序。
+package com.ichi2.anki.viki.ui
+
+import android.content.Context
+import androidx.preference.PreferenceManager
+import kotlin.random.Random
+
+/** 入门 / 标准 / 挑战 */
+enum class QuizLevel(
+    val key: String,
+) {
+    EASY("easy"),
+    STANDARD("standard"),
+    HARD("hard"),
+    ;
+
+    companion object {
+        fun of(key: String?): QuizLevel = entries.firstOrNull { it.key == key } ?: STANDARD
+    }
+}
+
+object VikiQuizLevel {
+    const val PREF = "viki_quiz_level"
+
+    fun current(ctx: Context): QuizLevel =
+        QuizLevel.of(
+            PreferenceManager.getDefaultSharedPreferences(ctx).getString(PREF, QuizLevel.STANDARD.key),
+        )
+
+    /**
+     * 各档的题型池。
+     * 入门：只出认得出的题（四选一、看图、听音），不用键盘；
+     * 标准：加上拼写、乱序、例句填空这三个产出型；
+     * 挑战：再加听写（完全没提示的产出）。
+     */
+    fun pool(level: QuizLevel): List<QuizMode> =
+        when (level) {
+            QuizLevel.EASY -> listOf(QuizMode.CHOICE, QuizMode.CN_EN, QuizMode.IMAGE, QuizMode.LISTEN)
+            QuizLevel.STANDARD -> pool(QuizLevel.EASY) + listOf(QuizMode.UNSCRAMBLE, QuizMode.SPELL, QuizMode.EXAMPLE)
+            QuizLevel.HARD -> pool(QuizLevel.STANDARD) + listOf(QuizMode.DICTATION)
+        }
+
+    /**
+     * 词组/整句只出认知类：拼写、乱序对「how are you today」这种没用，
+     * 逐字母操作纯靠猜。
+     */
+    fun poolFor(
+        level: QuizLevel,
+        word: String,
+    ): List<QuizMode> = if (word.all { it.isLetter() }) pool(level) else listOf(QuizMode.CHOICE, QuizMode.LISTEN)
+
+    /** 从池子里随机挑一种，尽量不和上一题重复 */
+    fun pick(
+        pool: List<QuizMode>,
+        last: QuizMode?,
+    ): List<QuizMode> {
+        val rnd = Random(System.currentTimeMillis() + pool.size)
+        val fresh = if (pool.size > 1 && last != null) pool.filter { it != last }.ifEmpty { pool } else pool
+        return fresh.shuffled(rnd)
+    }
+}

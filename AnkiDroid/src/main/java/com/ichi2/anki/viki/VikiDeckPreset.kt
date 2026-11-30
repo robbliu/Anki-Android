@@ -15,6 +15,16 @@ object VikiDeckPreset {
 
     const val PREF_PRESET = "viki_deck_preset"
     const val PREF_NEW_PER_DAY = "viki_new_per_day"
+
+    /** 每天新学几个词：只由「每天学几个新词」这一项决定，不再跟节奏预设绑定 */
+    const val DEFAULT_NEW_PER_DAY = 20
+
+    fun newPerDay(ctx: Context): Int =
+        PreferenceManager
+            .getDefaultSharedPreferences(ctx)
+            .getString(PREF_NEW_PER_DAY, null)
+            ?.toIntOrNull()
+            ?: DEFAULT_NEW_PER_DAY
     private const val PREF_APPLIED = "viki_deck_preset_applied"
 
     const val PRESET_LIGHT = "light"
@@ -31,7 +41,6 @@ object VikiDeckPreset {
      * 盲写会被后端忽略，等于假开关。待真机 dump 一份 deck config JSON 确认键名后再补。
      */
     data class Spec(
-        val newPerDay: Int,
         val revPerDay: Int,
         val stepsSec: List<Int>,
         val intervalFactor: Double,
@@ -39,9 +48,9 @@ object VikiDeckPreset {
 
     fun spec(preset: String): Spec? =
         when (preset) {
-            PRESET_LIGHT -> Spec(newPerDay = 10, revPerDay = 100, stepsSec = listOf(60, 600), intervalFactor = 0.85)
-            PRESET_STANDARD -> Spec(newPerDay = 20, revPerDay = 200, stepsSec = listOf(60, 600, 86_400), intervalFactor = 1.0)
-            PRESET_STRICT -> Spec(newPerDay = 30, revPerDay = 300, stepsSec = listOf(600, 3600, 86_400), intervalFactor = 1.1)
+            PRESET_LIGHT -> Spec(revPerDay = 100, stepsSec = listOf(60, 600), intervalFactor = 0.85)
+            PRESET_STANDARD -> Spec(revPerDay = 200, stepsSec = listOf(60, 600, 86_400), intervalFactor = 1.0)
+            PRESET_STRICT -> Spec(revPerDay = 300, stepsSec = listOf(600, 3600, 86_400), intervalFactor = 1.1)
             else -> null
         }
 
@@ -53,17 +62,16 @@ object VikiDeckPreset {
         val prefs = PreferenceManager.getDefaultSharedPreferences(ctx)
         val preset = prefs.getString(PREF_PRESET, PRESET_STANDARD) ?: PRESET_STANDARD
         val target = spec(preset) ?: return
-        // 每日新词单独可调（5–50）：有值就覆盖预设里的新卡/日，复习上限仍按预设
-        val manualNew = prefs.getString(PREF_NEW_PER_DAY, null)?.toIntOrNull()
-        val newPerDay = manualNew ?: target.newPerDay
-        val marker = "$preset|$newPerDay|${target.revPerDay}|${target.stepsSec}|${target.intervalFactor}"
+        // 新卡/天只跟「每天学几个新词」走，节奏预设不再提供这一项
+        val newLimit = newPerDay(ctx)
+        val marker = "$preset|$newLimit|${target.revPerDay}|${target.stepsSec}|${target.intervalFactor}"
 
         if (prefs.getString(PREF_APPLIED, null) == marker) return
 
         withCol {
             decks.allConfig().forEach { config ->
                 val newObj = config.jsonObject.optJSONObject("new") ?: JSONObject().also { config.jsonObject.put("new", it) }
-                newObj.put("perDay", newPerDay)
+                newObj.put("perDay", newLimit)
                 newObj.put("delays", JSONArray(target.stepsSec))
 
                 val revObj = config.jsonObject.optJSONObject("rev") ?: JSONObject().also { config.jsonObject.put("rev", it) }

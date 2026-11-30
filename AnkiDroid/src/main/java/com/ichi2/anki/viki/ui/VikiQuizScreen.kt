@@ -102,7 +102,7 @@ private suspend fun loadLearnedWords(): Set<String> =
         set
     }.getOrDefault(emptySet())
 
-private data class QuizQuestion(
+internal data class QuizQuestion(
     val word: String,
     val cn: String,
     val pos: String,
@@ -121,7 +121,7 @@ private data class QuizQuestion(
     val exampleCn: String = "",
 )
 
-private fun buildQuestions(
+internal fun buildQuestions(
     pool: List<VikiWord>,
     mode: QuizMode,
     syllables: Map<String, String> = emptyMap(),
@@ -224,6 +224,67 @@ private fun buildQuestions(
     }
 }
 
+/** 学习会话一次要用的三张表：音节 / 配图 / 例句 */
+internal class QuizTables(
+    val syllables: Map<String, String>,
+    val images: Map<String, String>,
+    val examples: Map<String, Pair<String, String>>,
+)
+
+internal suspend fun loadQuizTables(): QuizTables =
+    QuizTables(loadSyllables(), loadImages(), loadExamples())
+
+/** 学习会话里的一道检测题 */
+internal data class StudyQuizItem(
+    val word: com.ichi2.anki.viki.StudyWord,
+    val mode: QuizMode,
+    val question: QuizQuestion,
+)
+
+/**
+ * 把一组学习词排成一组检测题：一个词一道题，题型按难度池随机抽、尽量不连着重复。
+ * 规则：
+ * - 新词第一次见永远先出「选择题」，看懂了再上难度；
+ * - 词组/整句只出认知类（选择题 / 听音辨义）；
+ * - 某题型对某个词出不来（没图、例句里没这个词）就换下一种，全都不行才退回选择题。
+ */
+internal suspend fun buildStudyQuizPlan(
+    words: List<com.ichi2.anki.viki.StudyWord>,
+    level: QuizLevel,
+    library: VikiLibrary?,
+): List<StudyQuizItem> {
+    if (words.isEmpty()) return emptyList()
+    val tables = loadQuizTables()
+    val full = library?.words.orEmpty()
+    val out = mutableListOf<StudyQuizItem>()
+    var last: QuizMode? = null
+    words.forEach { w ->
+        val vw =
+            full.firstOrNull { it.word.equals(w.word, ignoreCase = true) }
+                ?: VikiWord(w.word, w.cn, w.pos, w.bookCode)
+        val pool = if (w.isNew) listOf(QuizMode.CHOICE) else VikiQuizLevel.poolFor(level, w.word)
+        var picked: Pair<QuizMode, QuizQuestion>? = null
+        VikiQuizLevel.pick(pool, last).forEach { m ->
+            if (picked == null) {
+                val q = buildQuestions(listOf(vw), m, tables.syllables, tables.images, tables.examples, 1, full).firstOrNull()
+                if (q != null) picked = m to q
+            }
+        }
+        val finalPair =
+            picked ?: (
+                QuizMode.CHOICE to
+                    (
+                        buildQuestions(listOf(vw), QuizMode.CHOICE, tables.syllables, tables.images, tables.examples, 1, full)
+                            .firstOrNull()
+                            ?: QuizQuestion(vw.word, vw.cn, vw.pos, listOf(vw.cn))
+                    )
+            )
+        last = finalPair.first
+        out += StudyQuizItem(w, finalPair.first, finalPair.second)
+    }
+    return out
+}
+
 /**
  * 看图选词的英文干扰项。
  * 优先同册同词性 → 同册 → 同词性 → 全池 → 全库；
@@ -305,7 +366,7 @@ enum class QuizMode(
  * 从集合里读 note 的图片字段（Word → Image 文件名），没有图的词不进这张表。
  * 失败返回空表：看图选词那档就自动没有题可出，不影响别的题型。
  */
-private suspend fun loadImages(): Map<String, String> =
+internal suspend fun loadImages(): Map<String, String> =
     runCatching {
         val map = mutableMapOf<String, String>()
         withCol {
@@ -323,7 +384,7 @@ private suspend fun loadImages(): Map<String, String> =
     }.getOrDefault(emptyMap())
 
 /** 从集合里读 note 的音节字段（Word → Syllable），失败就返回空表，不影响小测。 */
-private suspend fun loadSyllables(): Map<String, String> =
+internal suspend fun loadSyllables(): Map<String, String> =
     runCatching {
         val map = mutableMapOf<String, String>()
         withCol {
@@ -338,7 +399,7 @@ private suspend fun loadSyllables(): Map<String, String> =
     }.getOrDefault(emptyMap())
 
 /** 从集合里读例句中英（Word → (ExampleEn, ExampleCn)），失败返回空表。 */
-private suspend fun loadExamples(): Map<String, Pair<String, String>> =
+internal suspend fun loadExamples(): Map<String, Pair<String, String>> =
     runCatching {
         val map = mutableMapOf<String, Pair<String, String>>()
         withCol {
@@ -602,7 +663,7 @@ private fun ScopeChip(
 }
 
 @Composable
-private fun QuizRunner(
+internal fun QuizRunner(
     question: QuizQuestion,
     mode: QuizMode,
     index: Int,
@@ -610,6 +671,10 @@ private fun QuizRunner(
     speaker: VikiSpeaker,
     onAnswer: (Boolean) -> Unit,
     onQuit: () -> Unit,
+    /** 学习会话复用时换成「退出学习」 */
+    quitLabel: String = "退出小测",
+    /** 学习会话自己画了进度条，这里关掉避免两行 */
+    showProgress: Boolean = true,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -647,14 +712,16 @@ private fun QuizRunner(
         verticalArrangement = Arrangement.spacedBy(dims.cardGap),
     ) {
         Spacer(Modifier.height(dims.space12))
-        // 进度：胶囊条 + 7/10
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            VikiPillProgress(
-                progress = (index.toFloat() + 1f) / total,
-                modifier = Modifier.weight(1f),
-            )
-            Spacer(Modifier.width(dims.space12))
-            Text("${index + 1}/$total", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+        if (showProgress) {
+            // 进度：胶囊条 + 7/10
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                VikiPillProgress(
+                    progress = (index.toFloat() + 1f) / total,
+                    modifier = Modifier.weight(1f),
+                )
+                Spacer(Modifier.width(dims.space12))
+                Text("${index + 1}/$total", style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
+            }
         }
 
         VikiCard {
@@ -1126,7 +1193,7 @@ private fun QuizRunner(
         }
 
         Spacer(Modifier.height(dims.space8))
-        VikiSecondaryButton(text = "退出小测", onClick = onQuit)
+        VikiSecondaryButton(text = quitLabel, onClick = onQuit)
         Spacer(Modifier.height(dims.space24))
     }
 }
