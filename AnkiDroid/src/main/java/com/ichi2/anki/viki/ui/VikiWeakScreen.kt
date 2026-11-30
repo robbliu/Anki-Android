@@ -107,7 +107,7 @@ fun VikiWeakScreen(
                 Column(modifier = Modifier.weight(1f)) {
                     Text("错题本", style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.primary)
                     Text(
-                        "${list.size} 词 · 输出型拼对 $gradLimit 次（隔天才算数）就毕业",
+                        "${list.size} 词 · 拼对 $gradLimit 次（每天算一次）就学会",
                         style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                         color = colors.textSecondary,
                     )
@@ -125,7 +125,7 @@ fun VikiWeakScreen(
                             color = colors.textPrimary,
                         )
                         Text(
-                            "小测里答错的词会自动进这里。答错打标、拼写/乱序答对 $gradLimit 次（跨天）就自动划掉。",
+                            "小测里答错的词会自动到这里。拼写或乱序拼对 $gradLimit 次（每天算一次）就自动划掉。",
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                             color = colors.textSecondary,
                         )
@@ -185,18 +185,18 @@ fun VikiWeakScreen(
                     }
                 }
                 Text(
-                    "「拼一拼」直接进拼写题，是唯一能出本的练法；「只练这几个」进小测，题型自己挑。",
+                    "「练这 N 个」直接练拼写（拼对才算学会）；「选择题型再练」去小测，题型自己挑。",
                     style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                     color = colors.textTertiary,
                 )
                 Spacer(Modifier.height(dims.space8))
                 VikiPrimaryButton(
-                    text = "拼一拼这 ${picked.size} 个",
+                    text = "练这 ${picked.size} 个",
                     enabled = picked.isNotEmpty(),
                     onClick = { onStartDrill(picked) },
                 )
                 VikiSecondaryButton(
-                    text = "只练这几个（选题型）",
+                    text = "选择题型再练",
                     enabled = picked.isNotEmpty(),
                     onClick = { onStartPractice(picked) },
                 )
@@ -305,7 +305,7 @@ private fun WeakRow(
         }
         Spacer(Modifier.width(dims.space8))
         Text(
-            "差 $need 次",
+            "还差 $need 次",
             style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp),
             color = colors.textTertiary,
         )

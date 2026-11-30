@@ -30,8 +30,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -456,6 +458,8 @@ fun VikiQuizScreen(
     var index by remember { mutableStateOf(0) }
     var correct by remember { mutableStateOf(0) }
     var finished by remember { mutableStateOf(false) }
+    // 小测中途退出也要确认（和学一样，别一蹭就走）
+    var confirmQuit by remember { mutableStateOf(false) }
     var syllables by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var images by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var examples by remember { mutableStateOf<Map<String, Pair<String, String>>>(emptyMap()) }
@@ -611,9 +615,26 @@ fun VikiQuizScreen(
                             index++
                         }
                     },
-                    onQuit = onExit,
+                    onQuit = { confirmQuit = true },
                 )
         }
+        if (confirmQuit) {
+            AlertDialog(
+                onDismissRequest = { confirmQuit = false },
+                title = { Text("还没考完，要走吗？") },
+                text = { Text(if (index > 0) "已经做了 $index 题，走了这次成绩就不算了。" else "走了这次就不算了。") },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            confirmQuit = false
+                            onExit()
+                        },
+                    ) { Text("退出") }
+                },
+                dismissButton = { TextButton(onClick = { confirmQuit = false }) { Text("接着做") } },
+            )
+        }
+
         // 毕业提示（§3.2 第 5 条）：拼一拼里跨天拼对第 2 次时轻提示
         graduatedWord?.let { word ->
             LaunchedEffect(word) {
@@ -733,6 +754,13 @@ internal fun QuizRunner(
     // 看图选词：图片解码结果
     var bitmap by remember(question) { mutableStateOf<ImageBitmap?>(null) }
     val coroutineScope = rememberCoroutineScope()
+
+    // 答对/答错给一声短音效（音效开关关掉就不响）
+    val beepCtx = LocalContext.current
+    val answer: (Boolean) -> Unit = { ok ->
+        VikiBeep.play(beepCtx, ok)
+        onAnswer(ok)
+    }
 
     // 应读尽读：进题自动读一遍（音效开关关掉时 speak 自己会静音）
     // 听音/听写这类靠耳朵的题必须读；选择题（题面就是单词）、拼写题（听到读音再动手拼）
@@ -1157,12 +1185,8 @@ internal fun QuizRunner(
             }
             else -> {
                 // 选择题 / 听音辨义选的是中文意思；看图选词选的是英文单词
-                val rightAnswer =
-                    if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) {
-                        question.word
-                    } else {
-                        question.cn
-                    }
+                val englishOptions = mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN
+                val rightAnswer = if (englishOptions) question.word else question.cn
                 question.options.forEachIndexed { i, option ->
                     val isRight = option == rightAnswer
                     val isChosen = revealed && i == chosen
@@ -1211,16 +1235,29 @@ internal fun QuizRunner(
                         Text(
                             option,
                             style =
-                                if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) {
+                                if (englishOptions) {
                                     MaterialTheme.vikiType.wordMedium.copy(fontSize = 24.sp)
                                 } else {
                                     MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp)
                                 },
                             color = colors.textPrimary,
                         )
+                        Spacer(Modifier.weight(1f))
+                        // 中文选项给个喇叭：一年级不认字也能点着听；英文选项不读，念出来等于送读音
+                        if (!englishOptions) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier =
+                                    Modifier
+                                        .size(36.dp)
+                                        .clip(CircleShape)
+                                        .clickable { speaker.speak(option, force = true) },
+                            ) {
+                                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp))
+                            }
+                        }
                         // 不写提示语，直接把对错打在选项右侧（勾/叉）
                         if (marked) {
-                            Spacer(Modifier.weight(1f))
                             Text(
                                 if (isRight) "✓" else "✗",
                                 style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp),
@@ -1249,7 +1286,7 @@ internal fun QuizRunner(
                         )
                     } else if (spelled.equals(question.word, ignoreCase = true)) {
                         Text("写对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
-                        VikiPrimaryButton(text = "下一题", onClick = { onAnswer(true) })
+                        VikiPrimaryButton(text = "下一题", onClick = { answer(true) })
                     } else {
                         Text(
                             "再试一次，正确是 ${question.word}",
@@ -1271,7 +1308,7 @@ internal fun QuizRunner(
                                 spellChecked = false
                             },
                         )
-                        VikiSecondaryButton(text = "算了，下一题", onClick = { onAnswer(false) })
+                        VikiSecondaryButton(text = "算了，下一题", onClick = { answer(false) })
                     }
                 }
 
@@ -1285,7 +1322,7 @@ internal fun QuizRunner(
                         )
                     } else if (built.equals(question.word, ignoreCase = true)) {
                         Text("拼对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
-                        VikiPrimaryButton(text = "下一题", onClick = { onAnswer(true) })
+                        VikiPrimaryButton(text = "下一题", onClick = { answer(true) })
                     } else {
                         Text(
                             "再试试，正确是 ${question.word}",
@@ -1299,7 +1336,7 @@ internal fun QuizRunner(
                                 unscrambleChecked = false
                             },
                         )
-                        VikiSecondaryButton(text = "算了，下一题", onClick = { onAnswer(false) })
+                        VikiSecondaryButton(text = "算了，下一题", onClick = { answer(false) })
                     }
                 }
 
@@ -1324,7 +1361,7 @@ internal fun QuizRunner(
                             }
                         }
                         // 答错不写字、不要求重选：只看选项上的红叉与绿勾
-                        VikiPrimaryButton(text = "下一题", onClick = { onAnswer(isRight) })
+                        VikiPrimaryButton(text = "下一题", onClick = { answer(isRight) })
                     }
                 }
             }

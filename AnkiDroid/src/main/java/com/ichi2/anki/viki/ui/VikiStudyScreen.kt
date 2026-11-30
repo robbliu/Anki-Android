@@ -30,8 +30,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -90,6 +92,8 @@ fun VikiStudyScreen(
     var quizPlan by remember { mutableStateOf<List<StudyQuizItem>>(emptyList()) }
     // 只有新词走「看卡」阶段；复习词直接进检测，避免开卷
     var learnIndex by remember { mutableStateOf(0) }
+    // 退出要确认：小孩很容易蹭到左上角，别一碰就把学了一半的一组丢掉
+    var confirmExit by remember { mutableStateOf(false) }
 
     val learnWords = remember(batch) { batch.filter { it.isNew } }
 
@@ -130,6 +134,11 @@ fun VikiStudyScreen(
             }
     }
 
+    // 学完一组给一声完成音（音效开关关掉就不响）
+    LaunchedEffect(phase) {
+        if (phase == StudyPhase.DONE) VikiBeep.play(ctx, true)
+    }
+
     LaunchedEffect(Unit) {
         if (!loadedOnce) {
             loadedOnce = true
@@ -165,7 +174,7 @@ fun VikiStudyScreen(
             Spacer(Modifier.height(dims.space12))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // 退出放顶栏左侧，做成轻量小按钮（不做底部大按钮）
-                VikiQuitChip(text = "退出", onClick = exitStudy)
+                VikiQuitChip(text = "退出", onClick = { confirmExit = true })
                 Spacer(Modifier.width(dims.space8))
                 VikiPillProgress(
                     progress =
@@ -258,7 +267,7 @@ fun VikiStudyScreen(
                                         }
                                     }
                                 },
-                            onQuit = exitStudy,
+                            onQuit = { confirmExit = true },
                         )
                     }
                 }
@@ -326,6 +335,31 @@ fun VikiStudyScreen(
             }
             }
         }
+    }
+
+    // 退出确认：已经学过的部分照常结账，只是别一蹭就走
+    if (confirmExit) {
+        val doneWords = if (phase == StudyPhase.QUIZ) index else learnIndex
+        AlertDialog(
+            onDismissRequest = { confirmExit = false },
+            title = { Text("还没学完，要走吗？") },
+            text = {
+                Text(
+                    if (doneWords > 0) "已经学了 $doneWords 个词，走了下次接着来。" else "走了下次接着来。",
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmExit = false
+                        exitStudy()
+                    },
+                ) { Text("退出") }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmExit = false }) { Text("接着学") }
+            },
+        )
     }
 }
 

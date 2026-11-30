@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -38,14 +39,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.viki.StudyMode
 
-/** 底部导航的四个格子（图标素材还没定稿，先用文字 + 选中短横条，不做假图标） */
+/** 底部导航的四个格子：先用系统 emoji 当图标（真素材等统一做 UI 时再换） */
 enum class VikiTab(
     val label: String,
+    val icon: String,
 ) {
-    HOME("首页"),
-    DECKS("词库"),
-    REPORT("报告"),
-    SETTINGS("设置"),
+    HOME("首页", "🏠"),
+    DECKS("词库", "📚"),
+    REPORT("报告", "📊"),
+    SETTINGS("设置", "⚙️"),
 }
 
 @Composable
@@ -150,24 +152,27 @@ fun VikiHomeScreen(
             // 三格入口
             Row(horizontalArrangement = Arrangement.spacedBy(dims.space12)) {
                 EntryTile(
+                    icon = "🌱",
                     title = "新词",
-                    caption = "探索新单词",
+                    caption = "没学过的",
                     value = "${stats?.dueNew ?: 0} 个",
                     tint = colors.accentGreen,
                     modifier = Modifier.weight(1f),
                     onClick = { onStartStudy(StudyMode.NEW_FIRST) },
                 )
                 EntryTile(
+                    icon = "🔁",
                     title = "复习",
-                    caption = "巩固记忆",
+                    caption = "学过的再练",
                     value = "${(stats?.dueRev ?: 0) + (stats?.dueLrn ?: 0)} 个",
                     tint = colors.accentYellow,
                     modifier = Modifier.weight(1f),
                     onClick = { onStartStudy(StudyMode.REVIEW_FIRST) },
                 )
                 EntryTile(
+                    icon = "✅",
                     title = "小测",
-                    caption = "检验成果",
+                    caption = "考考自己",
                     value = "${VikiQuizLevel.quizCount(ctx)} 题",
                     tint = colors.accentBlue,
                     modifier = Modifier.weight(1f),
@@ -223,6 +228,7 @@ private fun GoalRing(
 
 @Composable
 private fun EntryTile(
+    icon: String,
     title: String,
     caption: String,
     value: String,
@@ -241,6 +247,7 @@ private fun EntryTile(
                 .heightIn(min = 118.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        Text(icon, style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
         Text(
             title,
             style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold),
@@ -280,15 +287,12 @@ fun VikiBottomBar(
                         .heightIn(min = 48.dp, max = 56.dp)
                         .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
-                Box(
-                    modifier =
-                        Modifier
-                            .height(3.dp)
-                            .size(width = 18.dp, height = 3.dp)
-                            .clip(RoundedCornerShape(2.dp))
-                            .background(if (isSelected) colors.primary else Color.Transparent),
+                Text(
+                    text = tab.icon,
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 22.sp),
+                    modifier = Modifier.alpha(if (isSelected) 1f else 0.55f),
                 )
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(2.dp))
                 Text(
                     text = tab.label,
                     style = MaterialTheme.vikiType.ratingHint.copy(fontSize = 14.sp),
