@@ -30,7 +30,9 @@ import com.ichi2.anki.viki.ui.VikiTab
 import com.ichi2.anki.viki.ui.VikiTheme
 import com.ichi2.anki.viki.ui.loadVikiLibraryWithProgress
 import com.ichi2.anki.viki.ui.loadVikiStats
+import com.ichi2.anki.viki.ui.VikiBadge
 import com.ichi2.anki.viki.ui.refreshBadges
+import com.ichi2.anki.viki.ui.vikiBadgeOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -67,6 +69,10 @@ class VikiHomeActivity : AnkiActivity() {
     private val unlockedBadges = mutableStateOf<Set<String>>(emptySet())
     /** 徽章墙是报告页之上的临时页 */
     private val badgesOpen = mutableStateOf(false)
+    /** 刚解锁、还没跟用户说过的徽章：首页弹一次「收下」就清空 */
+    private val newBadges = mutableStateOf<List<VikiBadge>>(emptyList())
+    /** 首次刷新只灌数据、不弹窗（否则老用户每次启动都会被弹一遍） */
+    private var badgesPrimed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -190,6 +196,8 @@ class VikiHomeActivity : AnkiActivity() {
                                         onOpenReport = { tab.value = VikiTab.REPORT },
                                         onOpenSettings = ::openSettings,
                                         onOpenQuiz = { quizOpen.value = true },
+                                        newBadges = newBadges.value,
+                                        onDismissNewBadges = { newBadges.value = emptyList() },
                                     )
                             }
                         }
@@ -215,8 +223,17 @@ class VikiHomeActivity : AnkiActivity() {
             stats.value = loaded
             // 每次统计刷新顺手结算一次徽章：新达标的并进永久集合
             if (loaded != null) {
-                unlockedBadges.value =
-                    withContext(Dispatchers.IO) { refreshBadges(this@VikiHomeActivity, loaded) }
+                val before = unlockedBadges.value
+                val merged = withContext(Dispatchers.IO) { refreshBadges(this@VikiHomeActivity, loaded) }
+                unlockedBadges.value = merged
+                // 只提示这一次刷新里新增的；会话第一次刷新只灌数据
+                if (badgesPrimed) {
+                    val added = merged - before
+                    if (added.isNotEmpty()) {
+                        newBadges.value = added.mapNotNull { vikiBadgeOf(it) }
+                    }
+                }
+                badgesPrimed = true
             }
         }
     }

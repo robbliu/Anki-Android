@@ -81,6 +81,33 @@ object VikiQuizLevel {
         word: String,
     ): List<QuizMode> = if (word.all { it.isLetter() }) pool(level) else listOf(QuizMode.CHOICE, QuizMode.LISTEN)
 
+    /**
+     * 抽题用的加权池：同一题型重复出现 = 被抽到的概率更高。
+     * 入门档把「看图选词 / 听音辨义」这两种纯认读题排在前面，压缩「看英文选中文」——
+     * 一年级还不认汉字，四个中文选项等于在考认字，不是考单词。
+     */
+    fun weightedPool(level: QuizLevel): List<QuizMode> =
+        when (level) {
+            QuizLevel.EASY ->
+                listOf(
+                    QuizMode.IMAGE,
+                    QuizMode.IMAGE,
+                    QuizMode.LISTEN,
+                    QuizMode.LISTEN,
+                    QuizMode.CHOICE,
+                    QuizMode.CN_EN,
+                    QuizMode.UNSCRAMBLE,
+                    QuizMode.SYLLABLE,
+                )
+            else -> pool(level)
+        }
+
+    /** 词组/整句只出认知类；其余照加权池 */
+    fun weightedPoolFor(
+        level: QuizLevel,
+        word: String,
+    ): List<QuizMode> = if (word.all { it.isLetter() }) weightedPool(level) else listOf(QuizMode.CHOICE, QuizMode.LISTEN)
+
     /** 从池子里随机挑一种，尽量不和上一题重复 */
     fun pick(
         pool: List<QuizMode>,

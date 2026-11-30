@@ -311,7 +311,12 @@ internal suspend fun buildStudyQuizPlan(
             full.firstOrNull { it.word.equals(w.word, ignoreCase = true) }
                 ?: VikiWord(w.word, w.cn, w.pos, w.bookCode)
         // 新词第一次见也参与随机抽，只是限定在「入门」档的池子里（词组仍只出认知类）
-        val basePool = if (w.isNew) VikiQuizLevel.poolFor(QuizLevel.EASY, w.word) else VikiQuizLevel.poolFor(level, w.word)
+        val basePool =
+            if (w.isNew) {
+                VikiQuizLevel.weightedPoolFor(QuizLevel.EASY, w.word)
+            } else {
+                VikiQuizLevel.weightedPoolFor(level, w.word)
+            }
         val pool =
             if (soundOn) {
                 basePool
@@ -805,6 +810,11 @@ internal fun QuizRunner(
         onAnswer(ok)
     }
 
+    // 拼写提示：入门/标准给「首字母已填」，挑战不给（听写本来也不给）
+    val spellHintFirst =
+        mode == QuizMode.SPELL && VikiQuizLevel.current(beepCtx) != QuizLevel.HARD
+    val spellTypedTarget = if (spellHintFirst) question.word.drop(1) else question.word
+
     // 应读尽读：进题自动读一遍（音效开关关掉时 speak 自己会静音）
     // 听音/听写这类靠耳朵的题必须读；选择题（题面就是单词）、拼写题（听到读音再动手拼）
     // 也按「读和写是两回事」默认读。看图/例句/看中文选英文不自动读——会直接把英文答案念出来。
@@ -1150,16 +1160,18 @@ internal fun QuizRunner(
                     value = spelled,
                     enabled = !spellChecked,
                     speaker = speaker,
+                    givenFirst = spellHintFirst,
                 )
                 if (!spellChecked) {
-                    // 自绘键盘：只收单词里可能出现的字符，长度不超过目标词
+                    // 自绘键盘：只收单词里可能出现的字符，长度不超过待填位数；点字母念字母音
                     VikiKeyboard(
                         enabled = true,
                         onKey = { key ->
                             val next = spelled + key
-                            if (next.length <= question.word.length) spelled = next
+                            if (next.length <= spellTypedTarget.length) spelled = next
                         },
                         onBackspace = { spelled = spelled.dropLast(1) },
+                        speaker = speaker,
                     )
                 }
             }
@@ -1420,10 +1432,12 @@ internal fun QuizRunner(
                     if (!spellChecked) {
                         VikiPrimaryButton(
                             text = "检查",
-                            enabled = spelled.length >= question.word.length,
+                            enabled = spelled.length >= spellTypedTarget.length,
                             onClick = { spellChecked = true },
                         )
-                    } else if (spelled.equals(question.word, ignoreCase = true)) {
+                    } else if ((if (spellHintFirst) question.word.take(1) + spelled else spelled)
+                            .equals(question.word, ignoreCase = true)
+                    ) {
                         Text("写对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
                         VikiPrimaryButton(text = "下一题", onClick = { answer(true) })
                     } else {
@@ -1560,7 +1574,23 @@ private fun SpellBoxes(
     value: String,
     enabled: Boolean,
     speaker: VikiSpeaker,
+    /** 首字母已给（只读，灰字），输入从第 2 位开始 */
+    givenFirst: Boolean = false,
 ) {
+    // 输入位与「词里的第几个字母」错开一位
+    fun letterAt(i: Int): String =
+        if (givenFirst && i == 0) {
+            word.getOrNull(0)?.toString().orEmpty()
+        } else {
+            value.getOrNull(if (givenFirst) i - 1 else i)?.toString().orEmpty()
+        }
+
+    fun isCurrentAt(i: Int): Boolean {
+        if (!enabled) return false
+        if (givenFirst && i == 0) return false
+        return i == value.length + (if (givenFirst) 1 else 0)
+    }
+
     val colors = MaterialTheme.vikiColors
     val chunks = syllableChunks(word, syllable)
     Box {
@@ -1596,8 +1626,8 @@ private fun SpellBoxes(
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
                             chunk.indices.forEach { j ->
                                 val i = start + j
-                                val letter = value.getOrNull(i)?.toString() ?: ""
-                                val isCurrent = enabled && i == value.length
+                                val letter = letterAt(i)
+                                val isCurrent = isCurrentAt(i)
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier =
@@ -1612,15 +1642,20 @@ private fun SpellBoxes(
                                                 shape = RoundedCornerShape(12.dp),
                                             ),
                                 ) {
-                                    Text(
-                                        letter,
-                                        style =
-                                            MaterialTheme.vikiType.definition.copy(
-                                                fontSize = 28.sp,
-                                                fontWeight = FontWeight.Bold,
-                                            ),
-                                        color = colors.textPrimary,
-                                    )
+                                    if (letter.isEmpty()) {
+                                        // 空位给一条淡灰短线（灰影占位），比纯空白更像「待填」
+                                        Box(Modifier.width(18.dp).height(2.dp).background(colors.outline))
+                                    } else {
+                                        Text(
+                                            letter,
+                                            style =
+                                                MaterialTheme.vikiType.definition.copy(
+                                                    fontSize = 28.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                ),
+                                            color = if (givenFirst && i == 0) colors.textTertiary else colors.textPrimary,
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -1630,8 +1665,8 @@ private fun SpellBoxes(
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 word.indices.forEach { i ->
-                    val letter = value.getOrNull(i)?.toString() ?: ""
-                    val isCurrent = enabled && i == value.length
+                    val letter = letterAt(i)
+                    val isCurrent = isCurrentAt(i)
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier =
@@ -1646,11 +1681,15 @@ private fun SpellBoxes(
                                     shape = RoundedCornerShape(12.dp),
                                 ),
                     ) {
-                        Text(
-                            letter,
-                            style = MaterialTheme.vikiType.definition.copy(fontSize = 32.sp, fontWeight = FontWeight.Bold),
-                            color = colors.textPrimary,
-                        )
+                        if (letter.isEmpty()) {
+                            Box(Modifier.width(20.dp).height(2.dp).background(colors.outline))
+                        } else {
+                            Text(
+                                letter,
+                                style = MaterialTheme.vikiType.definition.copy(fontSize = 32.sp, fontWeight = FontWeight.Bold),
+                                color = if (givenFirst && i == 0) colors.textTertiary else colors.textPrimary,
+                            )
+                        }
                     }
                 }
             }
@@ -1668,6 +1707,8 @@ private fun VikiKeyboard(
     enabled: Boolean,
     onKey: (String) -> Unit,
     onBackspace: () -> Unit,
+    /** 点字母时念一遍字母音（辅助不认字母的低龄用户），可空 */
+    speaker: VikiSpeaker? = null,
 ) {
     val haptic = LocalHapticFeedback.current
     val tap: (() -> Unit) -> Unit = { action ->
@@ -1682,7 +1723,12 @@ private fun VikiKeyboard(
                 val pad = (10 - row.length) / 2f
                 if (pad > 0f) Spacer(Modifier.weight(pad))
                 row.forEach { c ->
-                    KeyCap(c.toString(), enabled) { tap { onKey(c.toString()) } }
+                    KeyCap(c.toString(), enabled) {
+                        tap {
+                            speaker?.speak(c.toString(), force = true)
+                            onKey(c.toString())
+                        }
+                    }
                 }
                 if (pad > 0f) Spacer(Modifier.weight(pad))
             }

@@ -20,8 +20,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -58,6 +60,9 @@ fun VikiHomeScreen(
     onOpenReport: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenQuiz: () -> Unit = {},
+    /** 刚解锁、还没告知用户的徽章（首页弹一次） */
+    newBadges: List<VikiBadge> = emptyList(),
+    onDismissNewBadges: () -> Unit = {},
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -181,6 +186,31 @@ fun VikiHomeScreen(
             }
             Spacer(Modifier.height(dims.space24))
         }
+    }
+
+    // 新徽章提示：解锁即弹，一次收下全部新得的（不做逐枚动画，等统一 UI 时再做）
+    if (newBadges.isNotEmpty()) {
+        AlertDialog(
+            onDismissRequest = onDismissNewBadges,
+            title = { Text(if (newBadges.size == 1) "拿到一枚新徽章！" else "拿到 ${newBadges.size} 枚新徽章！") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    newBadges.forEach { badge ->
+                        Text(
+                            "🏅 ${badge.title}",
+                            style = MaterialTheme.vikiType.exampleCn.copy(fontSize = 20.sp),
+                            color = colors.textPrimary,
+                        )
+                        Text(
+                            badge.desc,
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                            color = colors.textSecondary,
+                        )
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = onDismissNewBadges) { Text("收下") } },
+        )
     }
 }
 
