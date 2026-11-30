@@ -748,6 +748,26 @@ internal fun QuizRunner(
                         modifier = Modifier.fillMaxWidth(),
                         textAlign = TextAlign.Center,
                     )
+                    // 题面就是这个词，读出来不泄题：给个小喇叭，方便听音记形
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .size(56.dp)
+                                    .clip(CircleShape)
+                                    .background(colors.primarySoft)
+                                    .clickable { speaker.speak(question.word) },
+                        ) {
+                            Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
+                        }
+                        Spacer(Modifier.width(dims.space12))
+                        Text("听一听", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
+                    }
                     Text(
                         question.pos.ifBlank { " " },
                         style = MaterialTheme.vikiType.caption,
@@ -936,6 +956,30 @@ internal fun QuizRunner(
                             modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                             textAlign = TextAlign.Center,
                         )
+                        // 已经揭晓，读整句不再泄题：给个喇叭，跟着读一遍
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier =
+                                    Modifier
+                                        .size(56.dp)
+                                        .clip(CircleShape)
+                                        .background(colors.primarySoft)
+                                        .clickable {
+                                            speaker.speak(
+                                                question.exampleFull.ifBlank { question.word },
+                                            )
+                                        },
+                            ) {
+                                Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
+                            }
+                            Spacer(Modifier.width(dims.space12))
+                            Text("读整句", style = MaterialTheme.vikiType.exampleCn, color = colors.primary)
+                        }
                     }
                 }
                 QuizMode.UNSCRAMBLE -> {
