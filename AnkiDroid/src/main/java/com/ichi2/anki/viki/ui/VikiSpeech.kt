@@ -165,6 +165,39 @@ class VikiSpeaker(
     }
 
     /**
+     * 同一个词连着读 N 遍（单音节词用这个补节奏）。
+     * 有内置音频就按「播完一遍再播下一遍」串起来，没有就交给 TTS 用逗号连成一句。
+     */
+    private fun playRepeated(
+        word: String,
+        times: Int,
+    ) {
+        if (times <= 0) return
+        // 先标记为「不自动」，免得整词播放被当成一次新的自动朗读再触发别的逻辑
+        val r = rate()
+        val ok =
+            playBundled(
+                word,
+                accent(),
+                r,
+                onDone = { playRepeated(word, times - 1) },
+            )
+        if (ok) {
+            Log.i(TAG, "repeat '$word' ${times}x")
+            return
+        }
+        val engine = tts
+        if (engine == null || !ready) {
+            speak(word)
+            return
+        }
+        runCatching { engine.setSpeechRate(r) }
+        val line = List(times) { word }.joinToString(", ")
+        engine.speak(line, TextToSpeech.QUEUE_FLUSH, null, "viki-repeat")
+        Log.i(TAG, "repeat via tts '$line' x$r")
+    }
+
+    /**
      * 学习卡进卡时的完整朗读：整词一遍 → 逐个音节 → 再整词一遍（参考万词王的跟读节奏）。
      * 音节用 TTS 念（内置音频只有整词）；音节念完由 TTS 回调再回读整词。
      * 词没有可拆音节时退化成原来的整词朗读。
@@ -180,7 +213,12 @@ class VikiSpeaker(
         }
         val chunks = splitSyllableChunks(word, syllable)
         if (chunks.size < 2) {
-            speak(word, force)
+            // 没有音节可拆：单个单词读三遍补上跟读节奏；短语/句子（含空格或符号）只读一遍
+            if (word.all { it.isLetter() }) {
+                playRepeated(word, 3)
+            } else {
+                speak(word, force)
+            }
             return
         }
         val r = rate()
