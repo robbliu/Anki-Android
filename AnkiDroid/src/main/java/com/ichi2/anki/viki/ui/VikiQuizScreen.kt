@@ -42,7 +42,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -682,8 +681,8 @@ internal fun QuizRunner(
     speaker: VikiSpeaker,
     onAnswer: (Boolean) -> Unit,
     onQuit: () -> Unit,
-    /** 学习会话复用时换成「退出学习」 */
-    quitLabel: String = "退出小测",
+    /** 一律用「退出」，不再区分小测/学习（更短更轻） */
+    quitLabel: String = "退出",
     /** 学习会话自己画了进度条，这里关掉避免两行 */
     showProgress: Boolean = true,
     /** 嵌在有滚动容器的页面里时关掉自己的滚动，否则嵌套滚动会崩 */
@@ -702,14 +701,6 @@ internal fun QuizRunner(
     // 看图选词：图片解码结果
     var bitmap by remember(question) { mutableStateOf<ImageBitmap?>(null) }
     val coroutineScope = rememberCoroutineScope()
-    // 答错反馈样式：a=保留一行「正确答案已标绿」 b=不写字、选项上打勾打叉 c=不写字、左侧色条＋浅底
-    val fbCtx = LocalContext.current
-    val fbStyle =
-        remember(fbCtx) {
-            androidx.preference.PreferenceManager
-                .getDefaultSharedPreferences(fbCtx)
-                .getString("viki_feedback_style", "b") ?: "b"
-        }
 
     // 听音辨义：进入这道题就自动读一遍（音效关掉时 speak 自己会静音）
     LaunchedEffect(question) {
@@ -1193,7 +1184,6 @@ internal fun QuizRunner(
                     val isRight = option == rightAnswer
                     val isChosen = revealed && i == chosen
                     val marked = revealed && (isRight || isChosen)
-                    val barColor = if (isRight) colors.accentGreen else colors.errorSoft
                     val bg =
                         when {
                             !revealed -> colors.surface
@@ -1210,19 +1200,7 @@ internal fun QuizRunner(
                                 .offset(x = shake.value.dp)
                                 .clip(RoundedCornerShape(dims.innerCorner))
                                 .background(bg)
-                                .then(
-                                    // 样式C：左侧一条 4dp 色条，比整块底色更轻
-                                    if (fbStyle == "c" && marked) {
-                                        Modifier.drawBehind {
-                                            drawRect(
-                                                color = barColor,
-                                                size = Size(5.dp.toPx(), size.height),
-                                            )
-                                        }
-                                    } else {
-                                        Modifier
-                                    },
-                                ).border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
+                                .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
                                 .clickable(enabled = !revealed) {
                                     chosen = i
                                     revealed = true
@@ -1257,8 +1235,8 @@ internal fun QuizRunner(
                                 },
                             color = colors.textPrimary,
                         )
-                        // 样式B：不写提示语，直接把对错打在选项右侧
-                        if (fbStyle == "b" && marked) {
+                        // 不写提示语，直接把对错打在选项右侧（勾/叉）
+                        if (marked) {
                             Spacer(Modifier.weight(1f))
                             Text(
                                 if (isRight) "✓" else "✗",
@@ -1272,10 +1250,8 @@ internal fun QuizRunner(
                     val isRight = question.options.getOrNull(chosen) == rightAnswer
                     if (isRight) {
                         Text("答对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
-                    } else if (fbStyle == "a") {
-                        // 不再要求重选一次，只说明结果
-                        Text("正确答案已标绿", style = MaterialTheme.vikiType.exampleCn, color = colors.textSecondary)
                     }
+                    // 答错不写字、不要求重选：只看选项上的红叉与绿勾
                     if ((mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) && isRight) {
                         // 看图答对后补上中文释义与英文，形成一次完整记忆
                         Text(

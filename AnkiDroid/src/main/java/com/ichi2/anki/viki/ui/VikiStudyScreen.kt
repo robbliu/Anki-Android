@@ -210,7 +210,7 @@ fun VikiStudyScreen(
                             speaker = speaker,
                             showProgress = false,
                             scrollable = false,
-                            quitLabel = "退出学习",
+                            quitLabel = "退出",
                             onAnswer =
                                 { ok ->
                                     val word = item.word

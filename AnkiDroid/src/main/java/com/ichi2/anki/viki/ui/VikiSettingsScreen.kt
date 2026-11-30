@@ -56,7 +56,6 @@ private const val BLOCK_KEY = "viki_block_when_done"
 private const val SOUND_KEY = "viki_sound_enabled"
 private const val ACCENT_KEY = "viki_voice_accent"
 private const val RATE_KEY = "viki_speech_rate"
-private const val FEEDBACK_STYLE_KEY = "viki_feedback_style"
 private const val PIN_KEY = "viki_parent_pin"
 private const val APP_THEME_KEY = "appTheme"
 private const val KEEP_SCREEN_ON_KEY = "keepScreenOn"
@@ -360,28 +359,6 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
                             R.array.viki_speech_rate_entries,
                             RATE_KEY,
                             "1.0",
-                            gated = false,
-                        )
-                    },
-                )
-
-                ValueRow(
-                    title = ctx.getString(R.string.viki_feedback_style_title),
-                    summary = ctx.getString(R.string.viki_feedback_style_summary),
-                    value =
-                        labelFor(
-                            ctx,
-                            R.array.viki_feedback_style_values,
-                            R.array.viki_feedback_style_entries,
-                            prefs.getString(FEEDBACK_STYLE_KEY, "b") ?: "b",
-                        ),
-                    onClick = {
-                        openOptions(
-                            ctx.getString(R.string.viki_feedback_style_title),
-                            R.array.viki_feedback_style_values,
-                            R.array.viki_feedback_style_entries,
-                            FEEDBACK_STYLE_KEY,
-                            "b",
                             gated = false,
                         )
                     },
