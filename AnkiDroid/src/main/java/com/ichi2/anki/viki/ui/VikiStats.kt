@@ -48,6 +48,8 @@ data class VikiStats(
     val peakDayAnswered: Int = 0,
     /** 累计计分学习分钟（daysec_ 汇总） */
     val totalMinutes: Int = 0,
+    /** 今天答对攒的星数（纯本地计数，见 VikiStars） */
+    val todayStars: Int = 0,
 ) {
     val targetSeconds: Long get() = targetMinutes.toLong() * 60L
 
@@ -205,6 +207,7 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 totalAnswered = totalAnswered,
                 peakDayAnswered = peakDay,
                 totalMinutes = (totalSec / 60).toInt(),
+                todayStars = VikiStars.today(ctx),
             )
         }
     }.onFailure { Timber.w(it, "Viki: 首页统计读取失败") }.getOrNull()

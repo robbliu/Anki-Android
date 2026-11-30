@@ -807,6 +807,7 @@ internal fun QuizRunner(
     val beepCtx = LocalContext.current
     val answer: (Boolean) -> Unit = { ok ->
         VikiBeep.play(beepCtx, ok)
+        VikiStars.bump(beepCtx, ok)
         onAnswer(ok)
     }
 

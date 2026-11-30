@@ -113,11 +113,6 @@ fun VikiHomeScreen(
                     Spacer(Modifier.size(dims.space16))
                     Column(verticalArrangement = Arrangement.spacedBy(dims.space8)) {
                         Text("今日目标", style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp), color = colors.textPrimary)
-                        Text(
-                            text = "坚持积累，遇见更好的自己",
-                            style = MaterialTheme.vikiType.caption,
-                            color = colors.textSecondary,
-                        )
                         Spacer(Modifier.height(dims.space4))
                         Text(
                             text = "已学 ${((stats?.todaySeconds ?: 0L) / 60).toInt()} 分钟",
@@ -128,6 +123,11 @@ fun VikiHomeScreen(
                             text = "连续打卡 ${stats?.streakDays ?: 0} 天",
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
                             color = colors.textPrimary,
+                        )
+                        Text(
+                            text = "⭐ 今天攒了 ${stats?.todayStars ?: 0} 颗星",
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 17.sp),
+                            color = colors.primaryDark,
                         )
                     }
                 }
@@ -145,7 +145,7 @@ fun VikiHomeScreen(
                         if (stats == null) {
                             "集合还没准备好，稍后再试"
                         } else {
-                            "今天还有 ${stats.dueNew + stats.dueLrn + stats.dueRev} 张卡：新词 ${stats.dueNew} · 复习 ${stats.dueRev + stats.dueLrn}"
+                            "新词 ${stats.dueNew} 个 · 复习 ${stats.dueRev + stats.dueLrn} 个"
                         },
                     style = MaterialTheme.vikiType.caption,
                     color = colors.textSecondary,
