@@ -9,6 +9,9 @@ import com.ichi2.anki.libanki.CardType
 import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.VikiPlan
 import timber.log.Timber
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 private const val DAY_MS = 86_400_000L
 private const val DAY_SEC = 86_400L
@@ -19,6 +22,7 @@ private const val KEY_DAILY_LIMIT = "viki_daily_limit_min"
  *
  * 口径（与 SPEC §9 上报口径一致）：
  * - 时长取 [WordReport.todayUsedSec]，即已封顶后的"计入时长"，不是停留时长；
+ * - 周柱今天及已上报过的日子取 [WordReport.usedSecOn] 的真实累计，更早的日子回落到 revlog 估算；
  * - 正确率 = ease > 1 的作答 / 总作答；
  * - 新词 = 今天首次作答且 `type = New` 的卡；复习 = 今天其余作答。
  */
@@ -97,6 +101,17 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                         if (idx in 0..6) bars[6 - idx] += cur.getInt(1) / 60_000 // time 列单位是毫秒，除以 60000 得分钟
                     }
                 }
+
+            // 真实时长优先：会话结束时 WordReport 会按日落一份「当天计分秒数」（含 2 分钟空闲封顶），
+            // 有记录就直接用它，没有（比如装了新版之前的日子）才回落到上面按 revlog.time 估的分钟数。
+            run {
+                val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                for (idx in 0..6) {
+                    val day = fmt.format(Date(todayStartMs - idx * DAY_MS))
+                    val sec = WordReport.usedSecOn(ctx, day)
+                    if (sec > 0) bars[6 - idx] = (sec / 60).toInt()
+                }
+            }
 
             // 连续打卡 + 累计天数：只往回看 400 天，够用且不扫全表
             var streak = 0

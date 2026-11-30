@@ -33,6 +33,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.CollectionManager.withCol
+import com.ichi2.anki.report.WordReport
 import com.ichi2.anki.viki.StudyWord
 import com.ichi2.anki.viki.VikiStudy
 import kotlinx.coroutines.Dispatchers
@@ -98,8 +100,20 @@ fun VikiStudyScreen(
     LaunchedEffect(Unit) {
         if (!loadedOnce) {
             loadedOnce = true
+            // 会话计时：时长用于报告页「学习时长」与家长每日限额
+            WordReport.begin(ctx, "study")
             load()
         }
+    }
+
+    // 兜底：任何原因离开本页都结束会话（end 幂等，重复调用无副作用）
+    DisposableEffect(Unit) {
+        onDispose { WordReport.end(ctx, "back") }
+    }
+
+    val exitStudy = {
+        WordReport.end(ctx, "back")
+        onExit()
     }
 
     Box(
@@ -174,6 +188,7 @@ fun VikiStudyScreen(
                             onSpeak = { speaker.speak(word.word) },
                             onAnswered =
                                 { ok ->
+                                    WordReport.onAnswer(ctx, isNew = word.isNew, isCorrect = ok)
                                     if (ok) correct += 1 else wrongWords = wrongWords + word.word
                                     scope.launch {
                                         withContext(Dispatchers.IO) { VikiStudy.settle(ctx, word, ok) }
@@ -231,7 +246,7 @@ fun VikiStudyScreen(
             }
 
             Spacer(Modifier.height(dims.space8))
-            VikiSecondaryButton(text = "退出学习", onClick = onExit)
+            VikiSecondaryButton(text = "退出学习", onClick = exitStudy)
             Spacer(Modifier.height(dims.space24))
         }
     }

@@ -28,6 +28,10 @@ object WordReport {
     private const val KEY_DAY = "day"
     private const val KEY_DAY_SEC = "day_sec"
 
+    // 按日累计（"daysec_2026-11-30" → 当天计分秒数），给报告页周柱取真实时长用
+    private const val PREFIX_DAY_SEC = "daysec_"
+    private const val KEEP_DAY_SEC = 45
+
     // 连续拿不到回执的次数（§6.1 D：≥3 时设置页顶部浮出灰行）
     private const val KEY_UNKNOWN_STREAK = "unknown_streak"
 
@@ -133,7 +137,13 @@ object WordReport {
         val limitSec = dailyLimitSec(ctx)
         val remaining = if (limitSec <= 0) Long.MAX_VALUE else (limitSec - usedSec).coerceAtLeast(0)
         val cappedMs = (s.durationMs / 1000).coerceAtMost(remaining).let { it * 1000 }
-        prefs.edit().putLong(KEY_DAY_SEC, usedSec + cappedMs / 1000).apply()
+        val totalSec = usedSec + cappedMs / 1000
+        prefs
+            .edit()
+            .putLong(KEY_DAY_SEC, totalSec)
+            .putLong(PREFIX_DAY_SEC + today, totalSec)
+            .apply()
+        pruneDaySec(prefs)
 
         return JSONObject()
             .apply {
@@ -169,6 +179,28 @@ object WordReport {
                     .getInt(PREF_LIMIT_MIN, DEFAULT_LIMIT_MIN)
             }
         return if (min <= 0) 0 else min.toLong() * 60
+    }
+
+    /** 某一天（yyyy-MM-dd，学习日按自然日）的计分秒数；没有记录返回 0 */
+    fun usedSecOn(
+        ctx: Context,
+        day: String,
+    ): Long = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(PREFIX_DAY_SEC + day, 0L)
+
+    // 只保留最近 KEEP_DAY_SEC 天，避免 SharedPreferences 无限长
+    private fun pruneDaySec(prefs: android.content.SharedPreferences) {
+        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        val oldest =
+            fmt.format(Date(System.currentTimeMillis() - KEEP_DAY_SEC.toLong() * 86_400_000L))
+        val stale =
+            prefs.all
+                .keys
+                .filter { it.startsWith(PREFIX_DAY_SEC) }
+                .filter { it.removePrefix(PREFIX_DAY_SEC) < oldest }
+        if (stale.isEmpty()) return
+        val editor = prefs.edit()
+        stale.forEach { editor.remove(it) }
+        editor.apply()
     }
 
     /** 当日已计分秒数（本地累计，含守护端回填值） */
