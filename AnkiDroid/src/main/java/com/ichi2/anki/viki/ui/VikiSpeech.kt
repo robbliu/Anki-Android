@@ -4,6 +4,8 @@
 package com.ichi2.anki.viki.ui
 
 import android.content.Context
+import android.content.res.AssetFileDescriptor
+import android.media.MediaPlayer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.TextToSpeech.OnInitListener
 import android.util.Log
@@ -12,6 +14,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.preference.PreferenceManager
+import org.json.JSONObject
 import java.util.Locale
 
 private const val SOUND_KEY = "viki_sound_enabled"
@@ -84,13 +87,15 @@ class VikiSpeaker(
         }
     }
 
-    /** 音效关闭时不出声；引擎还没 ready 时先记下，ready 后再读。 */
+      /** 音效关闭时不出声；引擎还没 ready 时先记下，ready 后再读。 */
     fun speak(text: String) {
         if (text.isBlank()) return
         if (!soundEnabled()) {
             Log.i(TAG, "sound disabled, skip '$text'")
             return
         }
+        // 先播内置音频（统一神经音色、不依赖机型 TTS 引擎），没有再退回 TTS
+        if (playBundled(text)) return
         val engine = tts
         if (engine == null || !ready) {
             pending = text
@@ -99,6 +104,54 @@ class VikiSpeaker(
         }
         val result = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "viki-${text.hashCode()}")
         Log.i(TAG, "speak '$text' result=$result")
+    }
+
+    /** 内置音频：manifest 里 word -> us/uk 资源路径；优先美音，缺失再英音。 */
+    private val bundled: Map<String, Pair<String?, String?>> by lazy { loadManifest() }
+
+    private var player: MediaPlayer? = null
+
+    private fun loadManifest(): Map<String, Pair<String?, String?>> =
+        runCatching {
+            val json = appContext.assets.open("audio/manifest.json").bufferedReader().use { it.readText() }
+            val items = JSONObject(json).optJSONObject("items") ?: return@runCatching emptyMap()
+            buildMap {
+                items.keys().forEach { word ->
+                    val o = items.optJSONObject(word)
+                    put(word, (o?.optString("us")?.ifBlank { null }) to (o?.optString("uk")?.ifBlank { null }))
+                }
+            }
+        }.getOrElse {
+            Log.w(TAG, "manifest load failed: ${it.message}")
+            emptyMap()
+        }
+
+    private fun playBundled(text: String): Boolean {
+        val pair =
+            bundled[text]
+                ?: bundled.entries
+                    .firstOrNull { it.key.equals(text, ignoreCase = true) }
+                    ?.value
+        val path = pair?.first ?: pair?.second ?: return false
+        return runCatching {
+            runCatching { player?.release() }
+            player =
+                MediaPlayer().apply {
+                    val fd: AssetFileDescriptor = appContext.assets.openFd(path)
+                    fd.use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+                    setOnCompletionListener { mp ->
+                        runCatching { mp.release() }
+                        if (player === mp) player = null
+                    }
+                    prepare()
+                    start()
+                }
+            Log.i(TAG, "play bundled '$text' <- $path")
+            true
+        }.getOrElse {
+            Log.w(TAG, "bundled play failed '$text': ${it.message}, fallback TTS")
+            false
+        }
     }
 
     private fun soundEnabled(): Boolean =
@@ -111,6 +164,8 @@ class VikiSpeaker(
             tts?.shutdown()
         }
         tts = null
+        runCatching { player?.release() }
+        player = null
     }
 }
 
