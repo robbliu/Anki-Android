@@ -24,11 +24,13 @@ import com.ichi2.anki.viki.ui.QuizMode
 import com.ichi2.anki.viki.ui.VikiQuizScreen
 import com.ichi2.anki.viki.ui.VikiWeakScreen
 import com.ichi2.anki.viki.ui.VikiReportScreen
+import com.ichi2.anki.viki.ui.VikiBadgesScreen
 import com.ichi2.anki.viki.ui.VikiStats
 import com.ichi2.anki.viki.ui.VikiTab
 import com.ichi2.anki.viki.ui.VikiTheme
 import com.ichi2.anki.viki.ui.loadVikiLibraryWithProgress
 import com.ichi2.anki.viki.ui.loadVikiStats
+import com.ichi2.anki.viki.ui.refreshBadges
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -61,6 +63,10 @@ class VikiHomeActivity : AnkiActivity() {
     private val drillMode = mutableStateOf<QuizMode?>(null)
     /** 错题本词数（词库页胶囊 / 报告页格子都要显示） */
     private val weakCount = mutableStateOf(0)
+    /** 成就徽章：已点亮的 id 集合（持久化在 prefs，这里只做本次会话的镜像） */
+    private val unlockedBadges = mutableStateOf<Set<String>>(emptySet())
+    /** 徽章墙是报告页之上的临时页 */
+    private val badgesOpen = mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -114,6 +120,12 @@ class VikiHomeActivity : AnkiActivity() {
                                     quizOpen.value = true
                                 },
                             )
+                        } else if (badgesOpen.value) {
+                            VikiBadgesScreen(
+                                unlocked = unlockedBadges.value,
+                                stats = stats.value,
+                                onBack = { badgesOpen.value = false },
+                            )
                         } else if (quizOpen.value) {
                             VikiQuizScreen(
                                 library = library.value,
@@ -135,6 +147,8 @@ class VikiHomeActivity : AnkiActivity() {
                                         stats = stats.value,
                                         dateLabel = dateLabel(),
                                         weakCount = weakCount.value,
+                                        unlockedBadges = unlockedBadges.value,
+                                        onOpenBadges = { badgesOpen.value = true },
                                         onOpenWeak = { weakOpen.value = true },
                                         onOpenHome = { tab.value = VikiTab.HOME },
                                         onOpenDecks = { tab.value = VikiTab.DECKS },
@@ -194,6 +208,11 @@ class VikiHomeActivity : AnkiActivity() {
         lifecycleScope.launch {
             val loaded = withContext(Dispatchers.IO) { loadVikiStats(this@VikiHomeActivity) }
             stats.value = loaded
+            // 每次统计刷新顺手结算一次徽章：新达标的并进永久集合
+            if (loaded != null) {
+                unlockedBadges.value =
+                    withContext(Dispatchers.IO) { refreshBadges(this@VikiHomeActivity, loaded) }
+            }
         }
     }
 

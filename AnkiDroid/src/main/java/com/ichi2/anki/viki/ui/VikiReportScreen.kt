@@ -41,6 +41,9 @@ fun VikiReportScreen(
     stats: VikiStats?,
     dateLabel: String,
     weakCount: Int = 0,
+    /** 已点亮的徽章 id 集合（徽章墙上的 ★ 与汇总用） */
+    unlockedBadges: Set<String> = emptySet(),
+    onOpenBadges: () -> Unit = {},
     onOpenWeak: () -> Unit = {},
     onOpenHome: () -> Unit,
     onOpenDecks: () -> Unit,
@@ -131,31 +134,32 @@ fun VikiReportScreen(
             }
 
             VikiCard {
-                Text("成就徽章", style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp), color = colors.textPrimary)
-                Spacer(Modifier.height(dims.space12))
-                Row(horizontalArrangement = Arrangement.spacedBy(dims.space12)) {
-                    Badge(
-                        title = "连续 5 天",
-                        caption = "坚持学习，真棒！",
-                        unlocked = (stats?.streakDays ?: 0) >= 5,
-                        tint = colors.accentYellow,
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "成就徽章",
+                        style = MaterialTheme.vikiType.definition.copy(fontSize = 22.sp),
+                        color = colors.textPrimary,
                         modifier = Modifier.weight(1f),
                     )
-                    Badge(
-                        title = "满分一次",
-                        caption = "今天的正确率 100%",
-                        unlocked = (stats?.todayAnswered ?: 0) >= 5 && stats?.accuracy == 1f,
-                        tint = colors.accentGreen,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Badge(
-                        title = "小小学者",
-                        caption = "累计学习 30 天",
-                        unlocked = (stats?.studyDays ?: 0) >= 30,
-                        tint = colors.accentBlue,
-                        modifier = Modifier.weight(1f),
+                    Text(
+                        "已点亮 ${VIKI_BADGES.count { it.id in unlockedBadges }} / ${VIKI_BADGES.size}",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                        color = colors.textSecondary,
                     )
                 }
+                Spacer(Modifier.height(dims.space8))
+                Text(
+                    nextBadgeHint(unlockedBadges, stats),
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
+                    color = colors.textSecondary,
+                )
+                Spacer(Modifier.height(dims.space8))
+                Text(
+                    "查看全部 7 个维度 →",
+                    style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                    color = colors.primary,
+                    modifier = Modifier.clickable(onClick = onOpenBadges).padding(vertical = dims.space8),
+                )
             }
             Spacer(Modifier.height(dims.space24))
         }
@@ -282,40 +286,3 @@ private fun WeekBars(
     }
 }
 
-@Composable
-private fun Badge(
-    title: String,
-    caption: String,
-    unlocked: Boolean,
-    tint: Color,
-    modifier: Modifier = Modifier,
-) {
-    val colors = MaterialTheme.vikiColors
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier =
-                Modifier
-                    .size(64.dp)
-                    .clip(RoundedCornerShape(32.dp))
-                    .background(if (unlocked) tint.copy(alpha = 0.35f) else colors.outline),
-        ) {
-            Text(
-                text = if (unlocked) "★" else "☆",
-                fontSize = 26.sp,
-                color = if (unlocked) colors.primary else colors.textTertiary,
-                fontWeight = FontWeight.Bold,
-            )
-        }
-        Text(
-            title,
-            style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
-            color = colors.textPrimary,
-        )
-        Text(caption, style = MaterialTheme.vikiType.ratingHint, color = colors.textSecondary)
-    }
-}

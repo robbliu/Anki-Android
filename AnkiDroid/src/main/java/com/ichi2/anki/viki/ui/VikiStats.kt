@@ -40,6 +40,14 @@ data class VikiStats(
     val weekMinutes: IntArray,
     val streakDays: Int,
     val studyDays: Int,
+    /** 掌握词量：卡片间隔 ≥ 21 天（进入长时记忆）的张数 */
+    val masteredCards: Int = 0,
+    /** 累计作答次数（全表 revlog，排除手动改到期） */
+    val totalAnswered: Int = 0,
+    /** 单日答题峰值 */
+    val peakDayAnswered: Int = 0,
+    /** 累计计分学习分钟（daysec_ 汇总） */
+    val totalMinutes: Int = 0,
 ) {
     val targetSeconds: Long get() = targetMinutes.toLong() * 60L
 
@@ -50,6 +58,10 @@ data class VikiStats(
         get() = if (todayAnswered <= 0) 0f else todayCorrect.toFloat() / todayAnswered
 
     val weekMax: Int get() = weekMinutes.maxOrNull()?.coerceAtLeast(1) ?: 1
+
+    /** 「满分日」徽章的进度值：只有当天 100% 才把题量算进来，否则记 0 */
+    val perfectBase: Int
+        get() = if (todayAnswered > 0 && todayCorrect == todayAnswered) todayAnswered else 0
 }
 
 private fun dailyLimitMinutes(ctx: Context): Int =
@@ -143,6 +155,40 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                     "answered=$answered correct=$correct todayStart=$todayStartMs cutoff=${sched.dayCutoff}",
             )
 
+            // 徽章口径的四个累计量：掌握词量 / 总答题量 / 单日峰值 / 累计时长
+            var mastered = 0
+            db.query("select count() from cards where ivl >= 21 and queue <> -1").use { cur ->
+                if (cur.moveToNext()) mastered = cur.getInt(0)
+            }
+            var totalAnswered = 0
+            var peakDay = 0
+            run {
+                val perDay = HashMap<Int, Int>()
+                db.query("select id from revlog where type <> 4").use { cur ->
+                    while (cur.moveToNext()) {
+                        totalAnswered++
+                        val dayIdx = ((sched.dayCutoff * 1000L - cur.getLong(0)) / DAY_MS).toInt()
+                        perDay[dayIdx] = (perDay[dayIdx] ?: 0) + 1
+                    }
+                }
+                peakDay = perDay.values.maxOrNull() ?: 0
+            }
+            var totalSec = 0L
+            var hasToday = false
+            run {
+                val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                val todayKey = "daysec_" + fmt.format(Date(todayStartMs))
+                PreferenceManager.getDefaultSharedPreferences(ctx).all.forEach { (k, v) ->
+                    if (k.startsWith("daysec_")) {
+                        val sec = (v as? Long) ?: (v as? String)?.toLongOrNull() ?: 0L
+                        totalSec += sec
+                        if (k == todayKey) hasToday = true
+                    }
+                }
+                // 今天还没结算会话时 daysec_ 里没有今天，补上当前计分秒，避免总时长倒扣
+                if (!hasToday) totalSec += usedSec
+            }
+
             VikiStats(
                 todaySeconds = usedSec,                targetMinutes = limit,
                 dueNew = newLeft,
@@ -155,6 +201,10 @@ suspend fun loadVikiStats(ctx: Context): VikiStats? =
                 weekMinutes = bars,
                 streakDays = streak,
                 studyDays = totalDays,
+                masteredCards = mastered,
+                totalAnswered = totalAnswered,
+                peakDayAnswered = peakDay,
+                totalMinutes = (totalSec / 60).toInt(),
             )
         }
     }.onFailure { Timber.w(it, "Viki: 首页统计读取失败") }.getOrNull()
