@@ -95,12 +95,6 @@ fun VikiHomeScreen(
                 style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp),
                 color = colors.primary,
             )
-            Text(
-                text = "每天一点，英语更棒！",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                color = colors.textSecondary,
-                modifier = Modifier.padding(bottom = dims.space4),
-            )
 
             // 今日目标
             VikiCard {
@@ -190,7 +184,7 @@ fun VikiHomeScreen(
                 EntryTile(
                     icon = "✅",
                     title = "小测",
-                    caption = "不计学习时长",
+                    caption = "不计时长",
                     value = "${VikiQuizLevel.quizCount(ctx)} 题",
                     tint = colors.accentBlue,
                     modifier = Modifier.weight(1f),

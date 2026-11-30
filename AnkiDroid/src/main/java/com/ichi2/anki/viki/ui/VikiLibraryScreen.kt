@@ -68,12 +68,7 @@ fun VikiLibraryScreen(
             Spacer(Modifier.height(dims.space8))
             Text("词书", style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.primary)
             Text(
-                "这里选要背的书、设每天学多少",
-                style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                color = colors.textSecondary,
-            )
-            Text(
-                "勾选要学的册：新词只从勾选的册出，复习会带上以前学过的册",
+                "勾选要背的册：新词只从勾选的册出，复习会带上以前学过的册",
                 style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                 color = colors.textSecondary,
             )
@@ -240,7 +235,7 @@ private fun BookRow(
                     }
                     Spacer(Modifier.width(8.dp))
                 }
-                StatusChip(book)
+                if (!inPlan) StatusChip(book)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -265,7 +260,7 @@ private fun BookRow(
             }
             if (book.imported) {
                 Text(
-                    if (inPlan) "已加入学习计划 · 再点一下移出" else "点一下加入学习计划",
+                    if (inPlan) "再点一下移出计划" else "点一下加入计划",
                     style = MaterialTheme.vikiType.ratingHint,
                     color = if (inPlan) colors.primary else colors.textTertiary,
                 )

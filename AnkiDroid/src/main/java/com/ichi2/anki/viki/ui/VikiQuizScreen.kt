@@ -737,18 +737,23 @@ private fun QuizChooser(
             style = MaterialTheme.vikiType.caption,
             color = colors.textSecondary,
         )
-        QuizMode.entries.forEach { m ->
-            VikiCard(modifier = Modifier.clickable(enabled = poolSize > 0) { onPick(m) }) {
-                Text(m.label, style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp), color = colors.textPrimary)
-                Text(m.hint, style = MaterialTheme.vikiType.caption, color = colors.textSecondary)
-            }
-        }
-        Spacer(Modifier.height(dims.space8))
         Text(
-            "小测只练习，不计入每日学习时长，也不改卡片复习时间",
+            "小测只练习：不计学习时长，也不改复习时间",
             style = MaterialTheme.vikiType.caption,
             color = colors.textTertiary,
         )
+        // 题型改成两列，八种题型一屏能看全，不用滚半天才找到底部的按钮
+        QuizMode.entries.chunked(2).forEach { pair ->
+            Row(horizontalArrangement = Arrangement.spacedBy(dims.cardGap), modifier = Modifier.fillMaxWidth()) {
+                pair.forEach { m ->
+                    VikiCard(modifier = Modifier.weight(1f).clickable(enabled = poolSize > 0) { onPick(m) }) {
+                        Text(m.label, style = MaterialTheme.vikiType.definition.copy(fontSize = 21.sp), color = colors.textPrimary)
+                        Text(m.hint, style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp), color = colors.textSecondary)
+                    }
+                }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
         VikiSecondaryButton(text = "回首页", onClick = onBack)
         Spacer(Modifier.height(dims.space24))
     }
