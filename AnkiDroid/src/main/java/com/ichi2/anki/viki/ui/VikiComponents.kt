@@ -112,6 +112,32 @@ fun VikiSecondaryButton(
 }
 
 /**
+ * 轻量退出钮（参考百词斩/万词王）：顶栏左侧一个「× 退出」，不占主操作位、不做成显眼大按钮。
+ * 视觉淡（灰字），但可点区域仍留 40dp 高，孩子点得到。
+ */
+@Composable
+fun VikiQuitChip(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.vikiColors
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        modifier =
+            modifier
+                .heightIn(min = 40.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .clickable(onClick = onClick)
+                .padding(start = 4.dp, end = 10.dp),
+    ) {
+        Text(text = "×", fontSize = 18.sp, color = colors.textTertiary)
+        Text(text = text, style = MaterialTheme.vikiType.caption.copy(fontSize = 14.sp), color = colors.textTertiary)
+    }
+}
+
+/**
  * 胶囊进度条（§5.1）：轨道 [VikiColors.primarySoft]，填充 [VikiColors.primary]，右侧跟随 `7/20` 数字。
  */
 @Composable

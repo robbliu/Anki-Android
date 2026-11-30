@@ -104,10 +104,66 @@
     <string name="viki_next_card">下一张</string>
     <string name="viki_rating_again">重来</string>
 
-    <!-- 音效 -->
+    <!-- 音效：只管「自动发声」；主动点喇叭一律出声 -->
     <string name="viki_sound_enabled_key">viki_sound_enabled</string>
     <string name="viki_sound_enabled_title">音效开关</string>
-    <string name="viki_sound_enabled_summary">单词音频与 TTS；关掉后一律不发声</string>
+    <string name="viki_sound_enabled_summary">关掉后进题不自动读；想听时点喇叭照样出声</string>
+
+    <!-- 发音音色：内置音频有美/英两版，默认美音 -->
+    <string name="viki_voice_accent_title">发音音色</string>
+    <string name="viki_voice_accent_summary">单词音频有美英两版，默认美音；某个词缺一版时自动用另一版</string>
+    <string-array name="viki_voice_accent_entries">
+        <item>美音</item>
+        <item>英音</item>
+    </string-array>
+    <string-array name="viki_voice_accent_values">
+        <item>us</item>
+        <item>uk</item>
+    </string-array>
+
+    <!-- 播放速度：只改发音快慢，不动学习节奏 -->
+    <string name="viki_speech_rate_title">播放速度</string>
+    <string name="viki_speech_rate_summary">只影响发音快慢，不影响复习间隔；默认 ×1.0</string>
+    <string-array name="viki_speech_rate_entries">
+        <item>×0.5</item>
+        <item>×0.6</item>
+        <item>×0.7</item>
+        <item>×0.8</item>
+        <item>×0.9</item>
+        <item>×1.0（默认）</item>
+        <item>×1.1</item>
+        <item>×1.2</item>
+        <item>×1.3</item>
+        <item>×1.4</item>
+        <item>×1.5</item>
+    </string-array>
+    <string-array name="viki_speech_rate_values">
+        <item>0.5</item>
+        <item>0.6</item>
+        <item>0.7</item>
+        <item>0.8</item>
+        <item>0.9</item>
+        <item>1.0</item>
+        <item>1.1</item>
+        <item>1.2</item>
+        <item>1.3</item>
+        <item>1.4</item>
+        <item>1.5</item>
+    </string-array>
+
+    <!-- 答错提示样式（本轮对比用，定稿后会删掉这个开关、写死选中的那种） -->
+    <string name="viki_feedback_style_title">答错提示样式</string>
+    <string name="viki_feedback_style_summary">选错之后，对错怎么标在选项上</string>
+    <string-array name="viki_feedback_style_entries">
+        <item>样式A：只保留一行绿字提示</item>
+        <item>样式B：不写字，正确打勾、选错打叉</item>
+        <item>样式C：不写字，左侧色条＋浅底</item>
+    </string-array>
+    <string-array name="viki_feedback_style_values">
+        <item>a</item>
+        <item>b</item>
+        <item>c</item>
+    </string-array>
 
     <!-- 深色模式：直接用 Anki 的 appTheme -->
     <string name="viki_dark_mode_title">深色模式</string>

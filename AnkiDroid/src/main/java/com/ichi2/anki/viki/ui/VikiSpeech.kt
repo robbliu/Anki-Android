@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Viki Words：小测里的英文发音。优先用带英文音色的系统 TTS，受设置页「音效」开关控制。
-// 这台国行机默认引擎是百度（没有英文音色），所以按引擎列表逐个尝试，哪个能说英文就用哪个。
+// Viki Words：小测里的英文发音。
+// 读音顺序：先播内置神经音色 mp3（美/英可选，默认美音）→ 没有再退回系统 TTS（小米语音优先）。
+// 设置页「音效开关」只控制**自动发声**：关掉后进题不自动读，但用户主动点喇叭照样出声。
 package com.ichi2.anki.viki.ui
 
 import android.content.Context
 import android.content.res.AssetFileDescriptor
 import android.media.MediaPlayer
+import android.media.PlaybackParams
+import android.os.Build
 import android.speech.tts.TextToSpeech
 import android.speech.tts.TextToSpeech.OnInitListener
 import android.util.Log
@@ -18,11 +21,19 @@ import org.json.JSONObject
 import java.util.Locale
 
 private const val SOUND_KEY = "viki_sound_enabled"
+private const val ACCENT_KEY = "viki_voice_accent"
+private const val RATE_KEY = "viki_speech_rate"
 private const val TAG = "VikiSpeech"
+
+internal const val DEFAULT_ACCENT = "us"
+internal const val DEFAULT_RATE = "1.0"
 
 /** 依次尝试的引擎：小米语音（自带英文）→ 其他已装引擎 → 系统默认。null = 系统默认 */
 private val ENGINES = listOf("com.xiaomi.mibrain.speech", "com.google.android.tts", null)
-private val LOCALES = listOf(Locale.US, Locale.UK, Locale.ENGLISH)
+
+/** 优先美音 / 优先英音时的候选顺序，最后一个兜底 */
+private fun localeOrder(accent: String): List<Locale> =
+    if (accent == "uk") listOf(Locale.UK, Locale.US, Locale.ENGLISH) else listOf(Locale.US, Locale.UK, Locale.ENGLISH)
 
 class VikiSpeaker(
     context: Context,
@@ -30,7 +41,7 @@ class VikiSpeaker(
     private val appContext = context.applicationContext
     private var tts: TextToSpeech? = null
     private var ready = false
-    private var pending: String? = null
+    private var pending: Pair<String, Boolean>? = null
     private var engineIndex = -1
 
     init {
@@ -40,7 +51,8 @@ class VikiSpeaker(
     private fun bind(index: Int) {
         engineIndex = index
         val engine = ENGINES.getOrNull(index)
-        Log.i(TAG, "bind engine=${engine ?: "default"}")
+        val accent = accent()
+        Log.i(TAG, "bind engine=${engine ?: "default"} accent=$accent")
         tts =
             TextToSpeech(
                 appContext,
@@ -58,20 +70,21 @@ class VikiSpeaker(
                     }
                     ready = true
                     tts?.language = available
-                    Log.i(TAG, "ready engine=${engine ?: "default"} locale=$available")
-                    pending?.let { text ->
+                    tts?.setSpeechRate(rate())
+                    Log.i(TAG, "ready engine=${engine ?: "default"} locale=$available rate=${rate()}")
+                    pending?.let { (text, force) ->
                         pending = null
-                        speak(text)
+                        speak(text, force)
                     }
                 },
                 engine,
             )
     }
 
-    /** 返回该引擎可用的英文 locale，都没有就 null。 */
+    /** 返回该引擎可用的英文 locale（按当前音色偏好排序），都没有就 null。 */
     private fun pickLocale(): Locale? {
         val engine = tts ?: return null
-        return LOCALES.firstOrNull {
+        return localeOrder(accent()).firstOrNull {
             runCatching { engine.isLanguageAvailable(it) >= TextToSpeech.LANG_AVAILABLE }.getOrDefault(false)
         }
     }
@@ -87,26 +100,33 @@ class VikiSpeaker(
         }
     }
 
-      /** 音效关闭时不出声；引擎还没 ready 时先记下，ready 后再读。 */
-    fun speak(text: String) {
+    /**
+     * 读一段英文。
+     * @param force true = 用户主动点了喇叭，忽略「音效开关」；false = 自动发声，受开关控制
+     */
+    fun speak(
+        text: String,
+        force: Boolean = false,
+    ) {
         if (text.isBlank()) return
-        if (!soundEnabled()) {
-            Log.i(TAG, "sound disabled, skip '$text'")
+        if (!force && !autoSoundEnabled()) {
+            Log.i(TAG, "auto sound off, skip '$text'")
             return
         }
         // 先播内置音频（统一神经音色、不依赖机型 TTS 引擎），没有再退回 TTS
-        if (playBundled(text)) return
+        if (playBundled(text, accent(), rate())) return
         val engine = tts
         if (engine == null || !ready) {
-            pending = text
+            pending = text to force
             Log.i(TAG, "not ready, pending '$text'")
             return
         }
+        runCatching { engine.setSpeechRate(rate()) }
         val result = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "viki-${text.hashCode()}")
-        Log.i(TAG, "speak '$text' result=$result")
+        Log.i(TAG, "speak '$text' result=$result rate=${rate()}")
     }
 
-    /** 内置音频：manifest 里 word -> us/uk 资源路径；优先美音，缺失再英音。 */
+    /** 内置音频：manifest 里 word -> us/uk 资源路径；按音色偏好取，缺失用另一版。 */
     private val bundled: Map<String, Pair<String?, String?>> by lazy { loadManifest() }
 
     private var player: MediaPlayer? = null
@@ -126,13 +146,23 @@ class VikiSpeaker(
             emptyMap()
         }
 
-    private fun playBundled(text: String): Boolean {
+    private fun playBundled(
+        text: String,
+        accent: String,
+        rate: Float,
+    ): Boolean {
         val pair =
             bundled[text]
                 ?: bundled.entries
                     .firstOrNull { it.key.equals(text, ignoreCase = true) }
                     ?.value
-        val path = pair?.first ?: pair?.second ?: return false
+                ?: return false
+        val path =
+            if (accent == "uk") {
+                pair.second ?: pair.first
+            } else {
+                pair.first ?: pair.second
+            } ?: return false
         return runCatching {
             runCatching { player?.release() }
             player =
@@ -144,9 +174,10 @@ class VikiSpeaker(
                         if (player === mp) player = null
                     }
                     prepare()
+                    applyRate(rate)
                     start()
                 }
-            Log.i(TAG, "play bundled '$text' <- $path")
+            Log.i(TAG, "play bundled '$text' <- $path x$rate")
             true
         }.getOrElse {
             Log.w(TAG, "bundled play failed '$text': ${it.message}, fallback TTS")
@@ -154,8 +185,23 @@ class VikiSpeaker(
         }
     }
 
-    private fun soundEnabled(): Boolean =
-        PreferenceManager.getDefaultSharedPreferences(appContext).getBoolean(SOUND_KEY, true)
+    /** 变速：Android 6 起支持；个别机型不支持就按原速播，不影响出声。 */
+    private fun MediaPlayer.applyRate(rate: Float) {
+        if (rate == 1.0f || Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+        runCatching { playbackParams = PlaybackParams().setSpeed(rate) }
+            .onFailure { Log.w(TAG, "set speed failed: ${it.message}") }
+    }
+
+    private fun prefs() = PreferenceManager.getDefaultSharedPreferences(appContext)
+
+    private fun autoSoundEnabled(): Boolean = prefs().getBoolean(SOUND_KEY, true)
+
+    private fun accent(): String = prefs().getString(ACCENT_KEY, DEFAULT_ACCENT) ?: DEFAULT_ACCENT
+
+    private fun rate(): Float {
+        val raw = prefs().getString(RATE_KEY, DEFAULT_RATE) ?: DEFAULT_RATE
+        return raw.toFloatOrNull()?.coerceIn(0.5f, 1.5f) ?: 1.0f
+    }
 
     fun shutdown() {
         ready = false

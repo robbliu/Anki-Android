@@ -54,6 +54,9 @@ private const val RATING_MODE_KEY = "viki_rating_mode"
 private const val QUIZ_LEVEL_KEY = "viki_quiz_level"
 private const val BLOCK_KEY = "viki_block_when_done"
 private const val SOUND_KEY = "viki_sound_enabled"
+private const val ACCENT_KEY = "viki_voice_accent"
+private const val RATE_KEY = "viki_speech_rate"
+private const val FEEDBACK_STYLE_KEY = "viki_feedback_style"
 private const val PIN_KEY = "viki_parent_pin"
 private const val APP_THEME_KEY = "appTheme"
 private const val KEEP_SCREEN_ON_KEY = "keepScreenOn"
@@ -325,6 +328,66 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
                 )
 
                 ValueRow(
+                    title = ctx.getString(R.string.viki_voice_accent_title),
+                    summary = ctx.getString(R.string.viki_voice_accent_summary),
+                    value =
+                        labelFor(
+                            ctx,
+                            R.array.viki_voice_accent_values,
+                            R.array.viki_voice_accent_entries,
+                            prefs.getString(ACCENT_KEY, "us") ?: "us",
+                        ),
+                    onClick = {
+                        openOptions(
+                            ctx.getString(R.string.viki_voice_accent_title),
+                            R.array.viki_voice_accent_values,
+                            R.array.viki_voice_accent_entries,
+                            ACCENT_KEY,
+                            "us",
+                            gated = false,
+                        )
+                    },
+                )
+
+                ValueRow(
+                    title = ctx.getString(R.string.viki_speech_rate_title),
+                    summary = ctx.getString(R.string.viki_speech_rate_summary),
+                    value = "×" + (prefs.getString(RATE_KEY, "1.0") ?: "1.0"),
+                    onClick = {
+                        openOptions(
+                            ctx.getString(R.string.viki_speech_rate_title),
+                            R.array.viki_speech_rate_values,
+                            R.array.viki_speech_rate_entries,
+                            RATE_KEY,
+                            "1.0",
+                            gated = false,
+                        )
+                    },
+                )
+
+                ValueRow(
+                    title = ctx.getString(R.string.viki_feedback_style_title),
+                    summary = ctx.getString(R.string.viki_feedback_style_summary),
+                    value =
+                        labelFor(
+                            ctx,
+                            R.array.viki_feedback_style_values,
+                            R.array.viki_feedback_style_entries,
+                            prefs.getString(FEEDBACK_STYLE_KEY, "b") ?: "b",
+                        ),
+                    onClick = {
+                        openOptions(
+                            ctx.getString(R.string.viki_feedback_style_title),
+                            R.array.viki_feedback_style_values,
+                            R.array.viki_feedback_style_entries,
+                            FEEDBACK_STYLE_KEY,
+                            "b",
+                            gated = false,
+                        )
+                    },
+                )
+
+                ValueRow(
                     title = ctx.getString(R.string.viki_dark_mode_title),
                     summary = "只切明暗，暖橙主色不变",
                     value = themeLabel(ctx, prefs.getString(APP_THEME_KEY, "0") ?: "0"),
@@ -557,7 +620,7 @@ private fun OptionDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = request.title, style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 20.sp)) },
         text = {
-            Column(modifier = Modifier.heightIn(max = 420.dp)) {
+            Column(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                 request.values.forEachIndexed { index, value ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,

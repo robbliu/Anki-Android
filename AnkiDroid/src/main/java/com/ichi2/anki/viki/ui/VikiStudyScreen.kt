@@ -133,6 +133,9 @@ fun VikiStudyScreen(
         ) {
             Spacer(Modifier.height(dims.space12))
             Row(verticalAlignment = Alignment.CenterVertically) {
+                // 退出放顶栏左侧，做成轻量小按钮（不做底部大按钮）
+                VikiQuitChip(text = "退出", onClick = exitStudy)
+                Spacer(Modifier.width(dims.space8))
                 VikiPillProgress(
                     progress =
                         if (phase == StudyPhase.QUIZ) {
@@ -166,7 +169,7 @@ fun VikiStudyScreen(
                         LearnPanel(
                             word = word,
                             title = title,
-                            onSpeak = { speaker.speak(word.word) },
+                            onSpeak = { speaker.speak(word.word, force = true) },
                             onNext = {
                                 if (index + 1 >= batch.size) {
                                     scope.launch {
@@ -269,11 +272,6 @@ fun VikiStudyScreen(
                 }
             }
 
-            Spacer(Modifier.height(dims.space8))
-            // 检测阶段 QuizRunner 自己有「退出学习」，别再来一个重复的
-            if (phase != StudyPhase.QUIZ) {
-                VikiSecondaryButton(text = "退出学习", onClick = exitStudy)
-            }
             Spacer(Modifier.height(dims.space24))
         }
     }

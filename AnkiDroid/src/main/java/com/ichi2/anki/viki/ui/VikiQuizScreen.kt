@@ -42,6 +42,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -700,6 +702,14 @@ internal fun QuizRunner(
     // 看图选词：图片解码结果
     var bitmap by remember(question) { mutableStateOf<ImageBitmap?>(null) }
     val coroutineScope = rememberCoroutineScope()
+    // 答错反馈样式：a=保留一行「正确答案已标绿」 b=不写字、选项上打勾打叉 c=不写字、左侧色条＋浅底
+    val fbCtx = LocalContext.current
+    val fbStyle =
+        remember(fbCtx) {
+            androidx.preference.PreferenceManager
+                .getDefaultSharedPreferences(fbCtx)
+                .getString("viki_feedback_style", "b") ?: "b"
+        }
 
     // 听音辨义：进入这道题就自动读一遍（音效关掉时 speak 自己会静音）
     LaunchedEffect(question) {
@@ -727,8 +737,10 @@ internal fun QuizRunner(
     ) {
         Spacer(Modifier.height(dims.space12))
         if (showProgress) {
-            // 进度：胶囊条 + 7/10
+            // 顶栏：左侧轻量退出 + 中间进度胶囊 + 右侧 7/10（退出不做成大按钮）
             Row(verticalAlignment = Alignment.CenterVertically) {
+                VikiQuitChip(text = quitLabel, onClick = onQuit)
+                Spacer(Modifier.width(dims.space8))
                 VikiPillProgress(
                     progress = (index.toFloat() + 1f) / total,
                     modifier = Modifier.weight(1f),
@@ -761,7 +773,7 @@ internal fun QuizRunner(
                                     .size(56.dp)
                                     .clip(CircleShape)
                                     .background(colors.primarySoft)
-                                    .clickable { speaker.speak(question.word) },
+                                    .clickable { speaker.speak(question.word, force = true) },
                         ) {
                             Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
                         }
@@ -789,7 +801,7 @@ internal fun QuizRunner(
                                     .size(96.dp)
                                     .clip(CircleShape)
                                     .background(colors.primarySoft)
-                                    .clickable { speaker.speak(question.word) },
+                                    .clickable { speaker.speak(question.word, force = true) },
                         ) {
                             Text("🔊", style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp))
                         }
@@ -869,7 +881,7 @@ internal fun QuizRunner(
                                     .size(96.dp)
                                     .clip(CircleShape)
                                     .background(colors.primarySoft)
-                                    .clickable { speaker.speak(question.word) },
+                                    .clickable { speaker.speak(question.word, force = true) },
                         ) {
                             Text("🔊", style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp))
                         }
@@ -909,7 +921,7 @@ internal fun QuizRunner(
                                     .size(56.dp)
                                     .clip(CircleShape)
                                     .background(colors.primarySoft)
-                                    .clickable { speaker.speak(question.word) },
+                                    .clickable { speaker.speak(question.word, force = true) },
                         ) {
                             Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
                         }
@@ -972,6 +984,7 @@ internal fun QuizRunner(
                                         .clickable {
                                             speaker.speak(
                                                 question.exampleFull.ifBlank { question.word },
+                                                force = true,
                                             )
                                         },
                             ) {
@@ -1009,7 +1022,7 @@ internal fun QuizRunner(
                                     .size(56.dp)
                                     .clip(CircleShape)
                                     .background(colors.primarySoft)
-                                    .clickable { speaker.speak(question.word) },
+                                    .clickable { speaker.speak(question.word, force = true) },
                         ) {
                             Text("🔊", style = MaterialTheme.vikiType.caption.copy(fontSize = 26.sp))
                         }
@@ -1178,10 +1191,14 @@ internal fun QuizRunner(
                     }
                 question.options.forEachIndexed { i, option ->
                     val isRight = option == rightAnswer
+                    val isChosen = revealed && i == chosen
+                    val marked = revealed && (isRight || isChosen)
+                    val barColor = if (isRight) colors.accentGreen else colors.errorSoft
                     val bg =
                         when {
-                            revealed && isRight -> colors.ratingGood
-                            revealed && i == chosen -> colors.ratingAgain
+                            !revealed -> colors.surface
+                            isRight -> colors.ratingGood
+                            isChosen -> colors.ratingAgain
                             else -> colors.surface
                         }
                     Row(
@@ -1193,7 +1210,19 @@ internal fun QuizRunner(
                                 .offset(x = shake.value.dp)
                                 .clip(RoundedCornerShape(dims.innerCorner))
                                 .background(bg)
-                                .border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
+                                .then(
+                                    // 样式C：左侧一条 4dp 色条，比整块底色更轻
+                                    if (fbStyle == "c" && marked) {
+                                        Modifier.drawBehind {
+                                            drawRect(
+                                                color = barColor,
+                                                size = Size(5.dp.toPx(), size.height),
+                                            )
+                                        }
+                                    } else {
+                                        Modifier
+                                    },
+                                ).border(1.dp, colors.outline, RoundedCornerShape(dims.innerCorner))
                                 .clickable(enabled = !revealed) {
                                     chosen = i
                                     revealed = true
@@ -1228,14 +1257,24 @@ internal fun QuizRunner(
                                 },
                             color = colors.textPrimary,
                         )
+                        // 样式B：不写提示语，直接把对错打在选项右侧
+                        if (fbStyle == "b" && marked) {
+                            Spacer(Modifier.weight(1f))
+                            Text(
+                                if (isRight) "✓" else "✗",
+                                style = MaterialTheme.vikiType.definition.copy(fontSize = 24.sp),
+                                color = if (isRight) colors.accentGreen else colors.errorSoft,
+                            )
+                        }
                     }
                 }
                 if (revealed) {
                     val isRight = question.options.getOrNull(chosen) == rightAnswer
                     if (isRight) {
                         Text("答对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
-                    } else {
-                        Text("再试一次，正确答案已标绿", style = MaterialTheme.vikiType.exampleCn, color = colors.errorSoft)
+                    } else if (fbStyle == "a") {
+                        // 不再要求重选一次，只说明结果
+                        Text("正确答案已标绿", style = MaterialTheme.vikiType.exampleCn, color = colors.textSecondary)
                     }
                     if ((mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) && isRight) {
                         // 看图答对后补上中文释义与英文，形成一次完整记忆
@@ -1251,8 +1290,6 @@ internal fun QuizRunner(
         }
 
         Spacer(Modifier.height(dims.space8))
-        VikiSecondaryButton(text = quitLabel, onClick = onQuit)
-        Spacer(Modifier.height(dims.space24))
     }
 }
 
@@ -1301,7 +1338,7 @@ private fun SpellBoxes(
                                 Modifier
                                     .fillMaxWidth()
                                     .clip(CircleShape)
-                                    .clickable(enabled = enabled) { speaker.speak(chunk) }
+                                    .clickable(enabled = enabled) { speaker.speak(chunk, force = true) }
                                     .padding(vertical = 2.dp),
                         ) {
                             Box(
