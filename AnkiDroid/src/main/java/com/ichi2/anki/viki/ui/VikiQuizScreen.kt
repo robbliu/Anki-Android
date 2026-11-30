@@ -726,6 +726,52 @@ private fun QuizRunner(
                         textAlign = TextAlign.Center,
                     )
                 }
+                QuizMode.CN_EN -> {
+                    Text(
+                        question.cn,
+                        style = MaterialTheme.vikiType.definition.copy(fontSize = 30.sp),
+                        color = colors.textPrimary,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        question.pos.ifBlank { " " },
+                        style = MaterialTheme.vikiType.caption,
+                        color = colors.textTertiary,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        "选出对应的英文单词",
+                        style = MaterialTheme.vikiType.caption,
+                        color = colors.textSecondary,
+                        modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+                QuizMode.DICTATION -> {
+                    // 只给声音，不给中文、不给首字母：听出来再拼，比「拼写」难一档
+                    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .size(96.dp)
+                                    .clip(CircleShape)
+                                    .background(colors.primarySoft)
+                                    .clickable { speaker.speak(question.word) },
+                        ) {
+                            Text("🔊", style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 40.sp))
+                        }
+                    }
+                    Text(
+                        if (revealed) question.word else "点喇叭，把听到的单词写出来",
+                        style = MaterialTheme.vikiType.caption.copy(fontSize = if (revealed) 26.sp else 15.sp),
+                        color = if (revealed) colors.primary else colors.textSecondary,
+                        modifier = Modifier.fillMaxWidth().padding(top = dims.space8),
+                        textAlign = TextAlign.Center,
+                    )
+                }
                 QuizMode.SPELL -> {
                     Text(
                         question.cn,
