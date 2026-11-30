@@ -136,7 +136,7 @@ private fun buildQuestions(
     // 看图只出有图的词
     val source =
         when (mode) {
-            QuizMode.SPELL, QuizMode.UNSCRAMBLE -> pool.filter { w -> w.word.all { it.isLetter() } }
+            QuizMode.SPELL, QuizMode.UNSCRAMBLE, QuizMode.DICTATION -> pool.filter { w -> w.word.all { it.isLetter() } }
             QuizMode.IMAGE -> pool.filter { images.containsKey(it.word.lowercase()) }
             // 例句填空只出「例句里真的出现这个词」的词，否则挖不出空
             QuizMode.EXAMPLE -> pool.filter { blankExample(it.word, examples[it.word]?.first.orEmpty()) != null }
@@ -164,6 +164,15 @@ private fun buildQuestions(
                     (englishDistractors(w, pool, fallbackPool) + w.word).distinct().shuffled(),
                     syllable,
                     image = images[w.word.lowercase()].orEmpty(),
+                )
+            QuizMode.DICTATION -> QuizQuestion(w.word, w.cn, w.pos, syllable = syllable)
+            QuizMode.CN_EN ->
+                QuizQuestion(
+                    w.word,
+                    w.cn,
+                    w.pos,
+                    (englishDistractors(w, pool, fallbackPool) + w.word).distinct().shuffled(),
+                    syllable,
                 )
             QuizMode.EXAMPLE -> {
                 val (full, cnEx) = examples[w.word] ?: ("" to "")
@@ -286,6 +295,8 @@ enum class QuizMode(
     LISTEN("听音辨义", "只听发音，选一个正确的意思"),
     IMAGE("看图选词", "看图，选出对应的英文单词"),
     EXAMPLE("例句填空", "读句子，选出合适的英文单词"),
+    CN_EN("看中文选词", "看中文，选出对应的英文单词"),
+    DICTATION("听写", "只听发音，把单词写出来"),
     SPELL("拼写", "看中文，把单词拼出来"),
     UNSCRAMBLE("乱序拼词", "把打乱的字母点成正确的单词"),
 }
@@ -463,7 +474,8 @@ fun VikiQuizScreen(
                     speaker = speaker,
                     onAnswer = { ok ->
                         val word = questions[index].word
-                        val output = mode == QuizMode.SPELL || mode == QuizMode.UNSCRAMBLE
+                        val output =
+                            mode == QuizMode.SPELL || mode == QuizMode.UNSCRAMBLE || mode == QuizMode.DICTATION
                         if (ok) {
                             correct++
                             scope.launch {
@@ -829,7 +841,7 @@ private fun QuizRunner(
         }
 
         when (mode) {
-            QuizMode.SPELL -> {
+            QuizMode.SPELL, QuizMode.DICTATION -> {
                 SpellBoxes(
                     word = question.word,
                     syllable = question.syllable,
@@ -978,7 +990,12 @@ private fun QuizRunner(
             }
             else -> {
                 // 选择题 / 听音辨义选的是中文意思；看图选词选的是英文单词
-                val rightAnswer = if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE) question.word else question.cn
+                val rightAnswer =
+                    if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) {
+                        question.word
+                    } else {
+                        question.cn
+                    }
                 question.options.forEachIndexed { i, option ->
                     val isRight = option == rightAnswer
                     val bg =
@@ -1024,7 +1041,7 @@ private fun QuizRunner(
                         Text(
                             option,
                             style =
-                                if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE) {
+                                if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) {
                                     MaterialTheme.vikiType.wordMedium.copy(fontSize = 24.sp)
                                 } else {
                                     MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp)
@@ -1040,7 +1057,7 @@ private fun QuizRunner(
                     } else {
                         Text("再试一次，正确答案已标绿", style = MaterialTheme.vikiType.exampleCn, color = colors.errorSoft)
                     }
-                    if ((mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE) && isRight) {
+                    if ((mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) && isRight) {
                         // 看图答对后补上中文释义与英文，形成一次完整记忆
                         Text(
                             "${question.word} · ${question.cn}",
