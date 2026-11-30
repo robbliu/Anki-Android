@@ -24,6 +24,28 @@ enum class QuizLevel(
 object VikiQuizLevel {
     const val PREF = "viki_quiz_level"
 
+    /** 小测一次几题（默认 10） */
+    const val PREF_QUIZ_COUNT = "viki_quiz_count"
+
+    /** 选择题几个选项（含正确项，默认 4） */
+    const val PREF_OPTIONS = "viki_option_count"
+
+    fun quizCount(ctx: Context): Int =
+        PreferenceManager
+            .getDefaultSharedPreferences(ctx)
+            .getString(PREF_QUIZ_COUNT, "10")
+            ?.toIntOrNull()
+            ?.coerceIn(3, 50)
+            ?: 10
+
+    fun optionCount(ctx: Context): Int =
+        PreferenceManager
+            .getDefaultSharedPreferences(ctx)
+            .getString(PREF_OPTIONS, "4")
+            ?.toIntOrNull()
+            ?.coerceIn(2, 6)
+            ?: 4
+
     fun current(ctx: Context): QuizLevel =
         QuizLevel.of(
             PreferenceManager.getDefaultSharedPreferences(ctx).getString(PREF, QuizLevel.STANDARD.key),

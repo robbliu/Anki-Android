@@ -129,7 +129,9 @@ internal fun buildQuestions(
     images: Map<String, String> = emptyMap(),
     examples: Map<String, Pair<String, String>> = emptyMap(),
     count: Int = 10,
-    /** 干扰项兜底：小范围（如只考当前计划）词太少时，从全库借几个不像的词凑够 3 个选项 */
+    /** 选择题选项个数（含正确项，默认 4） */
+    options: Int = 4,
+    /** 干扰项兜底：小范围（如只考当前计划）词太少时，从全库借几个不像的词凑够选项 */
     fallbackPool: List<VikiWord> = emptyList(),
 ): List<QuizQuestion> {
     if (pool.isEmpty()) return emptyList()
@@ -162,7 +164,7 @@ internal fun buildQuestions(
                     w.word,
                     w.cn,
                     w.pos,
-                    (englishDistractors(w, pool, fallbackPool) + w.word).distinct().shuffled(),
+                    (englishDistractors(w, pool, fallbackPool, options - 1) + w.word).distinct().shuffled(),
                     syllable,
                     image = images[w.word.lowercase()].orEmpty(),
                 )
@@ -172,7 +174,7 @@ internal fun buildQuestions(
                     w.word,
                     w.cn,
                     w.pos,
-                    (englishDistractors(w, pool, fallbackPool) + w.word).distinct().shuffled(),
+                    (englishDistractors(w, pool, fallbackPool, options - 1) + w.word).distinct().shuffled(),
                     syllable,
                 )
             QuizMode.EXAMPLE -> {
@@ -181,7 +183,7 @@ internal fun buildQuestions(
                     w.word,
                     w.cn,
                     w.pos,
-                    (englishDistractors(w, pool, fallbackPool) + w.word).distinct().shuffled(),
+                    (englishDistractors(w, pool, fallbackPool, options - 1) + w.word).distinct().shuffled(),
                     syllable,
                     exampleBlank = blankExample(w.word, full).orEmpty(),
                     exampleFull = full,
@@ -199,9 +201,10 @@ internal fun buildQuestions(
                                 .ifEmpty { pool.filter { it.word != w.word && it.cn != w.cn } }
                         }
                     }
+                val want = (options - 1).coerceAtLeast(2)
                 val distractors =
-                    candidates.shuffled().map { it.cn }.distinct().take(3).let { picked ->
-                        if (picked.size >= 3) {
+                    candidates.shuffled().map { it.cn }.distinct().take(want).let { picked ->
+                        if (picked.size >= want) {
                             picked
                         } else {
                             val extra =
@@ -210,7 +213,7 @@ internal fun buildQuestions(
                                     .shuffled()
                                     .map { it.cn }
                                     .distinct()
-                            (picked + extra).distinct().take(3)
+                            (picked + extra).distinct().take(want)
                         }
                     }
                 QuizQuestion(
@@ -255,6 +258,7 @@ internal suspend fun buildStudyQuizPlan(
     level: QuizLevel,
     library: VikiLibrary?,
     soundOn: Boolean = true,
+    options: Int = 4,
 ): List<StudyQuizItem> {
     if (words.isEmpty()) return emptyList()
     val tables = loadQuizTables()
@@ -276,7 +280,17 @@ internal suspend fun buildStudyQuizPlan(
         var picked: Pair<QuizMode, QuizQuestion>? = null
         VikiQuizLevel.pick(pool, last).forEach { m ->
             if (picked == null) {
-                val q = buildQuestions(listOf(vw), m, tables.syllables, tables.images, tables.examples, 1, full).firstOrNull()
+                val q =
+                    buildQuestions(
+                        listOf(vw),
+                        m,
+                        tables.syllables,
+                        tables.images,
+                        tables.examples,
+                        1,
+                        options,
+                        full,
+                    ).firstOrNull()
                 if (q != null) picked = m to q
             }
         }
@@ -284,7 +298,7 @@ internal suspend fun buildStudyQuizPlan(
             picked ?: (
                 QuizMode.CHOICE to
                     (
-                        buildQuestions(listOf(vw), QuizMode.CHOICE, tables.syllables, tables.images, tables.examples, 1, full)
+                        buildQuestions(listOf(vw), QuizMode.CHOICE, tables.syllables, tables.images, tables.examples, 1, options, full)
                             .firstOrNull()
                             ?: QuizQuestion(vw.word, vw.cn, vw.pos, listOf(vw.cn))
                     )
@@ -305,6 +319,7 @@ private fun englishDistractors(
     w: VikiWord,
     pool: List<VikiWord>,
     fallback: List<VikiWord>,
+    want: Int = 3,
 ): List<String> {
     fun isCandidate(other: VikiWord): Boolean =
         !other.word.equals(w.word, ignoreCase = true) &&
@@ -320,8 +335,8 @@ private fun englishDistractors(
             withinGap(pool.filter { it.bookCode == w.bookCode }) +
             withinGap(pool.filter { it.pos == w.pos }) +
             withinGap(pool + fallback)
-    val picked = ordered.distinct().take(3)
-    if (picked.size >= 3) return picked
+    val picked = ordered.distinct().take(want)
+    if (picked.size >= want) return picked
     // 放宽长度限制兜底
     val relaxed =
         (pool + fallback)
@@ -329,7 +344,7 @@ private fun englishDistractors(
             .map { it.word }
             .distinct()
             .filter { it !in picked }
-    return (picked + relaxed).distinct().take(3)
+    return (picked + relaxed).distinct().take(want)
 }
 
 /** 把单词字母打乱成块；保证至少和原顺序不同一次（单个字母的词原样返回） */
@@ -487,7 +502,17 @@ fun VikiQuizScreen(
                 // 只练指定词：词库里有条目的才出题，顺序沿用传入顺序
                 only.mapNotNull { raw -> library?.words?.firstOrNull { it.word.equals(raw, ignoreCase = true) } }
             }
-        val qs = buildQuestions(source, next, syllables, images, examples, fallbackPool = library?.words.orEmpty())
+        val qs =
+            buildQuestions(
+                source,
+                next,
+                syllables,
+                images,
+                examples,
+                count = VikiQuizLevel.quizCount(ctx),
+                options = VikiQuizLevel.optionCount(ctx),
+                fallbackPool = library?.words.orEmpty(),
+            )
         wrongWords = emptyList()
         mode = next
         questions = qs
@@ -508,7 +533,16 @@ fun VikiQuizScreen(
         val words = wrongWords.mapNotNull { raw -> library?.words?.firstOrNull { it.word.equals(raw, ignoreCase = true) } }
         if (words.isEmpty()) return
         val qs =
-            buildQuestions(words, mode ?: QuizMode.CHOICE, syllables, images, examples, fallbackPool = library?.words.orEmpty())
+            buildQuestions(
+                words,
+                mode ?: QuizMode.CHOICE,
+                syllables,
+                images,
+                examples,
+                count = words.size,
+                options = VikiQuizLevel.optionCount(ctx),
+                fallbackPool = library?.words.orEmpty(),
+            )
         questions = qs
         index = 0
         correct = 0
@@ -625,7 +659,7 @@ private fun QuizChooser(
             }
         }
         Text(
-            if (poolSize == 0) "词库还没导入，先去词库页看看" else "共 $poolSize 个词可以练，一次 10 题",
+            if (poolSize == 0) "词库还没导入，先去词库页看看" else "共 $poolSize 个词可以练，一次 ${VikiQuizLevel.quizCount(ctx)} 题",
             style = MaterialTheme.vikiType.caption,
             color = colors.textSecondary,
         )

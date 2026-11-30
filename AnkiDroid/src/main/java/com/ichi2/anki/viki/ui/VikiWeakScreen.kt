@@ -66,6 +66,9 @@ fun VikiWeakScreen(
     // 勾选项：默认按列表顺序选前 10 个（VikiWeak.BATCH_LIMIT），用户手动改过之后就不再自动重置
     var selected by remember { mutableStateOf<Set<String>>(emptySet()) }
     var touched by remember { mutableStateOf(false) }
+    // 毕业次数与默认勾选数都跟设置走（defaultBatch 为 0 表示全部）
+    val gradLimit = VikiWeak.sessionLimit(ctx)
+    val batchPref = VikiWeak.defaultBatch(ctx)
 
     suspend fun reload() {
         val next = VikiWeak.entries(ctx)
@@ -73,7 +76,7 @@ fun VikiWeakScreen(
         val words = next.map { it.word }
         selected =
             if (!touched) {
-                words.take(VikiWeak.BATCH_LIMIT).toSet()
+                if (batchPref <= 0) words.toSet() else words.take(batchPref).toSet()
             } else {
                 selected.filter { it in words }.toSet()
             }
@@ -84,6 +87,7 @@ fun VikiWeakScreen(
     val list = entries.orEmpty()
     val picked = list.filter { it.word in selected }.map { it.word }
     val allSelected = list.isNotEmpty() && picked.size == list.size
+    val defaultN = if (batchPref <= 0) list.size else batchPref.coerceAtMost(list.size)
 
     Box(
         modifier =
@@ -103,7 +107,7 @@ fun VikiWeakScreen(
                 Column(modifier = Modifier.weight(1f)) {
                     Text("错题本", style = MaterialTheme.vikiType.pageTitle.copy(fontSize = 32.sp), color = colors.primary)
                     Text(
-                        "${list.size} 词 · 输出型拼对 2 次（隔天才算数）就毕业",
+                        "${list.size} 词 · 输出型拼对 $gradLimit 次（隔天才算数）就毕业",
                         style = MaterialTheme.vikiType.caption.copy(fontSize = 15.sp),
                         color = colors.textSecondary,
                     )
@@ -121,7 +125,7 @@ fun VikiWeakScreen(
                             color = colors.textPrimary,
                         )
                         Text(
-                            "小测里答错的词会自动进这里。答错打标、拼写/乱序答对 2 次（跨天）就自动划掉。",
+                            "小测里答错的词会自动进这里。答错打标、拼写/乱序答对 $gradLimit 次（跨天）就自动划掉。",
                             style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
                             color = colors.textSecondary,
                         )
@@ -130,6 +134,7 @@ fun VikiWeakScreen(
                     list.forEach { entry ->
                         WeakRow(
                             entry = entry,
+                            gradLimit = gradLimit,
                             checked = entry.word in selected,
                             onToggle = {
                                 touched = true
@@ -165,17 +170,19 @@ fun VikiWeakScreen(
                                     selected = if (allSelected) emptySet() else list.map { it.word }.toSet()
                                 }.padding(dims.space8),
                     )
-                    Text(
-                        "选前 10 个",
-                        style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
-                        color = colors.primary,
-                        modifier =
-                            Modifier
-                                .clickable {
-                                    touched = true
-                                    selected = list.take(VikiWeak.BATCH_LIMIT).map { it.word }.toSet()
-                                }.padding(dims.space8),
-                    )
+                    if (defaultN < list.size) {
+                        Text(
+                            "选前 $defaultN 个",
+                            style = MaterialTheme.vikiType.caption.copy(fontSize = 16.sp),
+                            color = colors.primary,
+                            modifier =
+                                Modifier
+                                    .clickable {
+                                        touched = true
+                                        selected = list.take(defaultN).map { it.word }.toSet()
+                                    }.padding(dims.space8),
+                        )
+                    }
                 }
                 Text(
                     "「拼一拼」直接进拼写题，是唯一能出本的练法；「只练这几个」进小测，题型自己挑。",
@@ -229,13 +236,14 @@ fun VikiWeakScreen(
 @Composable
 private fun WeakRow(
     entry: WeakEntry,
+    gradLimit: Int,
     checked: Boolean,
     onToggle: () -> Unit,
     onLongPress: () -> Unit,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
-    val need = (2 - entry.progress).coerceAtLeast(0)
+    val need = (gradLimit - entry.progress).coerceAtLeast(0)
     Row(
         modifier =
             Modifier
@@ -282,9 +290,9 @@ private fun WeakRow(
             }
             Spacer(Modifier.width(dims.space8))
         }
-        // 进度：两格，填满几格就是已经拼对几天
+        // 进度：毕业次数那么多格，填满几格就是已经拼对几天
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            repeat(2) { i ->
+            repeat(gradLimit) { i ->
                 Box(
                     modifier =
                         Modifier

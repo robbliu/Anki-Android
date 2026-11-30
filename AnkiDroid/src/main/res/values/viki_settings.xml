@@ -59,6 +59,58 @@
         <item>15 个</item>
         <item>20 个</item>
     </string-array>
+    <string name="viki_quiz_count_title">小测一次几题</string>
+    <string name="viki_quiz_count_summary">小测从词库里抽多少道题，5–30 题</string>
+    <string-array name="viki_quiz_count_entries">
+        <item>5 题</item>
+        <item>10 题</item>
+        <item>15 题</item>
+        <item>20 题</item>
+        <item>30 题</item>
+    </string-array>
+    <string-array name="viki_quiz_count_values">
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>30</item>
+    </string-array>
+    <string name="viki_option_count_title">选择题几个选项</string>
+    <string name="viki_option_count_summary">选项越多越难；低年级建议 3 个</string>
+    <string-array name="viki_option_count_entries">
+        <item>3 个</item>
+        <item>4 个</item>
+        <item>5 个</item>
+    </string-array>
+    <string-array name="viki_option_count_values">
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string name="viki_weak_limit_title">错题毕业次数</string>
+    <string name="viki_weak_limit_summary">输出型题跨天拼对几次算掌握（1 次最快，3 次最稳）</string>
+    <string-array name="viki_weak_limit_entries">
+        <item>1 次</item>
+        <item>2 次</item>
+        <item>3 次</item>
+    </string-array>
+    <string-array name="viki_weak_limit_values">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="viki_weak_batch_title">错题本默认勾几个</string>
+    <string name="viki_weak_batch_summary">进错题本时默认勾选的数量，之后可手动改选</string>
+    <string-array name="viki_weak_batch_entries">
+        <item>10 个</item>
+        <item>20 个</item>
+        <item>全部</item>
+    </string-array>
+    <string-array name="viki_weak_batch_values">
+        <item>10</item>
+        <item>20</item>
+        <item>0</item>
+    </string-array>
     <string-array name="viki_batch_size_values">
         <item>5</item>
         <item>7</item>

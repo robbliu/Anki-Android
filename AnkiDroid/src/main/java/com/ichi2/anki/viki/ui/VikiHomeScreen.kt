@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -58,6 +59,7 @@ fun VikiHomeScreen(
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
+    val ctx = LocalContext.current
     Scaffold(
         containerColor = colors.background,
         bottomBar = {
@@ -166,7 +168,7 @@ fun VikiHomeScreen(
                 EntryTile(
                     title = "小测",
                     caption = "检验成果",
-                    value = "10 题",
+                    value = "${VikiQuizLevel.quizCount(ctx)} 题",
                     tint = colors.accentBlue,
                     modifier = Modifier.weight(1f),
                     onClick = onOpenQuiz,

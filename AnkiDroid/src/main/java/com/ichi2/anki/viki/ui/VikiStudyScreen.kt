@@ -182,6 +182,7 @@ fun VikiStudyScreen(
                                                     batch,
                                                     VikiQuizLevel.current(ctx),
                                                     library,
+                                                    options = VikiQuizLevel.optionCount(ctx),
                                                     soundOn =
                                                         androidx.preference.PreferenceManager
                                                             .getDefaultSharedPreferences(ctx)

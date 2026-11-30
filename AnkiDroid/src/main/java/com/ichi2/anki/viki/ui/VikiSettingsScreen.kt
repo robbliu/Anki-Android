@@ -51,6 +51,10 @@ private const val DAILY_LIMIT_KEY = "viki_daily_limit_min"
 private const val PRESET_KEY = "viki_deck_preset"
 private const val NEW_PER_DAY_KEY = "viki_new_per_day"
 private const val BATCH_SIZE_KEY = "viki_batch_size"
+private const val QUIZ_COUNT_KEY = "viki_quiz_count"
+private const val OPTION_COUNT_KEY = "viki_option_count"
+private const val WEAK_LIMIT_KEY = "viki_weak_limit"
+private const val WEAK_BATCH_KEY = "viki_weak_batch"
 private const val RATING_MODE_KEY = "viki_rating_mode"
 private const val QUIZ_LEVEL_KEY = "viki_quiz_level"
 private const val BLOCK_KEY = "viki_block_when_done"
@@ -286,6 +290,94 @@ fun VikiSettingsScreen(onBack: () -> Unit) {
                             R.array.viki_batch_size_entries,
                             BATCH_SIZE_KEY,
                             "7",
+                            gated = false,
+                        )
+                    },
+                )
+
+                ValueRow(
+                    title = ctx.getString(R.string.viki_quiz_count_title),
+                    summary = ctx.getString(R.string.viki_quiz_count_summary),
+                    value =
+                        labelFor(
+                            ctx,
+                            R.array.viki_quiz_count_values,
+                            R.array.viki_quiz_count_entries,
+                            prefs.getString(QUIZ_COUNT_KEY, "10") ?: "10",
+                        ),
+                    onClick = {
+                        openOptions(
+                            ctx.getString(R.string.viki_quiz_count_title),
+                            R.array.viki_quiz_count_values,
+                            R.array.viki_quiz_count_entries,
+                            QUIZ_COUNT_KEY,
+                            "10",
+                            gated = false,
+                        )
+                    },
+                )
+
+                ValueRow(
+                    title = ctx.getString(R.string.viki_option_count_title),
+                    summary = ctx.getString(R.string.viki_option_count_summary),
+                    value =
+                        labelFor(
+                            ctx,
+                            R.array.viki_option_count_values,
+                            R.array.viki_option_count_entries,
+                            prefs.getString(OPTION_COUNT_KEY, "4") ?: "4",
+                        ),
+                    onClick = {
+                        openOptions(
+                            ctx.getString(R.string.viki_option_count_title),
+                            R.array.viki_option_count_values,
+                            R.array.viki_option_count_entries,
+                            OPTION_COUNT_KEY,
+                            "4",
+                            gated = false,
+                        )
+                    },
+                )
+
+                ValueRow(
+                    title = ctx.getString(R.string.viki_weak_limit_title),
+                    summary = ctx.getString(R.string.viki_weak_limit_summary),
+                    value =
+                        labelFor(
+                            ctx,
+                            R.array.viki_weak_limit_values,
+                            R.array.viki_weak_limit_entries,
+                            prefs.getString(WEAK_LIMIT_KEY, "2") ?: "2",
+                        ),
+                    onClick = {
+                        openOptions(
+                            ctx.getString(R.string.viki_weak_limit_title),
+                            R.array.viki_weak_limit_values,
+                            R.array.viki_weak_limit_entries,
+                            WEAK_LIMIT_KEY,
+                            "2",
+                            gated = false,
+                        )
+                    },
+                )
+
+                ValueRow(
+                    title = ctx.getString(R.string.viki_weak_batch_title),
+                    summary = ctx.getString(R.string.viki_weak_batch_summary),
+                    value =
+                        labelFor(
+                            ctx,
+                            R.array.viki_weak_batch_values,
+                            R.array.viki_weak_batch_entries,
+                            prefs.getString(WEAK_BATCH_KEY, "10") ?: "10",
+                        ),
+                    onClick = {
+                        openOptions(
+                            ctx.getString(R.string.viki_weak_batch_title),
+                            R.array.viki_weak_batch_values,
+                            R.array.viki_weak_batch_entries,
+                            WEAK_BATCH_KEY,
+                            "10",
                             gated = false,
                         )
                     },

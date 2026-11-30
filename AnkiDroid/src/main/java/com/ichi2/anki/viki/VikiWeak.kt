@@ -37,7 +37,29 @@ object VikiWeak {
     const val BATCH_LIMIT = 10
 
     /** 历史常量，保留兼容，不再使用 */
+    /** 输出型题跨天拼对几次算毕业（默认 2，设置项 viki_weak_limit 可改） */
     const val SESSION_LIMIT = 2
+
+    /** 错题本默认勾选几个（0 = 全部），设置项 viki_weak_batch */
+    const val BATCH_DEFAULT_KEY = "viki_weak_batch"
+
+    /** 毕业所需次数：设置里可改 1/2/3，非法值回落 2 */
+    fun sessionLimit(ctx: Context): Int =
+        PreferenceManager
+            .getDefaultSharedPreferences(ctx)
+            .getString("viki_weak_limit", SESSION_LIMIT.toString())
+            ?.toIntOrNull()
+            ?.coerceIn(1, 5)
+            ?: SESSION_LIMIT
+
+    /** 进错题本默认勾选的数量；0 表示「全部」 */
+    fun defaultBatch(ctx: Context): Int =
+        PreferenceManager
+            .getDefaultSharedPreferences(ctx)
+            .getString(BATCH_DEFAULT_KEY, BATCH_LIMIT.toString())
+            ?.toIntOrNull()
+            ?.coerceIn(0, 100)
+            ?: BATCH_LIMIT
 
     private fun prefs(ctx: Context) = PreferenceManager.getDefaultSharedPreferences(ctx)
 
@@ -160,7 +182,7 @@ object VikiWeak {
     /**
      * 输出型题答对。返回 true 表示这词刚好毕业（调用方可以弹「××× 毕业啦」）。
      *
-     * 规则（§3.2）：不在错题本里就不动；同一天只计 1 次；跨天凑够 2 次即摘标。
+     * 规则（§3.2）：不在错题本里就不动；同一天只计 1 次；跨天凑够「毕业次数」（默认 2）即摘标。
      */
     suspend fun markOutputRight(
         ctx: Context,
@@ -172,8 +194,9 @@ object VikiWeak {
             // 同一天重复拼对，不再推进进度
             return false
         }
+        val goal = sessionLimit(ctx)
         val next = progress(ctx, word) + 1
-        if (next >= 2) {
+        if (next >= goal) {
             setProgress(ctx, word, 0)
             setLastDay(ctx, word, -1)
             setTagged(word, false)
