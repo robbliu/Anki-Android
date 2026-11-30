@@ -685,8 +685,6 @@ internal fun QuizRunner(
     quitLabel: String = "退出",
     /** 学习会话自己画了进度条，这里关掉避免两行 */
     showProgress: Boolean = true,
-    /** 嵌在有滚动容器的页面里时关掉自己的滚动，否则嵌套滚动会崩 */
-    scrollable: Boolean = true,
 ) {
     val colors = MaterialTheme.vikiColors
     val dims = MaterialTheme.vikiDimens
@@ -719,15 +717,10 @@ internal fun QuizRunner(
         }
     }
 
-    Column(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .then(if (scrollable) Modifier.fillMaxSize().verticalScroll(rememberScrollState()) else Modifier),
-        verticalArrangement = Arrangement.spacedBy(dims.cardGap),
-    ) {
-        Spacer(Modifier.height(dims.space12))
+    // 顶栏与底部操作区钉住，只有中间的题面/作答区滚动：按钮位置不随题目长短乱跳
+    Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(dims.cardGap)) {
         if (showProgress) {
+            Spacer(Modifier.height(dims.space12))
             // 顶栏：左侧轻量退出 + 中间进度胶囊 + 右侧 7/10（退出不做成大按钮）
             Row(verticalAlignment = Alignment.CenterVertically) {
                 VikiQuitChip(text = quitLabel, onClick = onQuit)
@@ -741,6 +734,15 @@ internal fun QuizRunner(
             }
         }
 
+        // 中间区：只有这里随内容滚动
+        Column(
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+        ) {
         VikiCard {
             when (mode) {
                 QuizMode.CHOICE -> {
@@ -1043,36 +1045,6 @@ internal fun QuizRunner(
                         },
                         onBackspace = { spelled = spelled.dropLast(1) },
                     )
-                    VikiPrimaryButton(
-                        text = "检查",
-                        enabled = spelled.length >= question.word.length,
-                        onClick = { spellChecked = true },
-                    )
-                } else if (spelled.equals(question.word, ignoreCase = true)) {
-                    Text("写对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
-                    VikiPrimaryButton(text = "下一题", onClick = { onAnswer(true) })
-                } else {
-                    Text(
-                        "再试一次，正确是 ${question.word}",
-                        style = MaterialTheme.vikiType.exampleCn,
-                        color = colors.errorSoft,
-                    )
-                    // 单音节词（bus）不显示，只有真能拆（Mon-day）才有帮助
-                    if (question.syllable.contains('-')) {
-                        Text(
-                            "分音节：${question.syllable.replace("-", " · ")}",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                            color = colors.textSecondary,
-                        )
-                    }
-                    VikiPrimaryButton(
-                        text = "再拼一次",
-                        onClick = {
-                            spelled = ""
-                            spellChecked = false
-                        },
-                    )
-                    VikiSecondaryButton(text = "算了，下一题", onClick = { onAnswer(false) })
                 }
             }
             QuizMode.UNSCRAMBLE -> {
@@ -1142,33 +1114,6 @@ internal fun QuizRunner(
                             }
                             repeat(7 - rowIdx.size) { Spacer(Modifier.weight(1f)) }
                         }
-                    }
-                }
-                if (!unscrambleChecked) {
-                    VikiPrimaryButton(
-                        text = "检查",
-                        enabled = picked.size == slots,
-                        onClick = { unscrambleChecked = true },
-                    )
-                } else {
-                    val built = picked.map { letters[it] }.joinToString("")
-                    if (built.equals(question.word, ignoreCase = true)) {
-                        Text("拼对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
-                        VikiPrimaryButton(text = "下一题", onClick = { onAnswer(true) })
-                    } else {
-                        Text(
-                            "再试试，正确是 ${question.word}",
-                            style = MaterialTheme.vikiType.exampleCn,
-                            color = colors.errorSoft,
-                        )
-                        VikiPrimaryButton(
-                            text = "再拼一次",
-                            onClick = {
-                                picked = emptyList()
-                                unscrambleChecked = false
-                            },
-                        )
-                        VikiSecondaryButton(text = "算了，下一题", onClick = { onAnswer(false) })
                     }
                 }
             }
@@ -1246,26 +1191,106 @@ internal fun QuizRunner(
                         }
                     }
                 }
-                if (revealed) {
-                    val isRight = question.options.getOrNull(chosen) == rightAnswer
-                    if (isRight) {
-                        Text("答对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
-                    }
-                    // 答错不写字、不要求重选：只看选项上的红叉与绿勾
-                    if ((mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) && isRight) {
-                        // 看图答对后补上中文释义与英文，形成一次完整记忆
-                        Text(
-                            "${question.word} · ${question.cn}",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                            color = colors.textSecondary,
+            }
+            }
+            Spacer(Modifier.height(dims.space8))
+        }
+
+        // 底部固定操作区：不论题面多长，按钮始终在同一高度
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(dims.space8),
+        ) {
+            when (mode) {
+                QuizMode.SPELL, QuizMode.DICTATION -> {
+                    if (!spellChecked) {
+                        VikiPrimaryButton(
+                            text = "检查",
+                            enabled = spelled.length >= question.word.length,
+                            onClick = { spellChecked = true },
                         )
+                    } else if (spelled.equals(question.word, ignoreCase = true)) {
+                        Text("写对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
+                        VikiPrimaryButton(text = "下一题", onClick = { onAnswer(true) })
+                    } else {
+                        Text(
+                            "再试一次，正确是 ${question.word}",
+                            style = MaterialTheme.vikiType.exampleCn,
+                            color = colors.errorSoft,
+                        )
+                        // 单音节词（bus）不显示，只有真能拆（Mon-day）才有帮助
+                        if (question.syllable.contains('-')) {
+                            Text(
+                                "分音节：${question.syllable.replace("-", " · ")}",
+                                style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                                color = colors.textSecondary,
+                            )
+                        }
+                        VikiPrimaryButton(
+                            text = "再拼一次",
+                            onClick = {
+                                spelled = ""
+                                spellChecked = false
+                            },
+                        )
+                        VikiSecondaryButton(text = "算了，下一题", onClick = { onAnswer(false) })
                     }
-                    VikiPrimaryButton(text = "下一题", onClick = { onAnswer(isRight) })
+                }
+
+                QuizMode.UNSCRAMBLE -> {
+                    val built = picked.map { question.letters.getOrElse(it) { ' ' } }.joinToString("")
+                    if (!unscrambleChecked) {
+                        VikiPrimaryButton(
+                            text = "检查",
+                            enabled = picked.size == question.word.length,
+                            onClick = { unscrambleChecked = true },
+                        )
+                    } else if (built.equals(question.word, ignoreCase = true)) {
+                        Text("拼对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
+                        VikiPrimaryButton(text = "下一题", onClick = { onAnswer(true) })
+                    } else {
+                        Text(
+                            "再试试，正确是 ${question.word}",
+                            style = MaterialTheme.vikiType.exampleCn,
+                            color = colors.errorSoft,
+                        )
+                        VikiPrimaryButton(
+                            text = "再拼一次",
+                            onClick = {
+                                picked = emptyList()
+                                unscrambleChecked = false
+                            },
+                        )
+                        VikiSecondaryButton(text = "算了，下一题", onClick = { onAnswer(false) })
+                    }
+                }
+
+                else -> {
+                    if (revealed) {
+                        val rightAnswer =
+                            if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) {
+                                question.word
+                            } else {
+                                question.cn
+                            }
+                        val isRight = question.options.getOrNull(chosen) == rightAnswer
+                        if (isRight) {
+                            Text("答对啦", style = MaterialTheme.vikiType.exampleCn, color = colors.accentGreen)
+                            if (mode == QuizMode.IMAGE || mode == QuizMode.EXAMPLE || mode == QuizMode.CN_EN) {
+                                // 看图答对后补上中文释义与英文，形成一次完整记忆
+                                Text(
+                                    "${question.word} · ${question.cn}",
+                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                                    color = colors.textSecondary,
+                                )
+                            }
+                        }
+                        // 答错不写字、不要求重选：只看选项上的红叉与绿勾
+                        VikiPrimaryButton(text = "下一题", onClick = { onAnswer(isRight) })
+                    }
                 }
             }
         }
-
-        Spacer(Modifier.height(dims.space8))
     }
 }
 

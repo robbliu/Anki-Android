@@ -128,7 +128,7 @@ fun VikiStudyScreen(
                 .padding(horizontal = dims.screenEdge),
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(dims.cardGap),
         ) {
             Spacer(Modifier.height(dims.space12))
@@ -153,6 +153,8 @@ fun VikiStudyScreen(
                 )
             }
 
+            // 内容区占满剩余高度：滚动交给内部，底部按钮因此固定不动
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (phase) {
                 StudyPhase.LOADING ->
                     Text(
@@ -209,7 +211,6 @@ fun VikiStudyScreen(
                             total = quizPlan.size,
                             speaker = speaker,
                             showProgress = false,
-                            scrollable = false,
                             quitLabel = "退出",
                             onAnswer =
                                 { ok ->
@@ -231,48 +232,67 @@ fun VikiStudyScreen(
                 }
 
                 StudyPhase.DONE -> {
-                    Text(
-                        if (batch.isEmpty()) "今天没有要学的卡了" else "这一组过完啦",
-                        style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp),
-                        color = colors.textPrimary,
-                    )
-                    if (batch.isNotEmpty()) {
-                        Text(
-                            "看了 ${batch.size} 个词，检测通过 $correct 个" +
-                                if (wrongWords.isEmpty()) "，全对！" else "，错了 ${wrongWords.size} 个",
-                            style = MaterialTheme.vikiType.exampleCn,
-                            color = colors.textSecondary,
-                        )
-                        if (wrongWords.isNotEmpty()) {
-                            VikiCard {
-                                Text("错的已进错题本", style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+                    ) {
+                        Column(
+                            modifier =
+                                Modifier
+                                    .weight(1f)
+                                    .fillMaxWidth()
+                                    .verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.spacedBy(dims.cardGap),
+                        ) {
+                            Text(
+                                if (batch.isEmpty()) "今天没有要学的卡了" else "这一组过完啦",
+                                style = MaterialTheme.vikiType.wordMedium.copy(fontSize = 34.sp),
+                                color = colors.textPrimary,
+                            )
+                            if (batch.isNotEmpty()) {
                                 Text(
-                                    wrongWords.joinToString(" · "),
-                                    style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
-                                    color = colors.textPrimary,
+                                    "看了 ${batch.size} 个词，检测通过 $correct 个" +
+                                        if (wrongWords.isEmpty()) "，全对！" else "，错了 ${wrongWords.size} 个",
+                                    style = MaterialTheme.vikiType.exampleCn,
+                                    color = colors.textSecondary,
+                                )
+                                if (wrongWords.isNotEmpty()) {
+                                    VikiCard {
+                                        Text(
+                                            "错的已进错题本",
+                                            style = MaterialTheme.vikiType.caption,
+                                            color = colors.textTertiary,
+                                        )
+                                        Text(
+                                            wrongWords.joinToString(" · "),
+                                            style = MaterialTheme.vikiType.exampleEn.copy(fontSize = 22.sp),
+                                            color = colors.textPrimary,
+                                        )
+                                    }
+                                }
+                                Text(
+                                    if (remaining > 0) "今天还剩 $remaining 张" else "今天的队列清空了",
+                                    style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
+                                    color = colors.textTertiary,
                                 )
                             }
                         }
-                        Text(
-                            if (remaining > 0) "今天还剩 $remaining 张" else "今天的队列清空了",
-                            style = MaterialTheme.vikiType.caption.copy(fontSize = 18.sp),
-                            color = colors.textTertiary,
-                        )
-                        VikiPrimaryButton(
-                            text = if (remaining > 0) "再来一组" else "回首页",
-                            onClick = {
-                                if (remaining > 0) {
-                                    scope.launch { load() }
-                                } else {
-                                    onExit()
-                                }
-                            },
-                        )
+                        if (batch.isNotEmpty()) {
+                            VikiPrimaryButton(
+                                text = if (remaining > 0) "再来一组" else "回首页",
+                                onClick = {
+                                    if (remaining > 0) {
+                                        scope.launch { load() }
+                                    } else {
+                                        onExit()
+                                    }
+                                },
+                            )
+                        }
                     }
                 }
             }
-
-            Spacer(Modifier.height(dims.space24))
+            }
         }
     }
 }
@@ -303,6 +323,15 @@ private fun LearnPanel(
         }
     }
 
+    // 卡片内容可滚，按钮固定底部：翻出释义后内容变长也不会把按钮顶跑
+    Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(dims.cardGap)) {
+        Column(
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+        ) {
     VikiCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(title, style = MaterialTheme.vikiType.caption, color = colors.textTertiary)
@@ -377,10 +406,12 @@ private fun LearnPanel(
             }
         }
     }
-    if (!revealed) {
-        VikiPrimaryButton(text = "看释义", onClick = { revealed = true })
-    } else {
-        VikiPrimaryButton(text = "记住了，下一个", onClick = onNext)
+        }
+        if (!revealed) {
+            VikiPrimaryButton(text = "看释义", onClick = { revealed = true })
+        } else {
+            VikiPrimaryButton(text = "记住了，下一个", onClick = onNext)
+        }
     }
 }
 
